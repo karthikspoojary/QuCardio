@@ -1,0 +1,1458 @@
+% ============================================================
+%  Quantum kernel circuit design for ECG image classification
+%  Version 14 (prose rewritten; same results and TODO list as v13)
+%  Red [TODO: ...] markers = items only the authors can resolve.
+%  Search for "TODO" and delete every marker before submission.
+% ============================================================
+\documentclass[journal]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsfonts}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{booktabs}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage[caption=false,font=footnotesize]{subfig}
+\usepackage{placeins}
+\usepackage{balance}
+\usepackage{enumitem}
+
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.9}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.85}
+\renewcommand{\dbltopfraction}{0.95}
+\renewcommand{\dblfloatpagefraction}{0.85}
+\setcounter{topnumber}{4}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{6}
+\setcounter{dbltopnumber}{4}
+\setlength{\textfloatsep}{5pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{5pt plus 2pt minus 2pt}
+\setlength{\intextsep}{5pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{3pt plus 1pt minus 1pt}
+\setlength{\belowcaptionskip}{2pt}
+
+% ---- macros --------------------------------------------------
+% System name: the old name collided with the title of Prabhu et al. [7].
+% Change it here once if you prefer another name.
+\newcommand{\sysname}{QKernel-ECG}
+% Visible reminder for items the authors must resolve (remove before submission)
+\newcommand{\todo}[1]{{\color{red}[TODO: #1]}}
+
+% ---- shrink-to-fit for tables (only scales a table down if it is too wide) ----
+\newsavebox{\tblbox}
+\newcommand{\fitcol}[1]{\sbox{\tblbox}{#1}%
+  \ifdim\wd\tblbox>\columnwidth\resizebox{\columnwidth}{!}{\usebox{\tblbox}}%
+  \else\usebox{\tblbox}\fi}
+\newcommand{\fitwide}[1]{\sbox{\tblbox}{#1}%
+  \ifdim\wd\tblbox>\textwidth\resizebox{\textwidth}{!}{\usebox{\tblbox}}%
+  \else\usebox{\tblbox}\fi}
+
+% Marks results whose configuration was chosen on the test split
+\newcommand{\tsel}{$^{\dagger}$}
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+\begin{document}
+
+% ================================================================
+%  TITLE & AUTHORS
+% ================================================================
+\title{Quantum Kernel Circuit Design for ECG Image Classification:
+       Ablation, Statistical Validation, and Failure Analysis}
+
+\author{%
+Saumya Y M,
+Vaishnavi B Devadiga,
+Karthik S Poojary,
+Austin Dsouza,
+Daniel Loy Braggs,
+and~Elwin Jason Pereira%
+\thanks{All authors are with the Department of Computer Science and Engineering,
+St Joseph Engineering College, Vamanjoor, Mangaluru 575028, India.
+Corresponding author: \todo{confirm corresponding author} (e-mail: saumyam@sjec.ac.in).
+Other e-mails: vaishnavib@sjec.ac.in; karthikspoojary6@gmail.com;
+austindsz21@gmail.com; danielloy675@gmail.com; elwinjpereira02@gmail.com.
+\todo{add funding statement, or ``no external funding'', as required by IEEE Access}}
+}
+
+\markboth{IEEE Access, Vol.~XX, 2026}%
+{Saumya \MakeLowercase{\textit{et al.}}: Quantum Kernel Circuit Design for ECG Image Classification}
+
+\maketitle
+
+% ================================================================
+%  ABSTRACT  (IEEE Access limit: 150--250 words)
+% ================================================================
+\begin{abstract}
+Quantum kernel classifiers for electrocardiogram (ECG) images are usually
+reported as a single accuracy figure, which leaves the role of the quantum
+circuit unexamined.
+We hold a classical pipeline fixed, a frozen ResNet50 feature extractor
+compressed to nine dimensions by truncated singular value decomposition, and
+vary a nine-qubit ZZFeatureMap fidelity kernel on a 928-image, four-class
+dataset (Normal, Arrhythmia, Myocardial Infarction, History of MI).
+With the circuit selected by cross-validation inside the training set, the
+quantum support vector classifier (QSVC) reaches 93.01\% held-out accuracy
+(95\% CI 89.35--96.67\%), significantly above a tuned RBF SVM at 84.95\%
+(McNemar $p{=}0.0035$) but statistically indistinguishable from random forest
+and gradient-boosted trees (90--92\%).
+A broader sweep scored on the test split reaches 94.62\%, which we treat as an
+optimistic upper bound.
+A $2{\times}2$ factorial ablation shows that scaling inputs to $[0,\pi]$ and
+closing the qubit chain into a ring each improve accuracy; their joint gain is
+smaller than additive, but the interaction lies within seed variability.
+We also report a ResNet50 layer ablation, repeated cross-validation, per-class
+reliability analysis, density-matrix noise simulation without shot noise, and
+zero-shot transfer to two external collections, where every model fails and the
+quantum kernel degrades most.
+A prototype screening application with out-of-distribution gating is
+described; it has not been clinically evaluated.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Quantum machine learning, quantum kernel methods, ZZFeatureMap, QSVC,
+ECG image classification, circuit ablation, probability calibration,
+noise simulation, domain shift.
+\end{IEEEkeywords}
+
+% ================================================================
+%  I. INTRODUCTION
+% ================================================================
+\section{Introduction}\label{sec:intro}
+
+Cardiovascular disease kills more people than any other cause.
+The World Health Organization put the toll at 19.8~million deaths in 2022,
+about a third of all deaths worldwide~\cite{ref1}.
+When a heart attack or an arrhythmia is suspected, the 12-lead
+electrocardiogram (ECG) is the first test, and in many clinics and district
+hospitals it still comes out on paper.
+Printouts pile up faster than cardiologists can read them.
+
+Reading an ECG from an image is harder than reading the digital signal.
+There is no frequency analysis to fall back on, gridlines and lighting change
+from scan to scan, and the public image collections are small.
+The usual workaround is transfer learning: a frozen convolutional network
+produces features and a compact classifier does the rest.
+Quantum machine learning (QML) offers one variation at the last step.
+A feature map such as \texttt{ZZFeatureMap} loads a low-dimensional vector into
+a $2^n$-dimensional Hilbert space, and the resulting inner product may capture
+structure that a low-dimensional classical kernel misses~\cite{ref4,ref6}.
+
+Most quantum ECG classifiers report one accuracy and stop.
+They accept the default entanglement, pick an encoding range, and give no
+ablation, significance test, calibration check or noise study~\cite{ref13}.
+A reader who wants to reuse the method cannot tell which design choices mattered.
+
+This paper looks inside the circuit.
+We freeze the classical front end and change only the quantum kernel, varying
+five design choices: the encoding range, the entanglement topology, the Pauli
+structure, the number of repetitions and the number of qubits (SVD components).
+We compare the best circuits with classical and quantum baselines using paired
+tests and bootstrap intervals, check the choice of ResNet50 layer, and look at
+probability reliability, image perturbations and simulated hardware noise.
+We also test transfer to two external collections and describe a prototype
+service that wraps the pipeline.
+
+A note on terminology.
+We use ``quantum-kernel advantage'' only for a measured gap against a named
+classical baseline on this pipeline.
+A nine-qubit fidelity kernel can be simulated exactly (we did exactly that), so
+nothing here amounts to computational quantum advantage.
+
+The main contributions are these.
+\begin{enumerate}[itemsep=1pt,topsep=2pt,parsep=0pt]
+  \item A circuit ablation built from a 400-configuration sweep and a
+    $2{\times}2$ factorial design of input scaling and entanglement topology,
+    repeated over five seeds. It comes with a kernel effective-rank analysis and
+    a negative result for Kernel Target Alignment (KTA) as a way to pick circuits.
+  \item An unbiased accuracy estimate. Circuit selection is nested inside the
+    training set, and the resulting QSVC is compared with five baselines. It
+    beats a tuned RBF SVM significantly but cannot be separated from tree
+    ensembles.
+  \item A study of where the pipeline is reliable and where it breaks: a ResNet50
+    layer ablation, per-class probability reliability, perturbations,
+    density-matrix noise simulation, and zero-shot transfer.
+  \item A containerised prototype with three out-of-distribution (OOD) gates,
+    offered as software others can inspect and not as a clinically validated tool.
+\end{enumerate}
+
+Results marked \tsel{} come from a configuration that was chosen using the test
+split, so they are optimistic.
+An earlier version of the circuit ablation appeared in~\cite{refgb08}.
+\todo{confirm status and venue of the conference version; make sure this
+manuscript is below IEEE Access's similarity limit relative to it}
+
+Section~\ref{sec:related} reviews related work, and Section~\ref{sec:method}
+describes the pipeline and the prototype.
+Section~\ref{sec:setup} gives the protocol, Sections~\ref{sec:results}
+to~\ref{sec:extended} report the results, and
+Sections~\ref{sec:discussion} to~\ref{sec:conclusion} discuss them, list
+limitations and conclude.
+
+% ================================================================
+%  II. RELATED WORK
+% ================================================================
+\section{Related Work}\label{sec:related}
+
+\subsection{Classical and Image-Domain ECG Classification}
+
+Yildirim et al.~\cite{ref3} classified 17 arrhythmia types from MIT-BIH
+recordings with a 1D convolutional network and reached 91.33\%.
+Work on images is thinner.
+Vasquez-Iturralde et al.~\cite{ref2} reviewed 494 ECG studies and found few that
+used image inputs, very few that checked calibration, and several whose splits
+leaked information between patients.
+Cao et al.~\cite{ref23} saw the same sensitivity to how the data are split, and
+Oladipo et al.~\cite{ref24} pointed out that deeper networks need more data than
+a small cohort like ours can offer.
+On the Khan et al.\ four-class scan collection, Prabhu et al.~\cite{ref7} report
+83.33\% for a frozen ResNet50 with an SVM.
+Zhang et al.~\cite{ref25} show that an SVM on hand-picked ECG descriptors can
+still give a transparent triage rule.
+
+\subsection{Quantum Kernel Methods}
+
+Havlicek et al.~\cite{ref4} proposed the \texttt{ZZFeatureMap} fidelity kernel
+and showed it separating synthetic data.
+Huang et al.~\cite{ref5} then warned that a well-regularised classical learner
+often does as well on real data, which is why we test against several classical
+baselines and not just one.
+Biamonte et al.~\cite{ref6} regard hybrid pipelines, with classical compression
+ahead of quantum encoding, as the most realistic near-term design, and we follow
+that layout.
+Thanasilp et al.~\cite{ref22} proved that fidelity kernels concentrate as qubits
+or expressivity grow, so off-diagonal values drift toward $1/2^n$; this is one
+reason we stop at nine qubits and look closely at the input phase range.
+Gummadi et al.~\cite{ref15} take a different route and place parameterised
+circuits inside a neural network for tabular cardiovascular risk, with no
+ablation or calibration check.
+A kernel method avoids training the circuit by gradient descent and lets us
+inspect the kernel matrix directly.
+
+\subsection{Quantum ECG Classification}
+
+Our direct predecessor is Prabhu et al.~\cite{ref7}.
+They feed frozen ResNet50 \texttt{pool1\_pool} features through truncated SVD
+into a \texttt{ZZFeatureMap} QSVC with inputs scaled to $[0,1]$, and report
+94.09\% for the QSVC, 93.05\% for a Pegasos QSVC and 97.31\% for a quanvolutional
+neural network.
+As far as we can tell they report one configuration per model, with no change of
+scaling, entanglement or feature depth, and with no significance test or
+calibration analysis.
+\todo{re-read Prabhu et al.\ and confirm this statement before submission}
+They do not say which entanglement topology they used.
+Qiskit's default is full entanglement, so a $[0,1]$ + full entry belongs in
+Table~\ref{tab:factorial} for a direct comparison.
+\todo{add the $[0,1]$ + full result (and its reps, $C$) to Table~\ref{tab:factorial}
+or remove the earlier claim that it yields 93.01\%}
+
+Jain et al.~\cite{ref8} used PCA and an eight-qubit \texttt{ZZFeatureMap} on two
+ECG image collections, and we use their second collection as an external test in
+Section~\ref{sec:transfer_jain}.
+Ramkhelawan et al.~\cite{ref9} reach 99.98\% on a larger binary task.
+{\"O}zpolat and Karabatak~\cite{ref10} varied the qubit count on 1D signal
+features, got 80.90\% at best, and saw accuracy rise and fall with qubit count.
+Aksoy and {\"O}zpolat~\cite{ref11} scaled tabular medical data to $[0,\pi]$,
+which fits what we find.
+Soon et al.~\cite{ref12} report 97.00\% on tabular cardiovascular records with a
+hierarchical quantum ensemble.
+Finally, Setiawan et al.~\cite{ref13} reviewed 94 medical QML studies and found
+that calibration analysis and paired significance tests were almost absent.
+Table~\ref{tab:comparison} summarises the comparison.
+
+\subsection{Saliency in Cardiac AI}
+
+Saliency maps such as Grad-CAM~\cite{ref27} let a reader check that a model looks
+at the ECG trace and not at the margins.
+Our prototype shows an activation heatmap, but, as Section~\ref{sec:saliency}
+explains, it is not a faithful explanation of the quantum classifier.
+
+\begin{table*}[!t]
+\renewcommand{\arraystretch}{1.05}
+\caption{Comparison with Prior Empirical Work on ECG and Cardiac Quantum Classification}
+\label{tab:comparison}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\fitwide{%
+\begin{tabular}{lllllllll}
+\toprule
+\textbf{Study} & \textbf{Task} & \textbf{Best acc.} & \textbf{Circuit ablation} &
+\textbf{Sig.\ test} & \textbf{Calib.} & \textbf{Noise sim.} & \textbf{Cross-dataset} & \textbf{Deployed} \\
+\midrule
+Yildirim~\cite{ref3}     & 17-class, 1D signal  & 91.33\%         & No          & No        & No  & No           & No             & No \\
+Prabhu~\cite{ref7}       & 4-class ECG images   & 97.31\%$^{\S}$  & No          & No        & No  & No           & No             & No \\
+Jain~\cite{ref8}         & Multi-class images   & n/r$^{\ddagger}$ & No         & Rank test & No  & No           & Yes            & No \\
+Ramkhelawan~\cite{ref9}  & Binary, 10 qubits    & 99.98\%         & No          & No        & No  & No           & No             & No \\
+{\"O}zpolat~\cite{ref10} & Signal, 3--9 qubits  & 80.90\%         & Qubits only & No        & No  & No           & No             & No \\
+Gummadi~\cite{ref15}     & Tabular cardiac      & n/r             & No          & No        & No  & No           & No             & No \\
+Soon~\cite{ref12}        & Tabular ensemble     & 97.00\%         & No          & No        & No  & No           & No             & No \\
+\textbf{This work}       & \textbf{4-class ECG images} & \textbf{93.01\%}$^{\P}$ & \textbf{Yes} & \textbf{McNemar, CV} & \textbf{ECE} & \textbf{Yes}$^{\|}$ & \textbf{Jain, PTB-XL} & \textbf{Prototype} \\
+\bottomrule
+\end{tabular}}
+\par\smallskip
+{\footnotesize\raggedright
+$^{\ddagger}$Jain et al.\ report separate splits on two collections; no single comparable accuracy exists.
+$^{\S}$Quanvolutional neural network; their QSVC reaches 94.09\%.
+$^{\P}$Nested selection; the test-selected configuration reaches 94.62\%.
+$^{\|}$Density-matrix simulation without shot noise or transpilation.\par}
+\end{table*}
+
+% ================================================================
+%  III. METHOD
+% ================================================================
+\section{Method}\label{sec:method}
+
+The system has two parts: a \emph{Gating Layer} that screens uploads and a
+\emph{Classification Engine} that produces the prediction
+(Fig.~\ref{fig:pipeline}).
+Every reducer, scaler and kernel is fitted on training data only and saved for
+inference.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{fig1_architecture.jpg}
+\caption{System architecture. Gates~1 and~2 hard-reject non-ECG uploads
+(HTTP\,422); Gate~3 (Mahalanobis distance) flags out-of-distribution 9-D feature
+vectors without blocking inference. The classical SVM uses $[0,1]$-scaled SVD
+features directly. \todo{Fig.~1 states that Pegasos QSVC rescales to $[0,\pi]$,
+but Sec.~\ref{sec:pegasos} said $[0,1]$ with linear entanglement; make them agree}}
+\label{fig:pipeline}
+\end{figure}
+
+\subsection{Dataset and Preprocessing}
+
+We use the public ECG image collection of Khan et al.~\cite{ref28,ref18}
+(Mendeley Data v2, CC BY 4.0), which was recorded at cardiac institutes in
+Pakistan.
+The four-class subset holds 929 scans: Normal (284), Arrhythmia (233, which the
+dataset authors call ``abnormal heartbeat''), Myocardial Infarction (MI, 240) and
+History of MI (172).
+One MI scan would not decode, so 928 images remain.
+We split them 80:20 with stratified sampling (\texttt{random\_state=42}), giving
+742 training and 186 holdout images (Table~\ref{tab:dataset}).
+The dataset description says the classes were collected in different hospital
+units~\cite{ref18}.
+Class labels may therefore be partly tied to the acquisition setting, and we
+could not check whether images from the same patient ended up on both sides of
+the split.
+
+\begin{table}[!t]
+\renewcommand{\arraystretch}{1.0}
+\caption{Four-Class ECG Dataset Breakdown (Khan et al.~\cite{ref28})}
+\label{tab:dataset}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\fitcol{%
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Cardiac Class} & \textbf{Total} & \textbf{Train (80\%)} & \textbf{Test (20\%)} & \textbf{Share} \\
+\midrule
+Normal                & 284 & 227 & 57  & 30.6\% \\
+Arrhythmia            & 233 & 186 & 47  & 25.1\% \\
+Myocardial Infarction & 239 & 191 & 48  & 25.8\% \\
+History of MI         & 172 & 138 & 34  & 18.5\% \\
+\midrule
+\textbf{Total}        & \textbf{928} & \textbf{742} & \textbf{186} & \textbf{100.0\%} \\
+\bottomrule
+\end{tabular}}
+\par\smallskip
+{\footnotesize\raggedright \footnotesize Images normalised to $340\times340$~px. Dataset DOI: 10.17632/gwbz3fsgp8.2.\par}
+\end{table}
+
+One OpenCV function (\texttt{preprocess\_for\_inference}) serves both training and
+inference.
+It converts the image to grayscale, thresholds it at intensity 200 to find the
+largest contour, and crops that bounding box with 10\,px of padding.
+A second fixed threshold at 200 followed by \texttt{bitwise\_not} gives a bright
+trace on a dark background, and a $1{\times}50$ vertical opening removes the
+vertical grid lines.
+The result is resized to $340{\times}340$ with \texttt{cv2.INTER\_AREA}, passed
+through a JPEG round-trip that matches how the training images were stored, and
+normalised channel by channel with ImageNet statistics.
+\todo{the conference paper and project report describe a different, Otsu-based
+pipeline (dilation, 1$\times$40 and 40$\times$1 openings, Gaussian blur) yet report
+identical accuracies and confusion matrices. State which pipeline produced the
+reported features, or re-run the experiments with the pipeline described here}
+
+\subsection{Feature Extraction and SVD Compression}
+
+We copy each image into three channels and pass it through a
+ResNet50~\cite{ref14} with frozen ImageNet weights, reading the output of
+\texttt{pool1\_pool}, which is $85{\times}85{\times}64 = 462{,}400$ values.
+Following~\cite{ref7}, we use this early layer because it still carries local QRS
+and ST shape; Section~\ref{sec:layer_ablation} tests that choice.
+Truncated SVD with nine components, fitted on the 742 training vectors, reduces
+each one to $\mathbb{R}^9$.
+We chose truncated SVD because it skips mean-centring and so avoids densifying a
+$742\times462{,}400$ matrix.
+A \texttt{MinMaxScaler} fitted on the training set maps the result to $[0,1]$, and
+the quantum branches multiply by $\pi$ to give inputs in $[0,\pi]$.
+
+\subsection{Quantum Support Vector Classifier}
+
+Each vector $x\in[0,\pi]^9$ is encoded into a $2^9{=}512$-dimensional Hilbert
+space by Qiskit's \texttt{ZZFeatureMap}~\cite{ref4} with $r{=}2$ repetitions and
+circular entanglement (Fig.~\ref{fig:circuit}):
+\begin{equation}
+\begin{aligned}
+  U_{\Phi(x)} &= \big(W(x)\,H^{\otimes 9}\big)^{2},\\
+  W(x) &= \exp\!\Big(i\!\!\sum_{j<k,\,(j,k)\in E}\!\!\phi_{jk}(x)\,Z_j Z_k\Big)\\
+       &\quad\cdot\exp\!\Big(i\sum_{j=0}^{8} x_j Z_j\Big),
+\end{aligned}
+\label{eq:zzmap}
+\end{equation}
+where $\phi_{jk}(x) = (\pi - x_j)(\pi - x_k)$ and $E$ joins neighbouring qubits
+plus the wrap-around pair $(8,0)$; $W(x)$ is one repetition without the Hadamard layer.
+The kernel is the fidelity
+\begin{equation}
+  K(x, z) = |\langle \psi(x) | \psi(z) \rangle|^2 ,
+  \label{eq:kernel}
+\end{equation}
+with $|\psi(x)\rangle = U_{\Phi(x)}|0\rangle^{\otimes 9}$.
+Because all 742 training statevectors are cached, the Gram matrix is just
+$K[i,j]{=}|sv_i \cdot \overline{sv_j}|^2$ and builds in under 0.1\,s.
+Classifying a new image then costs one kernel row of $O(N{\cdot}2^9)$ operations.
+
+Selecting the circuit raises an awkward question about the test set.
+We first scored a 400-configuration sweep (5 scalings, 5 topologies, 4
+repetition counts and 4 values of $C$) on the test split.
+It picked $[0,\pi]$ scaling, circular entanglement, $r{=}2$ and $C{=}5.0$, which
+gives 94.62\%.
+Since test data guided that choice, we treat 94.62\% as an upper bound and mark
+it \tsel{}.
+We then repeated the search with 5-fold cross-validation inside the training set
+alone.
+That search picked $[0,\pi]$ scaling, full entanglement, $r{=}1$ and $C{=}5.0$,
+and the chosen model scores 93.01\% on the untouched holdout.
+This is our primary estimate.
+The prototype and the ablation, noise and layer studies below all use the
+test-selected circuit.
+\todo{ideally re-run the ablation, noise, layer and CV analyses with the
+nested-selected configuration, or with nested CV inside each outer fold}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.92\textwidth]{zzfeaturemap_circuit.jpg}
+\caption{Nine-qubit \texttt{ZZFeatureMap} (circular entanglement, $\text{reps}=2$):
+Hadamard layers, single-qubit $P(2x_i)$ rotations, and
+CNOT--$P(2(\pi{-}x_i)(\pi{-}x_j))$--CNOT blocks, including the wrap from $q_8$ to
+$q_0$. \todo{replace with a compact 3-qubit, 1-rep schematic that is legible at
+print size}}
+\label{fig:circuit}
+\end{figure*}
+
+\subsection{Pegasos QSVC and Classical Baselines}\label{sec:pegasos}
+
+The Pegasos QSVC is six one-vs-one binary classifiers~\cite{ref16}.
+At nine qubits the mean kernel value sits near $1/512$, and Qiskit's stock solver
+stalls at 78.49\%.
+A custom loop on precomputed statevectors, with regularisation and step size
+tuned for each pair, brings it to 91.94\%, although that tuning also used the
+test split.
+\todo{state exactly which scaling/entanglement the deployed 91.94\% Pegasos uses;
+Tables~\ref{tab:scaling} and~\ref{tab:topology} show 90.86\% at $[0,\pi]$ circular,
+while the project report shows 91.9\%}
+The classical baselines see the same nine features: an isotonic-calibrated RBF
+SVM ($C{=}10$, \texttt{class\_weight='balanced'}, \texttt{gamma='scale'}), Random
+Forest, XGBoost and LightGBM~\cite{ref26}.
+Only $C$ was searched for the SVM, and the chosen value sat at the edge of the
+grid, so this baseline is probably under-tuned next to a 400-configuration
+quantum search.
+QSVC and Pegasos probabilities come from normalised decision values; only the SVM
+has its own calibration step.
+
+\subsection{Three-Stage OOD Gating and Prototype Service}
+
+An upload goes through three checks.
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=2pt,parsep=0pt]
+  \item Gate~1 is a MobileNetV2~\cite{ref17} classifier that rejects non-ECG
+        images before any features are computed. We retrained it with 600 hard
+        negatives (300 line charts and 300 UML diagrams), and its validation
+        accuracy reached 1.000 in the first training phase.
+  \item Gate~2 runs 11 spatial and FFT checks and rejects an image whose peak
+        autocorrelation is below 0.15 or whose axis-aligned gradient fraction is
+        above 0.70 (HTTP\,422).
+  \item Gate~3 flags a 9-D vector whose Mahalanobis distance exceeds the 99th
+        percentile of the training set (4.59). It warns but does not block.
+\end{enumerate}
+We have not evaluated the gates on held-out data, so their rejection and flag
+rates are unknown.
+The service runs FastAPI, Redis caching, SQLite/JSONL audit logs and a React
+front end in Docker Compose, and it exposes ten REST endpoints that are listed in
+the repository documentation.
+
+The prototype is for research.
+It is not a medical device, no clinician has tested it, and the emergency guidance
+it displays is templated text that has not been clinically validated.
+Any real use would need regulatory review and clinical validation first.
+
+% The dashboard screenshot has been moved out of the main text because it is not
+% legible at print size and does not support a methodological claim.
+% Put it in the supplementary material if wanted:
+% \begin{figure*}[!t]\centering
+% \includegraphics[width=0.90\textwidth]{dashboard_ui.jpg}
+% \caption{Prototype interface (research use only).}\label{fig:dashboard}
+% \end{figure*}
+
+% ================================================================
+%  IV. EXPERIMENTAL SETUP
+% ================================================================
+\section{Experimental Setup}\label{sec:setup}
+
+All primary models are scored on the same 186 stratified holdout images, where one
+image is worth 0.54 accuracy points.
+Bootstrap 95\% intervals use the percentile method with $B{=}10{,}000$ resamples.
+We compare models with McNemar's test~\cite{ref19} using the Yates correction;
+$p$-values are uncorrected unless we say otherwise.
+For reliability we compute Expected Calibration Error (ECE) in 15 equal-width
+bins, one-vs-rest for each class and then averaged, and we report one-vs-rest
+ROC-AUC.
+Repeated cross-validation runs 5 seeds of 5 stratified folds over all 928 images,
+which gives 25 folds.
+KTA~\cite{ref21} is computed for 80 distinct kernels covering 320 non-SCA
+configurations; SCA is Qiskit's shifted-circular-alternating topology, whose KTA
+computation was not supported.
+
+The perturbation cohort has 45 images, 38 Arrhythmia and 7 Normal.
+\todo{state the source collection of these 45 images, how classes were mapped,
+the exact brightness/contrast/geometric parameters, and whether preprocessing was
+re-applied after perturbation}
+For PTB-XL we train on 300 images per class from folds 1--8 and test on folds 9
+and 10 ($N{=}4{,}184$), with images rendered by Matplotlib from the raw signals.
+\todo{state how PTB-XL diagnostic codes were mapped to the four classes and give
+the class counts of the test fold}
+
+All runs used an Intel Core i7-13620H CPU with 16\,GB of RAM, Python 3.12.3,
+Qiskit~1.2.4, Qiskit Aer~0.15.1~\cite{ref20}, TensorFlow~2.21.0 and
+scikit-learn~1.8.0~\cite{ref26}.
+\todo{earlier project documents list Python 3.10, Qiskit Aer 0.13 and
+scikit-learn 1.3; confirm that all reported numbers were produced with the
+versions listed here}
+
+% ================================================================
+%  V. PRIMARY RESULTS
+% ================================================================
+\section{Primary Results}\label{sec:results}
+
+\subsection{Accuracy and Significance}
+
+Table~\ref{tab:performance} gives the holdout results.
+With circuit selection nested inside the training set, the QSVC scores 93.01\%
+(macro F1 0.927), which is 8.06 percentage points (pp) above the tuned SVM.
+The test-selected QSVC\tsel{} reaches 94.62\% (macro F1 0.944, macro AUC 0.989),
+but that figure is optimistic.
+The nested model beats the SVM clearly (Table~\ref{tab:mcnemar}): it fixes 19
+images the SVM gets wrong and breaks only 4, giving $p{=}0.0035$, and the result
+holds after Holm correction across the three comparisons with the nested model
+(adjusted $p\approx0.011$).
+Pegasos QSVC\tsel{} also beats the SVM ($p{=}0.0164$).
+Against Pegasos and Random Forest the QSVC shows no significant difference, and
+its bootstrap interval overlaps those of XGBoost and LightGBM, which we did not
+test pairwise.
+The four strongest baselines sit within 1.62 pp of each other at
+90.32--91.94\%.
+The nine-dimensional representation is evidently informative already, and the
+quantum kernel polishes it instead of rescuing a weak one.
+
+\begin{table}[!t]
+\renewcommand{\arraystretch}{1.0}
+\caption{Holdout Performance on the 186-Image Test Set (95\% Bootstrap CI, $B{=}10{,}000$)}
+\label{tab:performance}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\fitcol{%
+\begin{tabular}{lccc}
+\toprule
+\textbf{Classifier} & \textbf{Accuracy [95\% CI]} & \textbf{Macro F1} & \textbf{Macro AUC} \\
+\midrule
+Classical SVM (RBF)  & 84.95\% [79.57--89.78] & 0.841 & 0.940 \\
+LightGBM             & 90.32\% [86.02--94.09] & 0.898 & --- \\
+XGBoost              & 91.40\% [87.10--95.16] & 0.909 & --- \\
+Random Forest        & 91.94\% [87.63--95.70] & 0.912 & --- \\
+Pegasos QSVC\tsel{}  & 91.94\% [87.63--95.70] & 0.913 & 0.967 \\
+\textbf{QSVC, nested selection} & \textbf{93.01\% [89.35--96.67]} & \textbf{0.927} & --- \\
+QSVC, deployed\tsel{} & 94.62\% [91.40--97.31] & 0.944 & 0.989 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip
+{\footnotesize\raggedright \footnotesize \tsel{}Configuration or hyperparameters selected on the test split (optimistic).\par}
+\end{table}
+
+\begin{table}[!t]
+\renewcommand{\arraystretch}{1.0}
+\caption{Yates-Corrected McNemar Tests ($n{=}186$, Uncorrected $p$)}
+\label{tab:mcnemar}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\fitcol{%
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Comparison} & \textbf{b} & \textbf{c} & $\boldsymbol{\chi^2}$ & \textbf{p-value} & \textbf{Sig.} \\
+\midrule
+\textbf{QSVC (nested) vs.\ SVM} & \textbf{19} & \textbf{4} & \textbf{8.520} & \textbf{0.0035} & \textbf{Yes} \\
+QSVC (nested) vs.\ Pegasos\tsel{} & 7 & 5 & 0.083 & 0.773 & No \\
+QSVC (nested) vs.\ RF  & 8 & 6 & 0.071 & 0.789 & No \\
+\midrule
+QSVC\tsel{} vs.\ SVM               & 23 & 5 & 10.321 & 0.00131 & Yes \\
+Pegasos\tsel{} vs.\ SVM            & 19 & 6 & 5.760  & 0.0164  & Yes \\
+QSVC\tsel{} vs.\ Pegasos\tsel{}    & 9  & 4 & 1.231  & 0.267   & No \\
+QSVC\tsel{} vs.\ RF     & 11 & 6 & 0.941  & 0.332   & No \\
+\bottomrule
+\end{tabular}}
+\\[2pt]
+\raggedright\footnotesize
+$b$: correct only under the first model; $c$: correct only under the second. RF: Random Forest.
+\end{table}
+
+\subsection{Confusion Matrices and Per-Class Metrics}
+
+Fig.~\ref{fig:cms} shows the three deployed classifiers.
+The SVM mixes up Normal, Arrhythmia and History of MI; the QSVC\tsel{} misses no
+MI scan and raises no false MI alarm.
+Table~\ref{tab:per_class} lists per-class metrics for the deployed models.
+All three reach MI recall of 1.000 on the 48 MI test images (95\%
+Clopper--Pearson interval 92.6--100\%), so MI recall does not tell them apart.
+The QSVC\tsel{} differs from the SVM in MI precision (1.000 against 0.873) and
+above all on History of MI, where its F1 is 0.923 against 0.754.
+
+\begin{figure*}[!t]
+\centering
+\subfloat[Classical RBF SVM (84.95\%)]{\includegraphics[width=0.315\textwidth]{classical_svm_cm.jpg}}
+\hfill
+\subfloat[Pegasos QSVC\tsel{} (91.94\%)]{\includegraphics[width=0.315\textwidth]{confusion_matrix_pegasos_tuned.jpg}}
+\hfill
+\subfloat[Deployed QSVC\tsel{} (94.62\%)]{\includegraphics[width=0.315\textwidth]{confusion_matrix_qsvc_tuned.jpg}}
+\caption{Holdout confusion matrices ($n{=}186$) for the deployed classifiers.
+\todo{regenerate: remove internal titles (``Pass 2 Tuned'', ``cw=None'',
+``Gap''), use identical colour scales, rotate class labels, replace underscores}}
+\label{fig:cms}
+\end{figure*}
+
+\begin{table}[!t]
+\renewcommand{\arraystretch}{1.0}
+\caption{Per-Class Precision, Recall and F1 of the Deployed Models ($n{=}186$)}
+\label{tab:per_class}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\fitcol{%
+\begin{tabular}{llcccc}
+\toprule
+\textbf{Cardiac Condition} & \textbf{Classifier} & \textbf{Prec.} & \textbf{Rec.} & \textbf{F1} & \textbf{Support} \\
+\midrule
+\multirow{3}{*}{Normal}
+  & Classical SVM  & 0.870 & 0.825 & 0.847 & \multirow{3}{*}{57} \\
+  & Pegasos QSVC\tsel{}   & 0.891 & \textbf{1.000} & 0.942 & \\
+  & \textbf{QSVC}\tsel{}  & \textbf{0.948} & 0.965 & \textbf{0.957} & \\
+\midrule
+\multirow{3}{*}{Arrhythmia}
+  & Classical SVM  & 0.881 & 0.787 & 0.832 & \multirow{3}{*}{47} \\
+  & Pegasos QSVC\tsel{}   & \textbf{0.944} & 0.723 & 0.819 & \\
+  & \textbf{QSVC}\tsel{}  & 0.878 & \textbf{0.915} & \textbf{0.896} & \\
+\midrule
+\multirow{3}{*}{Myocardial Infarction}
+  & Classical SVM  & 0.873 & \textbf{1.000} & 0.932 & \multirow{3}{*}{48} \\
+  & Pegasos QSVC\tsel{}   & 0.980 & \textbf{1.000} & 0.990 & \\
+  & \textbf{QSVC}\tsel{}  & \textbf{1.000} & \textbf{1.000} & \textbf{1.000} & \\
+\midrule
+\multirow{3}{*}{History of MI}
+  & Classical SVM  & 0.743 & 0.765 & 0.754 & \multirow{3}{*}{34} \\
+  & Pegasos QSVC\tsel{}   & 0.865 & \textbf{0.941} & 0.901 & \\
+  & \textbf{QSVC}\tsel{}  & \textbf{0.968} & 0.882 & \textbf{0.923} & \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{ROC-AUC and Probability Reliability}
+
+The one-vs-rest ROC curves in Fig.~\ref{fig:roc} give macro-AUC of 0.989 for the
+QSVC\tsel{}, 0.967 for Pegasos\tsel{} and 0.940 for the SVM, and both quantum
+models reach 1.000 on MI.
+Macro ECE is 0.054 for the SVM, 0.063 for the QSVC\tsel{} and 0.067 for
+Pegasos\tsel{}.
+Those averages hide larger errors on individual classes (Table~\ref{tab:ece}): on
+Arrhythmia, ECE is 0.114 for the QSVC\tsel{} and 0.121 for Pegasos\tsel{}.
+With 186 test images spread over 15 bins, many bins hold only one or two samples,
+so the reliability curves in Fig.~\ref{fig:calib} are jagged and the ECE values
+themselves are uncertain.
+We read the quantum probabilities as usable but not proven well calibrated, and
+the prototype labels its output a confidence score.
+\todo{add top-label ECE, Brier score and NLL with bootstrap CIs, fewer or
+adaptive bins, and bin counts in Fig.~\ref{fig:calib}}
+\todo{Fig.~\ref{fig:calib} shows QSVC mean predicted probabilities below about 0.75,
+yet the prototype displays 99.5\% for an MI scan; check that the probability
+path evaluated here is the one the service uses}
+
+\begin{table}[!t]
+\renewcommand{\arraystretch}{1.0}
+\caption{Per-Class One-vs-Rest ECE (15 Bins, $n{=}186$)}
+\label{tab:ece}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\fitcol{%
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Model} & \textbf{Normal} & \textbf{Arrhythmia} & \textbf{MI} & \textbf{History of MI} & \textbf{Macro} \\
+\midrule
+Classical SVM   & 0.072 & 0.055 & 0.044 & 0.043 & 0.054 \\
+QSVC\tsel{}     & 0.080 & 0.114 & 0.019 & 0.040 & 0.063 \\
+Pegasos QSVC\tsel{} & 0.058 & 0.121 & 0.010 & 0.077 & 0.067 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.96\textwidth]{roc_curves_all_models.jpg}
+\caption{One-vs-rest ROC curves: SVM (macro-AUC 0.940), QSVC\tsel{} (0.989, MI AUC
+1.000) and Pegasos QSVC\tsel{} (0.967, MI AUC 1.000).}
+\label{fig:roc}
+\end{figure*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.96\textwidth]{calibration_all_models.jpg}
+\caption{Reliability diagrams (15 equal-width bins, $n{=}186$) with macro ECE
+0.053 (SVM), 0.063 (QSVC\tsel{}) and 0.067 (Pegasos\tsel{}).}
+\label{fig:calib}
+\end{figure*}
+
+\subsection{Perturbation Tests}
+
+Table~\ref{tab:perturbation} reports nine photometric and geometric perturbations
+on the 45-image external cohort.
+That cohort is 84.44\% Arrhythmia, so a model that always answers Arrhythmia
+scores 84.44\%, which is exactly the clean accuracy of both the SVM and the
+QSVC\tsel{}.
+In eight of the nine conditions the two models cannot be told apart from that
+constant predictor.
+The one big difference is $+30\%$ brightness, where the SVM drops 37.8~pp to
+46.67\% and the QSVC\tsel{} holds 86.67\%, a single image above the majority rate.
+On the Jain collection the same QSVC\tsel{} predicted nearly one class for
+everything (Section~\ref{sec:transfer_jain}), so its steadiness here may only
+reflect a constant prediction.
+
+It is tempting to explain the SVM's collapse by saying that phases are periodic
+while an RBF kernel reacts to the Euclidean shift that brightness causes in the
+SVD coordinates.
+We did not test this, and it is shaky: the kernel is not shift-invariant, since
+only the single-qubit term is periodic, with period $\pi$ in $x_i$.
+Our fixed binarisation thresholds also respond to brightness.
+For these reasons we do not claim brightness robustness for the quantum kernel.
+\todo{repeat the brightness test on the in-domain 186 images, with preprocessing
+applied after the shift, and report the fraction of single-class predictions}
+
+\begin{table}[!t]
+\renewcommand{\arraystretch}{1.0}
+\caption{Accuracy Under Perturbations ($N{=}45$ External Cohort)}
+\label{tab:perturbation}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\fitcol{%
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Perturbation Condition} & \textbf{SVM} & \textbf{QSVC}\tsel{} & \textbf{Pegasos}\tsel{} & \textbf{Majority}$^{\ast}$ \\
+\midrule
+Clean (unperturbed)                    & 84.44\% & 84.44\% & 60.00\% & 84.44\% \\
+Geometric (affine, angle, aspect)      & 82.2--84.4\% & 84.44\% & 66.7--82.2\% & 84.44\% \\
+Photometric: contrast ($\pm20\%$)      & 84.44\% & 84.44\% & 55.6--57.8\% & 84.44\% \\
+Photometric: brightness ($+30\%$)      & 46.67\% & 86.67\% & 60.00\% & 84.44\% \\
+\bottomrule
+\end{tabular}}
+\par\smallskip
+{\footnotesize\raggedright \footnotesize $^{\ast}$Majority-class rate ($n{=}38$ Arrhythmia, $n{=}7$ Normal).\par}
+\end{table}
+
+\subsection{Zero-Shot Transfer to the Jain et al.\ Collection}\label{sec:transfer_jain}
+
+We applied the frozen models to the second collection of Jain et al.~\cite{ref8}:
+707 images in three classes (Normal 295, Arrhythmia 241, History of MI 171).
+MI is absent, so every MI prediction is an error.
+\todo{confirm the origin of this collection; do not state that it comes from the
+same institution as the training data unless verified}
+The SVM falls from 84.95\% to 62.66\% (macro F1 0.638) and Pegasos\tsel{} to
+45.40\% (0.435).
+The QSVC\tsel{} drops to 34.09\% (macro F1 0.173), close to predicting a single
+class, so the in-domain ordering reverses.
+Every in-domain number in this paper should be read as a within-collection result.
+
+% ================================================================
+%  VI. CIRCUIT DESIGN AND LAYER ABLATION
+% ================================================================
+\section{Circuit Design and Layer Ablation}\label{sec:ablation}
+
+Everything in this section was scored on the test split, so absolute accuracies
+are optimistic; what matters is the difference between cells.
+One image is 0.54~pp, and gaps of one to four images should be treated as noise
+unless they replicate.
+
+\subsection{Encoding Range and Entanglement Topology}
+
+Tables~\ref{tab:scaling}, \ref{tab:topology} and~\ref{tab:factorial} vary the
+scaling and the topology with ResNet50 and SVD held fixed, and
+Fig.~\ref{fig:ablation_grid} plots all four sweeps.
+
+\begin{table}[!t]
+\renewcommand{\arraystretch}{1.0}
+\caption{Accuracy by Input Scaling (Circular Entanglement, $\text{reps}{=}2$, $C{=}5.0$)}
+\label{tab:scaling}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\fitcol{%
+\begin{tabular}{lcc}
+\toprule
+\textbf{Scaling Strategy} & \textbf{QSVC Acc.} & \textbf{Pegasos Acc.} \\
+\midrule
+Raw (unscaled SVD)             & 92.47\% & 82.80\% \\
+L2 unit normalisation          & 68.28\% & 57.53\% \\
+MinMax $[0,1]$                 & 92.47\% & 84.41\% \\
+\textbf{MinMax $[0,\pi]$}      & \textbf{94.62\%} & \textbf{90.86\%} \\
+MinMax $[0,2\pi]$              & 94.09\% & 90.32\% \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[!t]
+\renewcommand{\arraystretch}{1.0}
+\caption{Accuracy by Entanglement Topology ($[0,\pi]$, $\text{reps}{=}2$, $C{=}5.0$)}
+\label{tab:topology}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\fitcol{%
+\begin{tabular}{lcc}
+\toprule
+\textbf{Topology} & \textbf{QSVC Acc.} & \textbf{Pegasos Acc.} \\
+\midrule
+Linear                 & 93.01\% & 88.17\% \\
+Pairwise               & 93.01\% & 88.17\% \\
+Full                   & 92.47\% & 88.17\% \\
+\textbf{Circular}      & \textbf{94.62\%} & \textbf{90.86\%} \\
+SCA                    & 94.62\% & 90.86\% \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[!t]
+\renewcommand{\arraystretch}{1.0}
+\caption{$2{\times}2$ Factorial Design: Scaling $\times$ Entanglement ($\text{reps}{=}2$, $C{=}5.0$, seed 42)}
+\label{tab:factorial}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\fitcol{%
+\begin{tabular}{lcc}
+\toprule
+\textbf{Feature Range} & \textbf{Linear} & \textbf{Circular} \\
+\midrule
+$[0,1]$   & 89.78\% (167/186) & 92.47\% (172/186) \\
+$[0,\pi]$ & 93.01\% (173/186) & 94.62\% (176/186) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[!t]
+\renewcommand{\arraystretch}{1.0}
+\caption{Five-Seed Replication of the Factorial Cells (Mean $\pm$ SD, $\text{reps}{=}2$, $C{=}5.0$)}
+\label{tab:fiveseed}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\fitcol{%
+\begin{tabular}{lcc}
+\toprule
+\textbf{Feature Range} & \textbf{Linear} & \textbf{Circular} \\
+\midrule
+$[0,1]$   & $86.34 \pm 3.01$ & $88.17 \pm 2.05$ \\
+$[0,\pi]$ & $90.97 \pm 1.39$ & $92.15 \pm 1.55$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+A phase gate $P(2x_i)$ turns the qubit by $2x_i$ around the equator.
+Features in $[0,1]$ therefore cover only about 2~rad, roughly a third of the
+circle, while $[0,\pi]$ covers all of it.
+The kernel agrees: on 200 sampled training vectors the off-diagonal mean falls
+from 0.0139 (effective rank 94.6) under $[0,1]$ to 0.0060 (effective rank 130.4)
+under $[0,\pi]$, a 38\% rise in effective rank.
+Stretching further to $[0,2\pi]$ raises the rank slightly (136.6) but costs one
+image (94.09\%), probably because the phases wrap, so effective rank helps explain
+the result without being a selection rule.
+A fine sweep over $[0.80\pi, 1.05\pi]$ peaked at $[0,\pi]$.
+L2 normalisation does badly (68.28\%), likely because it throws away the
+magnitude that the uncentred SVD components carry.
+
+Scaling to $[0,\pi]$ gains 3.23~pp with linear entanglement and 2.15~pp with
+circular.
+Closing the chain into a ring gains 2.69~pp at $[0,1]$ and 1.61~pp at $[0,\pi]$.
+Together the two changes add 4.84~pp, which is 1.08~pp short of the 5.92~pp you
+would get by adding the separate gains, and 1.08~pp is two test images.
+The five-seed results (Table~\ref{tab:fiveseed}) keep the same ordering of cells,
+with a joint gain of 5.81~pp against an additive 6.46~pp.
+But the 0.65~pp shortfall is small next to cell standard deviations of 1.4 to
+3.0~pp, and the ring's 1.18~pp benefit at $[0,\pi]$ is within one standard
+deviation.
+Comparing the two linear cells at seed 42 (8 images corrected, 2 reversed) gives
+McNemar $\chi^2{=}2.50$, $p{=}0.11$.
+Both factors help on average; whether their effects are really sub-additive is
+something this sample cannot settle.
+Seed 42 also sits 1.1 to 2.1 standard deviations above the five-seed mean in every
+cell, which means the single-split numbers, 94.62\% included, are near the top of
+what to expect.
+
+\begin{figure*}[!t]
+\centering
+\subfloat[Feature scaling]{\includegraphics[width=0.47\textwidth]{ablation_encoding.jpg}}
+\hfill
+\subfloat[Entanglement topology]{\includegraphics[width=0.47\textwidth]{ablation_entanglement.jpg}}
+\\[4pt]
+\subfloat[Circuit repetition depth]{\includegraphics[width=0.47\textwidth]{ablation_reps.jpg}}
+\hfill
+\subfloat[Retained SVD dimensions (qubits)]{\includegraphics[width=0.47\textwidth]{ablation_svd_dims.jpg}}
+\caption{Circuit ablation sweeps with ResNet50 and SVD features fixed.
+\todo{regenerate: remove internal codes (``ST-2A/2B/2C''), start the y-axis of (c) at a
+comparable baseline, add seed error bars, and relabel the ambiguous ``Paper
+baseline''}}
+\label{fig:ablation_grid}
+\end{figure*}
+
+\subsection{Pauli Operators, Qubit Count, Depth and KTA}
+
+Dropping entanglement altogether (\texttt{ZFeatureMap}) costs 6.99~pp and leaves
+87.63\%.
+Circular Pauli variants score 91.94\% with \texttt{X+XX} and 83.33\% with
+\texttt{Y+YY}.
+Accuracy climbs from 50.54\% at 2 qubits and 90.32\% at 6, and it is highest at 9
+and 12 qubits (both 94.62\%), with sizes in between scoring lower
+(Fig.~\ref{fig:ablation_grid}d).
+Those gaps are two to four images, so we do not claim that nine qubits is optimal;
+we use nine because twelve would multiply the state space by eight (4096 against
+512 amplitudes) for no measured gain.
+For depth, $\text{reps}{=}2$ is best at 94.62\%, against 91.94\% for one
+repetition, 94.09\% for three and 93.01\% for four.
+
+KTA across the 320 non-SCA configurations stays between 0.1063 and 0.1277.
+The largest value (0.1277, raw scaling, full entanglement, reps\,=\,1) does not
+belong to the most accurate circuit, and the selected circuit has KTA \todo{0.1081 in this
+draft but 0.1131 in the conference paper and report; verify}.
+KTA and accuracy disagree on both the best scaling and the best topology, so KTA
+would have picked the wrong circuit here.
+\todo{add the Spearman correlation between KTA and accuracy over the 80 kernels
+to make this negative result quantitative}
+
+\subsection{ResNet50 Feature-Tap Ablation}\label{sec:layer_ablation}
+
+We compared four ResNet50 depths on the 742/186 split:
+\texttt{pool1\_pool} (462,400-D), \texttt{conv3\_block4\_out} (946,688-D),
+\texttt{conv4\_block6\_out} (495,616-D) and \texttt{avg\_pool} (2,048-D).
+To fit in memory, every layer went through a two-pass out-of-core randomised SVD
+that mimics uncentred \texttt{TruncatedSVD} with nine components, followed by the
+same $[0,\pi]$ scaling and nine-qubit circular QSVC (Table~\ref{tab:layer_ablation},
+Fig.~\ref{fig:layer_ablation}).
+The circuit was tuned on \texttt{pool1\_pool} and not retuned for the other
+layers, which tilts the comparison toward the shallow tap.
+
+\begin{table}[!t]
+\renewcommand{\arraystretch}{1.0}
+\caption{ResNet50 Feature-Tap Ablation (9-D SVD, 9-Qubit Circular QSVC\tsel{})}
+\label{tab:layer_ablation}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\fitcol{%
+\begin{tabular}{lrcccc}
+\toprule
+\textbf{Layer} & \textbf{Raw Dim.} & \textbf{QSVC Acc.} & \textbf{QSVC F1} & \textbf{MI Rec.} & \textbf{SVM Acc.} \\
+\midrule
+\texttt{pool1\_pool} & 462,400 & 95.16\% & 94.94\% & 100.0\% & 75.81\% \\
+\texttt{conv3\_block4\_out} & 946,688 & 91.94\% & 92.06\% & 100.0\% & 77.96\% \\
+\texttt{conv4\_block6\_out} & 495,616 & 92.47\% & 92.47\% & 100.0\% & 84.95\% \\
+\texttt{avg\_pool} & 2,048 & 93.01\% & 93.19\% & 100.0\% & 88.71\% \\
+\bottomrule
+\end{tabular}}
+\par\smallskip
+{\footnotesize\raggedright \footnotesize Identical 742/186 split; fresh streaming 9-D SVD per layer.\par}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{layer_ablation_bar.jpg}
+\caption{QSVC\tsel{} and RBF SVM accuracy at four ResNet50 depths.}
+\label{fig:layer_ablation}
+\end{figure}
+
+The QSVC does best at \texttt{pool1\_pool} (95.16\%) and lower elsewhere
+(91.94--93.01\%), which fits the choice of the shallow tap.
+The lead over \texttt{avg\_pool} is four images, though, so this is support and
+not proof.
+\todo{explain why the \texttt{pool1\_pool} row here (QSVC 95.16\%, SVM 75.81\%)
+differs from the main results (QSVC 94.62\%, tuned SVM 84.95\%) on the same split;
+state whether the layer-ablation SVM is the tuned, calibrated SVM}
+The SVM goes the other way and improves with depth, from 75.81\% to 88.71\%.
+A Euclidean RBF kernel may cope better with compact global features, but we have
+not tested that.
+Even at \texttt{avg\_pool}, the best SVM (88.71\%) stays 4.3~pp behind the QSVC.
+
+% ================================================================
+%  VII. EXTENDED VALIDATION
+% ================================================================
+\section{Extended Validation}\label{sec:extended}
+
+\subsection{Repeated 5-Seed $\times$ 5-Fold Cross-Validation}\label{sec:multiseed}
+
+\begin{table}[!t]
+\renewcommand{\arraystretch}{1.0}
+\caption{Repeated 5-Seed $\times$ 5-Fold CV ($n{=}25$ Folds, 928 Images)}
+\label{tab:multiseed_cv}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\fitcol{%
+\begin{tabular}{lccc}
+\toprule
+\textbf{Classifier} & \textbf{Mean Acc.\ $\pm$ SD} & \textbf{95\% CI} & \textbf{Mean MI Rec.} \\
+\midrule
+Classical SVM (RBF) & $80.47 \pm 2.47\%$ & $[79.45,\;81.49]$ & 99.2\% \\
+Pegasos QSVC\tsel{} & $85.28 \pm 2.54\%$ & $[84.23,\;86.33]$ & 99.9\% \\
+QSVC\tsel{}         & $92.11 \pm 1.67\%$ & $[91.42,\;92.80]$ & 100.0\% \\
+\bottomrule
+\end{tabular}}
+\par\smallskip
+{\footnotesize\raggedright \footnotesize QSVC vs.\ SVM: $+11.64$~pp, 25/25 folds, $t(24){=}21.42$ (naive).\par}
+\end{table}
+
+Table~\ref{tab:multiseed_cv} reports five seeds of stratified 5-fold CV on all 928
+images.
+The QSVC\tsel{} averages $92.11\pm1.67\%$ against $80.47\pm2.47\%$ for the SVM and
+wins all 25 paired folds, a gap of 11.64~pp.
+The naive paired $t$-test ($t(24){=}21.42$) treats overlapping folds as
+independent and exaggerates the evidence.
+A Nadeau--Bengio corrected resampled $t$-test, which we computed from the summary
+statistics above with a test-to-train ratio of 1/4, gives $t\approx7.96$ and
+$p<10^{-6}$; the difference survives.
+\todo{recompute the corrected test from the per-fold accuracies}
+One more caveat: this CV used a configuration chosen with data that include the
+test split, so 92.11\% is also optimistic.
+A fair estimate would rerun the whole configuration search inside every outer
+fold.
+\todo{nested CV with the full sweep inside every outer fold}
+
+The learning curves (Fig.~\ref{fig:learning_curve}) show the QSVC at 100\% training
+accuracy while CV accuracy rises from about 57\% at $N{=}147$ to about 92\% at
+$N{=}742$; the SVM levels off near 81\%.
+Perfect training accuracy together with off-diagonal kernel values near 0.006
+suggests a kernel close to a memorising regime.
+A classical RBF kernel with a tuned bandwidth is therefore an important missing
+baseline.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{learning_curve.jpg}
+\caption{Stratified 5-fold learning curves (mean $\pm$ 1\,SD over 5 seeds).
+\todo{regenerate with the y-axis starting low enough to show the $N{=}147$ point
+quoted in the text}}
+\label{fig:learning_curve}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{cv_boxplot.jpg}
+\caption{Distribution of the 25 fold accuracies for the SVM, Pegasos QSVC\tsel{}
+and QSVC\tsel{}.}
+\label{fig:cv_boxplot}
+\end{figure}
+
+\subsection{Simulated Noise}\label{sec:noise}
+
+We simulate the nine-qubit circuit with Qiskit Aer density-matrix noise and replace
+the noiseless overlap by the Hilbert--Schmidt kernel
+$K[i,j]{=}\mathrm{Tr}(\rho_i\rho_j)$.
+Noise enters as depolarising errors on one- and two-qubit gates
+($p_\text{1q}{=}p_\text{2q}/5$, with $p_\text{2q}\in\{0, 0.001, 0.002, 0.005,
+0.01, 0.02, 0.05\}$) and, in three profiles, as thermal relaxation with the
+$T_1/T_2$ values in Table~\ref{tab:noise}.
+\todo{give the assumed gate durations for the $T_1/T_2$ profiles, and clarify
+how the depolarising error is applied}
+
+The simulation leaves out three things that matter on hardware: finite-shot
+sampling, the compute--uncompute circuit used to estimate each kernel entry (which
+doubles circuit depth), and transpilation to a real coupling map, where the
+wrap-around pair $(8,0)$ would need extra SWAP gates.
+With off-diagonal kernel values near 0.006, a realistic shot budget would also make
+each entry hard to estimate.
+The results below therefore show tolerance to idealised gate noise, not a forecast
+of hardware performance.
+
+The QSVC\tsel{} keeps 94.62\% up to $p_\text{2q}{=}0.002$.
+From $p_\text{2q}{=}0.005$ to $0.02$, and under the moderate and typical NISQ
+profiles, it scores 95.70\%, two images better than without noise, which is too
+small to mean anything.
+The high-noise profile (purity 0.1165) gives 90.32\%, still above the noiseless
+SVM (84.95\%).
+At $p_\text{2q}{=}0.05$ the purity is 0.0355, close to the maximally mixed value
+$2^{-9}\approx0.002$, and accuracy collapses to 53.23\%.
+
+One possible reason for the flat curve at moderate noise is simple.
+A global depolarising channel $\rho\mapsto(1-p)\rho+(p/2^n)I$ turns the kernel into
+$K'=(1-p)^2K+c$ with $c=2p(1-p)/2^n+p^2/2^n$ constant.
+That is an affine change, which mostly rescales $C$ and adds an offset while
+leaving the geometry alone.
+We have not tested this.
+
+\begin{table}[!t]
+\renewcommand{\arraystretch}{1.0}
+\caption{QSVC\tsel{} Accuracy Under Aer Density-Matrix Noise (No Shot Noise)}
+\label{tab:noise}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\fitcol{%
+\begin{tabular}{lccc}
+\toprule
+\textbf{Noise Condition} & $p_\text{2q}$ & \textbf{Mean Purity} & \textbf{QSVC Acc.} \\
+\midrule
+Noiseless baseline & 0.000 & 1.0000 & 94.62\% \\
+Depolar.\ ($p_{2q}=0.001$) & 0.001 & 0.9291 & 94.62\% \\
+Depolar.\ ($p_{2q}=0.002$) & 0.002 & 0.8634 & 94.62\% \\
+Depolar.\ ($p_{2q}=0.005$) & 0.005 & 0.6935 & 95.70\% \\
+Depolar.\ ($p_{2q}=0.01$) & 0.010 & 0.4833 & 95.70\% \\
+Depolar.\ ($p_{2q}=0.02$) & 0.020 & 0.2389 & 95.70\% \\
+Depolar.\ ($p_{2q}=0.05$) & 0.050 & 0.0355 & 53.23\% \\
+NISQ moderate (150/100\,$\mu$s) & 0.005 & 0.5402 & 95.70\% \\
+NISQ typical (100/80\,$\mu$s) & 0.010 & 0.3597 & 95.70\% \\
+NISQ high (50/30\,$\mu$s) & 0.020 & 0.1165 & 90.32\% \\
+\bottomrule
+\end{tabular}}
+\par\smallskip
+{\footnotesize\raggedright \footnotesize $p_\text{1q}{=}p_\text{2q}/5$. NISQ profiles give $T_1/T_2$ and combine relaxation with depolarisation. RF: Random Forest.\par}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{noise_degradation.jpg}
+\caption{QSVC\tsel{} accuracy and mean state purity $\mathrm{Tr}(\rho^2)$ under
+Aer density-matrix noise. \todo{use a log x-axis and add a shot-noise curve}}
+\label{fig:noise}
+\end{figure}
+
+\subsection{Bidirectional Transfer Between the Khan Scans and PTB-XL}
+
+\begin{table}[!t]
+\renewcommand{\arraystretch}{1.0}
+\caption{Transfer Between Khan Scans (A) and Rendered PTB-XL (B)}
+\label{tab:bidirectional}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\fitcol{%
+\begin{tabular}{llcccc}
+\toprule
+\textbf{Train} & \textbf{Test} & \textbf{Model} & \textbf{Acc.} & \textbf{F1} & \textbf{MI Rec.} \\
+\midrule
+A & A & SVM  & 84.95\% & 84.10\% & 100.00\% \\
+A & A & QSVC\tsel{} & 94.62\% & 94.39\% & 100.00\% \\
+\midrule
+A & B & SVM  & 18.12\% & 11.60\% &   0.00\% \\
+A & B & QSVC\tsel{} & 13.10\% &  5.79\% &   0.00\% \\
+\midrule
+B & B & SVM  & 25.07\% & 17.33\% &  70.73\% \\
+B & B & QSVC & 25.57\% & 23.75\% &  18.53\% \\
+\midrule
+B & A & SVM  & 22.04\% & 14.99\% &   0.00\% \\
+B & A & QSVC & 18.28\% &  7.73\% &   0.00\% \\
+\bottomrule
+\end{tabular}}
+\par\smallskip
+{\footnotesize\raggedright \footnotesize PTB-XL train: 300/class from folds 1--8; test: folds 9+10 ($N{=}4{,}184$).\par}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{bidirectional_transfer_matrix.jpg}
+\caption{Transfer accuracy heatmaps between Khan scans (A) and rendered PTB-XL
+waveforms (B) in the frozen 9-D SVD space.}
+\label{fig:bidirectional}
+\end{figure}
+
+Models trained on the Khan scans reach 18.12\% (SVM) and 13.10\% (QSVC\tsel{}) on
+PTB-XL, with no MI recall at all; in the reverse direction they get 22.04\% and
+18.28\%.
+Even when trained and tested on PTB-XL (B$\to$B), accuracy is only
+25.07--25.57\%, or 27.39\% for the QSVC and 29.42\% for the SVM when the SVD is
+refitted on PTB-XL folds 1--8.
+That is about what guessing among four balanced classes would give.
+It changes how the experiment should be read: the frozen pipeline cannot learn the
+rendered PTB-XL task even in-domain, so the cross-domain numbers mix domain shift
+with a failure of the representation or of the label mapping.
+They are not a clean measure of the domain gap.
+Matplotlib renders also look quite unlike scanned paper traces.
+Before any claim about use across institutions, the pipeline needs domain
+standardisation or a fine-tuned backbone, and it needs testing on scanned or
+photographed ECGs from elsewhere.
+
+\subsection{Inference Latency}
+
+\begin{table}[!t]
+\renewcommand{\arraystretch}{1.0}
+\caption{Single-Sample Latency (CPU, Mean $\pm$ SD, $N{=}20$ Runs)}
+\label{tab:latency}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\fitcol{%
+\begin{tabular}{lcc}
+\toprule
+\textbf{Pipeline Stage} & \textbf{Mean (ms)} & \textbf{SD (ms)} \\
+\midrule
+Heuristic validator (11 spatial/FFT checks) & 529.8 & 104.3 \\
+MobileNetV2 gatekeeper                      & 224.4 &  68.4 \\
+Preprocessing (fixed threshold + JPEG)      & 272.2 &  68.6 \\
+Periodicity + axis-angle gate               &   7.9 &   1.2 \\
+ResNet50 \texttt{pool1\_pool} (462,400-D)   &  25.1 &   6.6 \\
+Truncated SVD + MinMax (9-D)                &   2.4 &   1.8 \\
+\midrule
+Classical RBF SVM                           &   7.9 &   2.3 \\
+QSVC statevector preparation (9 qubits)     &   9.8 &   3.1 \\
+QSVC kernel overlap + predict ($N{=}742$)   &  15.3 &  11.5 \\
+\textbf{QSVC classifier total}              & \textbf{25.1} & \textbf{13.5} \\
+Pegasos QSVC classifier total               &  20.9 &   6.4 \\
+\midrule
+\textbf{Core QSVC} (preproc.\ + ResNet + SVD + QSVC) & \textbf{324.8} & --- \\
+\textbf{Full gated QSVC} (+ all 3 gates)    & \textbf{1087.0} & --- \\
+Activation heatmap (\texttt{conv5\_block3\_out}) & 1188.2 & 373.8 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip
+{\footnotesize\raggedright \footnotesize Intel Core i7-13620H, 16\,GB RAM, no GPU.\par}
+\end{table}
+
+On a single $2213{\times}1572$ scan (\texttt{Normal(1).jpg}), 20 runs give
+324.8\,ms for the core QSVC path: 272.2\,ms of preprocessing, 25.1\,ms for
+ResNet50, 2.4\,ms for the SVD and 25.1\,ms for classification.
+The full gated path takes 1.09\,s on CPU alone (Table~\ref{tab:latency}).
+
+\subsection{Activation Heatmaps}\label{sec:saliency}
+
+The prototype returns an activation heatmap (the backend route is still called
+\texttt{/predict/gradcam}).
+It blends the $11{\times}11$ \texttt{conv5\_block3\_out} activation magnitude onto
+the $340{\times}340$ preprocessed image (Fig.~\ref{fig:gradcam}).
+This is not Grad-CAM, and it does not explain the QSVC: the classifier uses
+SVD-projected \texttt{pool1\_pool} features, not \texttt{conv5}, and no gradient
+from the decision function is involved.
+In the four examples, all correctly classified, the heat lies mostly on the ECG
+trace and not on blank margins.
+We did not measure this, no cardiologist reviewed the maps, and we draw no
+conclusion about which leads or segments drive any class.
+\todo{replace with occlusion sensitivity or autodiff attribution through
+preprocessing, SVD and kernel, and add deletion/insertion or pointing-game tests}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\linewidth]{gradcam_4class.jpg}
+\caption{Activation heatmaps from frozen ResNet50 \texttt{conv5\_block3\_out},
+blended on preprocessed inputs for one example per class, all correctly
+classified by the QSVC\tsel{}. These maps are illustrative and are not attributions
+of the classifier. \todo{define or remove the file names Normal(1), HB(1), MI(1), PMI(1)}}
+\label{fig:gradcam}
+\end{figure*}
+
+% ================================================================
+%  VIII. DISCUSSION
+% ================================================================
+\section{Discussion}\label{sec:discussion}
+
+On this pipeline a nine-qubit fidelity kernel beats a tuned RBF SVM, 93.01\% to
+84.95\%, but it does not beat random forest or gradient-boosted trees, which reach
+90--92\% on the same nine features.
+There are two ways to read that.
+Perhaps the quantum kernel supplies a better notion of similarity for these
+features.
+Perhaps the SVM is simply under-tuned: only $C$ was searched, the chosen value sat
+at the grid edge and the bandwidth stayed fixed, while the QSVC got a
+400-configuration search.
+Our data cannot tell these apart.
+Since a nine-qubit kernel can be simulated classically, a bandwidth-tuned RBF SVM,
+other kernels and larger classical models are the experiments that would settle it.
+
+The ablation gives clearer messages.
+Scaling to $[0,\pi]$ and closing the ring each helped on average, while removing
+entanglement or using $Y$-type interactions hurt.
+The gains are a few images, and the interaction between the two factors is
+unresolved.
+KTA did not track accuracy across the 80 kernels we examined.
+
+Transfer fails for every model, and it fails worst for the QSVC.
+Three explanations are plausible: a frozen ImageNet backbone that was never
+adapted to ECG images, class labels that are tangled up with acquisition setting
+inside the training collection, and a fidelity kernel with near-zero off-diagonal
+values that reacts strongly to shifts in the feature distribution.
+Our experiments do not separate them.
+
+% ================================================================
+%  IX. LIMITATIONS
+% ================================================================
+\section{Limitations}\label{sec:limitations}
+
+\begin{enumerate}[leftmargin=*,label=\arabic*),itemsep=2pt,parsep=0pt,topsep=1pt]
+  \item The deployed circuit, the Pegasos tuning and every ablation were scored on
+    the test split. Only the 93.01\% result uses nested selection.
+  \item The SVM was tuned over $C$ alone, and $C$ landed on the grid boundary. We
+    did not evaluate a bandwidth-tuned or higher-dimensional classical model, nor
+    a fine-tuned CNN or vision transformer, and the qubit budget holds our features
+    to nine dimensions.
+  \item With 928 images (186 in the holdout), single-split intervals span about 5 to
+    6~pp. The classes were collected in different hospital units, and we could not
+    confirm a patient-level split.
+  \item Paired CV folds overlap, most $p$-values are uncorrected, and the
+    sub-additive interaction is not statistically resolved.
+  \item ECE rests on 186 images in 15 bins, and the QSVC and Pegasos probabilities
+    have no separate calibration.
+  \item The 45-image perturbation cohort has two imbalanced classes, and in most
+    conditions the QSVC is indistinguishable from always answering the majority
+    class.
+  \item The frozen pipeline does not transfer: 34.09\% for the QSVC on the Jain
+    collection and 13.10\% on rendered PTB-XL, where even in-domain accuracy is
+    near chance. The PTB-XL experiment is further muddied by its label mapping and
+    rendering.
+  \item The noise simulations omit shot noise, the compute--uncompute circuit and
+    transpilation, and we ran nothing on real quantum hardware.
+  \item Exact fidelity kernels cost $O(N_\text{train}\cdot2^n)$ per query, so
+    multi-hospital datasets ($N{>}10^4$) would need Nystr\"{o}m landmarks or
+    sketching.
+  \item The heatmap is not a faithful attribution, the gates were not evaluated on
+    held-out data, and the prototype had no clinical evaluation.
+\end{enumerate}
+
+% ================================================================
+%  X. CONCLUSION
+% ================================================================
+\section{Conclusion}\label{sec:conclusion}
+
+We treated the quantum feature map as a design space on top of a fixed ResNet50 and
+SVD representation of ECG images.
+With circuit selection nested in the training set, a nine-qubit QSVC scores 93.01\%
+on held-out data (95\% CI 89.35--96.67\%) and clearly beats a tuned RBF SVM, but it
+cannot be separated from tree ensembles, and a test-selected circuit that reaches
+94.62\% is optimistic.
+Scaling inputs to $[0,\pi]$ and closing the qubit ring each helped on average; their
+joint gain fell short of additive, though within seed variability.
+KTA failed as a way to choose circuits.
+Transfer to external collections failed for every model and worst for the QSVC,
+which points to the frozen feature extractor and the training data as the main
+obstacles.
+Simulated gate noise without shot noise left accuracy intact at moderate error
+rates.
+We also describe a research prototype with OOD gating that has not been clinically
+evaluated.
+The next steps are nested selection throughout, stronger and better-tuned classical
+baselines, domain-adapted feature extractors, noise studies with shots and
+transpilation, and testing on external scanned ECGs with clinical review.
+
+\section*{Ethics and Intended Use}
+
+This study uses a public, de-identified image collection released under
+CC BY 4.0 and involved no new patient data.
+\todo{add an institutional ethics statement if required by IEEE Access or your
+institution}
+The prototype is for research only, is not a medical device, and must not be used
+for diagnosis or triage.
+
+\section*{Code and Data Availability}
+
+The four-class ECG image collection is on Mendeley Data~\cite{ref28}
+(CC BY 4.0, doi:10.17632/gwbz3fsgp8.2).
+Source code is at \url{https://github.com/karthikspoojary/QuCardio}.
+\todo{archive the code on Zenodo (or similar) with a DOI, and include the split
+indices, seeds and a pinned requirements file}
+
+\section*{Acknowledgment}
+
+The authors thank Khan et al.\ for releasing the ECG image dataset, the Qiskit
+contributors for open-source simulation tools, and the Department of Computer
+Science and Engineering, St Joseph Engineering College, Mangaluru.
+\todo{if generative AI tools were used to produce any of the text, disclose this
+here as IEEE Access requires}
+
+% ================================================================
+%  REFERENCES
+% ================================================================
+\scriptsize
+\renewcommand{\baselinestretch}{0.85}\selectfont
+\begin{thebibliography}{00}
+\setlength{\itemsep}{0pt}
+\setlength{\parskip}{0pt}
+
+\bibitem{ref1} World Health Organization, ``Cardiovascular diseases (CVDs),'' Fact Sheet, Jul.~31, 2025. [Online]. Available: https://www.who.int/news-room/fact-sheets/detail/cardiovascular-diseases-(cvds).
+\bibitem{ref2} F.~Vasquez-Iturralde, M.~J.~Flores-Calero, F.~Grijalva, and A.~Rosales-Acosta, ``Automatic classification of cardiac arrhythmias using deep learning techniques: A systematic review,'' \textit{IEEE Access}, vol.~12, pp.~118467--118492, 2024, doi:~10.1109/ACCESS.2024.3408282.
+\bibitem{ref3} O.~Yildirim, P.~Plawiak, R.-S.~Tan, and U.~R.~Acharya, ``Arrhythmia detection using deep convolutional neural network with long duration ECG signals,'' \textit{Comput.\ Biol.\ Med.}, vol.~102, pp.~411--420, 2018, doi:~10.1016/j.compbiomed.2018.09.009.
+\bibitem{ref4} V.~Havlicek \textit{et al.}, ``Supervised learning with quantum-enhanced feature spaces,'' \textit{Nature}, vol.~567, pp.~209--212, Mar.~2019, doi:~10.1038/s41586-019-0980-2.
+\bibitem{ref5} H.-Y.~Huang \textit{et al.}, ``Power of data in quantum machine learning,'' \textit{Nature Commun.}, vol.~12, art.~no.~2631, May~2021, doi:~10.1038/s41467-021-22539-9.
+\bibitem{ref6} J.~Biamonte \textit{et al.}, ``Quantum machine learning,'' \textit{Nature}, vol.~549, pp.~195--202, Sep.~2017, doi:~10.1038/nature23474.
+\bibitem{ref7} S.~Prabhu, S.~Gupta, G.~M.~Prabhu, A.~V.~Dhanuka, and K.~V.~Bhat, ``QuCardio: Application of quantum machine learning for detection of cardiovascular diseases,'' \textit{IEEE Access}, vol.~11, pp.~136122--136135, 2023, doi:~10.1109/ACCESS.2023.3338145.
+\bibitem{ref8} V.~Jain, N.~Arora, and A.~Gupta, ``Quantum-assisted cardiac diseases diagnosis and prediction using ECG images,'' \textit{J.~Supercomput.}, vol.~81, no.~15, art.~no.~1439, 2025, doi:~10.1007/s11227-025-07939-8.
+\bibitem{ref9} M.~Y.~Ramkhelawan, S.~Grandhi, and S.~Wibowo, ``A hybrid quantum-classical deep learning algorithm for efficient arrhythmia classification,'' in \textit{Proc.\ IEEE/ACIS SNPD}, 2025, pp.~405--410, doi:~10.1109/SNPD65828.2025.11254081.
+\bibitem{ref10} Z.~{\"O}zpolat and M.~Karabatak, ``Performance evaluation of quantum-based machine learning algorithms for cardiac arrhythmia classification,'' \textit{Diagnostics}, vol.~13, no.~6, art.~no.~1099, 2023, doi:~10.3390/diagnostics13061099.
+% TODO: the project report gives a different first-author initial and a different title for the next entry (same DOI); check against the DOI landing page.
+\bibitem{ref11} G.~Aksoy and Z.~{\"O}zpolat, ``Comparative analysis of classical and quantum SVM models on medical diagnosis datasets,'' \textit{Int.\ J.\ Sustain.\ Eng.\ Technol.}, vol.~9, no.~1, pp.~80--93, 2025, doi:~10.62301/usmtd.1716034.
+\bibitem{ref12} K.~L.~Soon \textit{et al.}, ``Early cardiovascular disease detection using hierarchical quantum ensemble model,'' \textit{Comput.\ Methods Biomech.\ Biomed.\ Eng.}, Jan.~2026, doi:~10.1080/10255842.2025.2612536.
+\bibitem{ref13} A.~E.~Setiawan \textit{et al.}, ``A systematic literature review of quantum machine learning for medical: trends, datasets, topics, and methods,'' \textit{Int.\ J.\ Cogn.\ Comput.\ Eng.}, 2026, doi:~10.1016/j.ijcce.2026.05.002.
+\bibitem{ref14} K.~He, X.~Zhang, S.~Ren, and J.~Sun, ``Deep residual learning for image recognition,'' in \textit{Proc.\ IEEE CVPR}, Jun.~2016, pp.~770--778, doi:~10.1109/CVPR.2016.90.
+\bibitem{ref15} H.~S.~B.~Gummadi \textit{et al.}, ``Quantum-based convolutional neural network model for efficient cardiovascular disease prediction,'' in \textit{Proc.\ IEEE AIBThings}, 2025, pp.~1--7, doi:~10.1109/AIBThings66987.2025.11296156.
+\bibitem{ref16} S.~Shalev-Shwartz, Y.~Singer, N.~Srebro, and A.~Cotter, ``Pegasos: Primal estimated sub-gradient solver for SVM,'' \textit{Math.\ Program.}, vol.~127, no.~1, pp.~3--30, 2011, doi:~10.1007/s10107-010-0420-4.
+\bibitem{ref17} M.~Sandler \textit{et al.}, ``MobileNetV2: Inverted residuals and linear bottlenecks,'' in \textit{Proc.\ IEEE/CVF CVPR}, Jun.~2018, pp.~4510--4520, doi:~10.1109/CVPR.2018.00474.
+\bibitem{ref18} A.~H.~Khan, M.~Hussain, and M.~K.~Malik, ``ECG images dataset of cardiac and COVID-19 patients,'' \textit{Data in Brief}, vol.~34, art.~no.~106762, 2021, doi:~10.1016/j.dib.2021.106762.
+\bibitem{ref19} Q.~McNemar, ``Note on the sampling error of the difference between correlated proportions or percentages,'' \textit{Psychometrika}, vol.~12, no.~2, pp.~153--157, 1947, doi:~10.1007/BF02295996.
+\bibitem{ref20} Qiskit contributors, ``Qiskit: An open-source framework for quantum computing,'' Zenodo, 2023, doi:~10.5281/zenodo.2573505.
+\bibitem{ref21} N.~Cristianini, J.~Shawe-Taylor, A.~Elisseeff, and J.~Kandola, ``On kernel-target alignment,'' in \textit{Advances in Neural Information Processing Systems 14}, 2001, pp.~367--373.
+\bibitem{ref22} S.~Thanasilp, S.~Wang, M.~Cerezo, and Z.~Holmes, ``Exponential concentration in quantum kernel methods,'' \textit{Nature Commun.}, vol.~15, art.~no.~5200, 2024, doi:~10.1038/s41467-024-49287-w.
+\bibitem{ref23} M.~Cao \textit{et al.}, ``ECG heartbeat classification using deep transfer learning with convolutional neural network and STFT technique,'' \textit{J.~Phys.:\ Conf.\ Ser.}, vol.~2547, art.~no.~012031, 2023.
+\bibitem{ref24} E.~Oladipo, S.~Nazrul, and M.~Nafea, ``Benchmarking deep learning architectures for ECG-based multi-label heart disease prediction using MIMIC-IV database,'' in \textit{Proc.\ IEEE CBMS}, Jun.~2025, pp.~795--800.
+\bibitem{ref25} H.~Zhang \textit{et al.}, ``Advanced ECG feature extraction and SVM classification for predicting defibrillation success in OHCA,'' \textit{Front.\ Cardiovasc.\ Med.}, vol.~12, art.~no.~1550422, 2025.
+\bibitem{ref26} F.~Pedregosa \textit{et al.}, ``Scikit-learn: Machine learning in Python,'' \textit{J.~Mach.\ Learn.\ Res.}, vol.~12, pp.~2825--2830, 2011.
+\bibitem{ref27} R.~R.~Selvaraju \textit{et al.}, ``Grad-CAM: Visual explanations from deep networks via gradient-based localization,'' in \textit{Proc.\ IEEE ICCV}, Oct.~2017, pp.~618--626.
+\bibitem{ref28} A.~H.~Khan and M.~Hussain, ``ECG images dataset of cardiac patients,'' Mendeley Data, V2, Mar.~19, 2021, doi:~10.17632/gwbz3fsgp8.2.
+\bibitem{refgb08} \todo{complete citation of the conference/preprint version: authors, ``A systematic ablation of quantum kernel circuits for four-class ECG image classification,'' venue, year}
+
+\end{thebibliography}
+
+% ================================================================
+%  AUTHOR BIOGRAPHIES  (IEEE Access requires a short bio for every author)
+% ================================================================
+\normalsize
+\begin{IEEEbiographynophoto}{Saumya Y M}
+\todo{short biography}
+\end{IEEEbiographynophoto}
+\begin{IEEEbiographynophoto}{Vaishnavi B Devadiga}
+\todo{short biography}
+\end{IEEEbiographynophoto}
+\begin{IEEEbiographynophoto}{Karthik S Poojary}
+\todo{short biography}
+\end{IEEEbiographynophoto}
+\begin{IEEEbiographynophoto}{Austin Dsouza}
+\todo{short biography}
+\end{IEEEbiographynophoto}
+\begin{IEEEbiographynophoto}{Daniel Loy Braggs}
+\todo{short biography}
+\end{IEEEbiographynophoto}
+\begin{IEEEbiographynophoto}{Elwin Jason Pereira}
+\todo{short biography}
+\end{IEEEbiographynophoto}
+
+\end{document}
