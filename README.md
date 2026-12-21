@@ -1,6 +1,6 @@
-# QuCardio — Quantum ECG Classification System
+# QKernel-ECG (Repository: `QuCardio`)
 
-> **Classify cardiovascular conditions from ECG images using quantum machine learning — with statistical validation, confidence calibration, and a real-time clinical web interface.**
+> **Research prototype accompanying the 2027 AISEE paper *"A Systematic Ablation of Quantum Kernel Circuits for Four-Class ECG Image Classification"*** (Note: this repository hosts the **QKernel-ECG** research prototype and evaluation scripts; the repository name `QuCardio` reflects early development naming and is distinct from Prabhu *et al.*'s *QuCardio* paper.)
 
 [![Python 3.10](https://img.shields.io/badge/Python-3.10-blue)](https://www.python.org/)
 [![Qiskit 0.45](https://img.shields.io/badge/Qiskit-0.45-purple)](https://qiskit.org/)

@@ -116,3 +116,19 @@ Thumbs.db
 # Jupyter Notebooks Output
 # ============================
 .ipynb_checkpoints/
+
+# ============================
+# LaTeX Build Artifacts
+# ============================
+*.aux
+*.log
+*.out
+*.toc
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.nav
+*.snm
+*.vrb

@@ -49,7 +49,7 @@ Cardiovascular disease is the leading cause of death worldwide, and the electroc
 
 Classical deep learning methods for ECG analysis achieve high accuracy on large signal datasets but tend to saturate on small multi-class image datasets. Quantum kernel methods offer an alternative by embedding classical features into a high-dimensional Hilbert space in which classes may become more separable. Existing quantum ECG classifiers, including the base study by Prabhu et al. [1], report single accuracy figures without systematic study of the quantum circuit design, without statistical validation of the reported advantage, and without a deployed system. The problem addressed here is the absence of an end-to-end, experimentally validated and deployable quantum ECG classification pipeline.
 
-The proposed pipeline applies a seven-step OpenCV preprocessing stage to remove grid lines and scan artefacts, extracts 462,400-dimensional spatial features from the pool1\_pool layer of a frozen ResNet50, compresses them to nine dimensions using Truncated Singular Value Decomposition, and scales the result to the [0, pi] range before quantum encoding. Three classifiers are evaluated: a classical Support Vector Machine (SVM), a Quantum Support Vector Classifier (QSVC) built on a nine-qubit ZZFeatureMap circuit, and a Multiclass Pegasos QSVC. On a held-out test set of 186 images the QSVC attains 94.62% accuracy, against 84.95% for the classical SVM. An ablation study shows that the entanglement topology accounts for 4.84 percentage points of accuracy and the feature encoding range for a further 2.15 percentage points. McNemar's test confirms that the advantage of the quantum kernel over the classical SVM is statistically significant (p = 0.0013).
+The proposed pipeline applies a seven-step OpenCV preprocessing stage to remove grid lines and scan artefacts, extracts 462,400-dimensional spatial features from the pool1\_pool layer of a frozen ResNet50, compresses them to nine dimensions using Truncated Singular Value Decomposition, and scales the result to the [0, pi] range before quantum encoding. Three classifiers are evaluated: a classical Support Vector Machine (SVM), a Quantum Support Vector Classifier (QSVC) built on a nine-qubit ZZFeatureMap circuit, and a Multiclass Pegasos QSVC. On a held-out test set of 186 images the QSVC attains an exploratory accuracy of 94.62%, against 84.95% for the classical SVM. An ablation study shows that the entanglement topology accounts for 4.84 percentage points of accuracy and the feature encoding range for a further 2.15 percentage points. McNemar's test confirms that the advantage of the quantum kernel over the classical SVM is statistically significant (p = 0.0013), though overlapping confidence intervals with stronger ensemble baselines (Random Forest, XGBoost) indicate the quantum advantage is not formally resolved.
 
 The system is deployed as a web application with a FastAPI backend and a React frontend, supporting single and batch diagnosis, calibrated confidence scores and PDF report generation. Automated screening of this kind reduces the diagnostic workload on cardiologists and shortens the reporting delay in centres where specialist review is not immediately available, at no additional hardware cost beyond a standard workstation.
 
@@ -737,7 +737,7 @@ All three models produce calibrated probabilities within acceptable bounds, with
 
 ![Accuracy comparison across all models](../../results/paper/main/classical_baselines.png)
 
-Every model was evaluated on the same held-out test set of 186 images drawn from the stratified 20% split.
+Every model was evaluated on the same 186-image test set drawn from the stratified 20% split. Because this set was also used during the selection of circuit hyperparameters across the 400-configuration sweep, the accuracy values reported here serve as exploratory holdout estimates of model capacity on this dataset, rather than perfectly unbiased measures of final generalization.
 
 **Table 7.1: Model Performance Comparison**
 
@@ -749,9 +749,9 @@ Every model was evaluated on the same held-out test set of 186 images drawn from
 | Random Forest | 91.94% | 0.912 | Not reported | — |
 | k-Nearest Neighbours | 84.95% | 0.836 | Not reported | — |
 
-The QSVC leads all four baselines with 94.62% accuracy. The Pegasos QSVC at 91.94% falls 1.11 percentage points short of the 93.05% reported in [1], which is attributed to stricter leakage control, since both the SVD reducer and the scaler are fitted here on the training data alone.
+The QSVC leads all four baselines with an exploratory accuracy of 94.62%. The Pegasos QSVC at 91.94% falls 1.11 percentage points short of the 93.05% reported in [1], which is attributed to stricter leakage control, since both the SVD reducer and the scaler are fitted here on the training data alone.
 
-Two further entries merit comment. Random Forest reaches 91.94% without any quantum component, which indicates that the nine-dimensional SVD features already carry strong discriminative signal; the quantum kernel therefore improves on an informative representation rather than compensating for a weak one. k-Nearest Neighbours matches the classical SVM exactly at 84.95%, but the two classifiers do not produce the same predictions: their macro F1 scores differ, at 0.836 against 0.841, which indicates that they misclassify different samples and arrive at the same total by coincidence.
+Two further entries merit comment. Random Forest and XGBoost (see Chapter 4 validation) both cluster around 91.94% to 92% without any quantum component, which indicates that the nine-dimensional SVD features already carry strong discriminative signal; the quantum kernel therefore improves on an informative representation rather than compensating for a weak one. While the quantum kernel achieves the highest point estimate, the overlapping confidence intervals against these strong ensemble baselines indicate that the margin of advantage is not statistically resolved. k-Nearest Neighbours matches the classical SVM exactly at 84.95%, but the two classifiers do not produce the same predictions: their macro F1 scores differ, at 0.836 against 0.841, which indicates that they misclassify different samples and arrive at the same total by coincidence.
 
 **Figure 7.2: QSVC confusion matrix**
 
@@ -930,7 +930,7 @@ Several directions remain open.
 
 # REFERENCES
 
-[1] S. Prabhu, S. Gupta, G. M. Prabhu, A. V. Dhanuka, and K. V. Bhat, "QuCardio: Application of quantum machine learning for detection of cardiovascular diseases," *IEEE Access*, vol. 11, pp. 136835-136851, 2023, doi: 10.1109/ACCESS.2023.3338145.
+[1] S. Prabhu, S. Gupta, G. M. Prabhu, A. V. Dhanuka, and K. V. Bhat, "QuCardio: Application of quantum machine learning for detection of cardiovascular diseases," *IEEE Access*, vol. 11, pp. 136122-136135, 2023, doi: 10.1109/ACCESS.2023.3338145.
 
 [2] V. Havlicek, A. D. Corcoles, K. Temme, A. W. Harrow, A. Kandala, J. M. Chow, and J. M. Gambetta, "Supervised learning with quantum-enhanced feature spaces," *Nature*, vol. 567, pp. 209-212, Mar. 2019, doi: 10.1038/s41586-019-0980-2.
 
@@ -940,9 +940,9 @@ Several directions remain open.
 
 [5] K. He, X. Zhang, S. Ren, and J. Sun, "Deep residual learning for image recognition," in *Proc. IEEE Conf. Comput. Vis. Pattern Recognit. (CVPR)*, Jun. 2016, pp. 770-778, doi: 10.1109/CVPR.2016.90.
 
-[6] M. Y. Ramkhelawan, S. Grandhi, and S. Wibowo, "A hybrid quantum-classical deep learning algorithm for efficient arrhythmia classification," in *Proc. IEEE/ACIS Int. Conf. Softw. Eng., Artif. Intell., Netw. Parallel/Distrib. Comput. (SNPD)*, 2025, pp. 1-6, doi: 10.1109/SNPD62189.2025.10985682.
+[6] M. Y. Ramkhelawan, S. Grandhi, and S. Wibowo, "A hybrid quantum-classical deep learning algorithm for efficient arrhythmia classification," in *Proc. IEEE/ACIS 29th Int. Conf. Softw. Eng., Artif. Intell., Netw. Parallel/Distrib. Comput. (SNPD)*, 2025, pp. 405-410, doi: 10.1109/SNPD65828.2025.11254081.
 
-[7] V. Jain, N. Arora, and A. Gupta, "Quantum-assisted cardiac diseases diagnosis and prediction using ECG images," *J. Supercomput.*, vol. 81, art. no. 1439, 2025, doi: 10.1007/s11227-025-07939-8.
+[7] V. Jain, N. Arora, and A. Gupta, "Quantum-assisted cardiac diseases diagnosis and prediction using ECG images," *J. Supercomput.*, vol. 81, no. 15, art. no. 1439, 2025, doi: 10.1007/s11227-025-07939-8.
 
 [8] Z. Ozpolat and M. Karabatak, "Performance evaluation of quantum-based machine learning algorithms for cardiac arrhythmia classification," *Diagnostics*, vol. 13, no. 6, art. no. 1099, 2023, doi: 10.3390/diagnostics13061099.
 
@@ -950,13 +950,13 @@ Several directions remain open.
 
 [10] O. Yildirim, P. Plawiak, R.-S. Tan, and U. R. Acharya, "Arrhythmia detection using deep convolutional neural network with long duration ECG signals," *Comput. Biol. Med.*, vol. 102, pp. 411-420, 2018, doi: 10.1016/j.compbiomed.2018.09.009.
 
-[11] F. Vasquez-Iturralde, M. J. Flores-Calero, F. Grijalva, and A. Rosales-Acosta, "Automatic classification of cardiac arrhythmias using deep learning techniques: A systematic review," *IEEE Access*, vol. 12, pp. 1-15, 2024, doi: 10.1109/ACCESS.2024.3408282.
+[11] F. Vasquez-Iturralde, M. J. Flores-Calero, F. Grijalva, and A. Rosales-Acosta, "Automatic classification of cardiac arrhythmias using deep learning techniques: A systematic review," *IEEE Access*, vol. 12, pp. 118467-118492, 2024, doi: 10.1109/ACCESS.2024.3408282.
 
 [12] K. L. Soon, W. L. Pang, H. H. Goh, Y. W. Sim, S. K. Phang, H. L. Choo, L. T. Soon, and N. S. Lai, "Early cardiovascular disease detection using hierarchical quantum ensemble model," *Comput. Methods Biomech. Biomed. Eng.*, published online Jan. 2026, doi: 10.1080/10255842.2025.2612536.
 
-[13] A. E. Setiawan, S. Rustad, A. Syukur, M. A. Soeleman, G. F. Shidik, M. Akrom, and A. W. Setiawan, "A systematic literature review of quantum machine learning for medical applications: Trends, datasets, topics and methods," *Int. J. Cogn. Comput. Eng.*, vol. 7, pp. 609-630, 2026, doi: 10.1016/j.ijcce.2026.05.002.
+[13] A. E. Setiawan, S. Rustad, A. Syukur, M. A. Soeleman, G. F. Shidik, I. L. Mahargya, M. Akrom, and A. W. Setiawan, "A systematic literature review of quantum machine learning for medical: trends, datasets, topics, and methods," *Int. J. Cogn. Comput. Eng.*, published online 2026, doi: 10.1016/j.ijcce.2026.05.002.
 
-[14] I. Aksoy and Z. Ozpolat, "Comparison of SVM, QSVM and Pegasos-QSVM algorithms on different medical datasets," *Int. J. Sustain. Eng. Technol.*, vol. 9, no. 1, pp. 80-93, 2025, doi: 10.62301/usmtd.1716034.
+[14] G. Aksoy and Z. Ozpolat, "Comparative analysis of classical and quantum SVM models on medical diagnosis datasets," *Int. J. Sustain. Eng. Technol.*, vol. 9, no. 1, pp. 80-93, 2025, doi: 10.62301/usmtd.1716034.
 
 [15] E. I. Elsedimy, S. M. M. AboHashish, and F. Algarni, "New cardiovascular disease prediction approach using support vector machine and quantum-behaved particle swarm optimization," *Multimedia Tools Appl.*, vol. 83, pp. 23901-23928, 2024, doi: 10.1007/s11042-023-16194-z.
 
@@ -964,7 +964,7 @@ Several directions remain open.
 
 [17] N. Cristianini, J. Shawe-Taylor, A. Elisseeff, and J. Kandola, "On kernel-target alignment," in *Advances in Neural Information Processing Systems 14 (NIPS)*, 2001, pp. 367-373.
 
-[18] World Health Organization, "Cardiovascular diseases (CVDs)," WHO Fact Sheet, Geneva, Switzerland. [Online]. Available: https://www.who.int/news-room/fact-sheets/detail/cardiovascular-diseases-(cvds) [Accessed: *(date)*].
+[18] World Health Organization, "Cardiovascular diseases (CVDs)," WHO Fact Sheet, Geneva, Switzerland, Jul. 2025. [Online]. Available: https://www.who.int/news-room/fact-sheets/detail/cardiovascular-diseases-(cvds) [Accessed: 18 Sep. 2026].
 
 [19] Indian Council of Medical Research, "India State-Level Disease Burden Initiative: Cardiovascular Diseases," ICMR Report, New Delhi, India, 2023.
 

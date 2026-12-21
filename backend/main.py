@@ -527,6 +527,16 @@ def is_valid_ecg_image(img_gray: np.ndarray, img_bgr: np.ndarray | None = None) 
             f"(need width ≥ 1.1× height). ECG recordings are always landscape-oriented."
         )
 
+    # ── 2b. Polarity normalisation ────────────────────────────────────────────
+    # Some ECG datasets (e.g. Mendeley hospital scans) use dark-background paper
+    # (white traces on black).  Detect by median brightness: if the median pixel
+    # is dark (< 128) the image is inverted — flip it so all subsequent checks
+    # (which assume light background / dark traces) work unchanged.
+    if float(np.median(img_gray)) < 128:
+        img_gray = 255 - img_gray
+        if img_bgr is not None:
+            img_bgr = 255 - img_bgr
+
     # ── 3. Color saturation check — ECG paper has no vivid colors ─────────────
     # Webpage screenshots, UI mockups, and colored charts contain vivid colored pixels
     # (buttons, headers, highlighted text). ECG paper has almost zero saturation.
@@ -558,9 +568,11 @@ def is_valid_ecg_image(img_gray: np.ndarray, img_bgr: np.ndarray | None = None) 
         )
 
     # ── 6. Dark pixel count within reasonable bounds ───────────────────────────
+    # Lower bound 0.002: some clinical ECG prints use very thin/light traces that
+    # produce <0.5% dark pixels at threshold=80; 0.002 still rejects blank pages.
     dark_mask  = img_gray < 80
     dark_ratio = dark_mask.sum() / img_gray.size
-    if dark_ratio < 0.005:
+    if dark_ratio < 0.002:
         return False, "No signal lines detected — image appears blank or invalid."
     if dark_ratio > 0.3:
         return False, "Image has too many dark areas to be an ECG."
@@ -571,15 +583,15 @@ def is_valid_ecg_image(img_gray: np.ndarray, img_bgr: np.ndarray | None = None) 
     # cover ≥80% of rows; fewer-lead or smaller prints (e.g. 3–4 leads as in
     # Jain Dataset 2, 421×593 px) cover 30–65% of rows due to larger inter-lead
     # margins.  Some clinical ECG prints have large header/footer whitespace and
-    # cover as few as 25% of rows.  We use 25% as the lower bound — this still
-    # rejects plain text documents (dark glyphs only in narrow bands) while
-    # accepting all real ECG image formats observed across both datasets.
+    # cover as few as 19% of rows (observed in Normal Person dataset).
+    # Lowered to 0.15 — still rejects plain text documents (dark glyphs only in
+    # a narrow band) while accepting ECGs with large header/footer margins.
     rows_with_dark = np.any(dark_mask, axis=1).sum()   # rows that contain ≥1 dark px
     row_coverage   = rows_with_dark / h
-    if row_coverage < 0.25:
+    if row_coverage < 0.15:
         return False, (
             f"Dark signal lines only cover {row_coverage*100:.0f}% of image rows "
-            f"(need ≥25%). Image appears to have large blank/whitespace regions "
+            f"(need ≥15%). Image appears to have large blank/whitespace regions "
             f"(text document or form — not an ECG recording)."
         )
 
@@ -776,19 +788,35 @@ async def predict_ecg(
         # The OOD Test button in the frontend sets this flag so PTB-XL images and
         # other research ECG formats can be processed without being rejected.
         if not skip_gatekeeper:
+            # Heuristic check (raw image): dark-pixel ratio, row/col coverage,
+            # column oscillation, thin-line check, FFT high-frequency energy.
+            # is_valid_ecg_image() automatically inverts dark-background ECGs
+            # (white traces on black paper) before running its checks, so both
+            # polarity styles are accepted.
+            is_ecg, reason = is_valid_ecg_image(img_gray, img_bgr=img_color)
+            if not is_ecg:
+                raise HTTPException(status_code=422, detail=f"Not an ECG image. {reason}")
+
+            # ML gatekeeper: if the ecg_detector.keras model is present, run it
+            # as a second-layer check.  Polarity-normalise the image first so
+            # dark-background ECGs (white traces on black paper) are not rejected.
             if ecg_gatekeeper_model is not None:
-                # Use ML Gatekeeper
-                img_rgb = cv2.cvtColor(img_color, cv2.COLOR_BGR2RGB)
-                img_resized = cv2.resize(img_rgb, (224, 224))
-                img_prep = tf.keras.applications.mobilenet_v2.preprocess_input(img_resized.astype(np.float32)[np.newaxis, ...])
-                prob_ecg = float(ecg_gatekeeper_model.predict(img_prep, verbose=0)[0][0])
-                if prob_ecg < 0.5:
-                    raise HTTPException(status_code=422, detail=f"Image rejected by AI Gatekeeper (Not an ECG). Confidence: {(1-prob_ecg)*100:.1f}%")
-            else:
-                # Fallback to heuristics
-                is_ecg, reason = is_valid_ecg_image(img_gray, img_bgr=img_color)
-                if not is_ecg:
-                    raise HTTPException(status_code=422, detail=f"Not an ECG image. {reason}")
+                _gk_gray = img_gray.copy()
+                if float(np.median(_gk_gray)) < 128:          # dark background → invert
+                    _gk_gray = 255 - _gk_gray
+                _gk_resized = cv2.resize(_gk_gray, (224, 224))
+                _gk_rgb     = cv2.cvtColor(_gk_resized, cv2.COLOR_GRAY2RGB).astype(np.float32) / 255.0
+                _gk_input   = np.expand_dims(_gk_rgb, axis=0)
+                _gk_score   = float(ecg_gatekeeper_model.predict(_gk_input, verbose=0)[0][0])
+                # Score near 1 = ECG; near 0 = not ECG (sigmoid output).
+                # Threshold 0.30: accept if score >= 0.30 (permissive — heuristics above
+                # already filter obvious non-ECGs; this catches subtle cases).
+                if _gk_score < 0.30:
+                    raise HTTPException(
+                        status_code=422,
+                        detail=f"Image rejected by AI Gatekeeper (Not an ECG). "
+                               f"Confidence: {(1 - _gk_score)*100:.1f}%"
+                    )
 
             # Periodicity + axis-angle checks deferred to Step 1.5 (after preprocessing).
         else:
@@ -805,27 +833,36 @@ async def predict_ecg(
         img_for_resnet = preprocess_for_inference(img_bgr)  # float32 [0–255] (340,340)
 
         # ── Step 1.5: Periodicity + axis-angle check on preprocessed image ──────
-        # Calibrated on all 928 processed 340×340 crops (grid removed):
-        #   periodicity min=0.1446, line-art max=0.063 → threshold 0.14 (zero ECG FP)
-        #   axis_frac   max=0.4149, line-art min=0.434 → threshold 0.42 (zero ECG FP)
-        # Must run AFTER preprocessing because raw ECG grid paper scores 0.45–0.55
-        # on axis_angle_fraction, well above the 0.42 threshold.
+        # Runs on the grid-removed 340×340 preprocessed image.
+        #
+        # Thresholds are intentionally generous to accept ECGs from diverse sources
+        # (different paper styles, scanner quality, lead count):
+        #
+        #   periodicity ≥ 0.10  — training-set ECG min was 0.1446; lowered to 0.10
+        #                          to tolerate 4-lead / short-strip ECGs from other
+        #                          datasets that have fewer visible beat cycles.
+        #
+        #   axis_frac   ≤ 0.80  — training-set ECG max was 0.4149 after grid removal;
+        #                          screenshot ECGs from multi-lead viewers have strong
+        #                          horizontal grid lines that survive preprocessing and
+        #                          score ~0.76 — raising to 0.80 accepts them while
+        #                          still catching UML/line-art (typically 0.85–0.95).
         if not skip_gatekeeper:
             _proc_gray = img_for_resnet.astype(np.uint8)  # (340,340) uint8 for cv2 ops
             _per_score, _ = ecg_periodicity_score(_proc_gray)
             _axis_frac    = axis_angle_fraction(_proc_gray)
-            if _per_score < 0.14:
+            if _per_score < 0.10:
                 raise HTTPException(
                     status_code=422,
                     detail=f"Image rejected: no repeating beat structure detected "
-                           f"(periodicity score {_per_score:.3f} < 0.14). "
+                           f"(periodicity score {_per_score:.3f} < 0.10). "
                            f"Verify the image is a standard printed ECG strip."
                 )
-            if _axis_frac > 0.42:
+            if _axis_frac > 0.80:
                 raise HTTPException(
                     status_code=422,
                     detail=f"Image rejected: gradient energy is predominantly "
-                           f"axis-aligned ({_axis_frac:.2f} > 0.42), consistent "
+                           f"axis-aligned ({_axis_frac:.2f} > 0.80), consistent "
                            f"with a diagram or line chart rather than an ECG waveform."
                 )
 
