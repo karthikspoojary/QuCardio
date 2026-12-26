@@ -1,0 +1,34 @@
+{
+  "SVM": {
+    "accuracy_3class": 0.626591,
+    "f1_macro_3class": 0.637842,
+    "accuracy_binary": 0.707214,
+    "f1_macro_binary": 0.699677
+  },
+  "QSVC": {
+    "accuracy_3class": 0.340877,
+    "f1_macro_3class": 0.173245,
+    "accuracy_binary": 0.582744,
+    "f1_macro_binary": 0.374402
+  },
+  "Pegasos": {
+    "accuracy_3class": 0.454031,
+    "f1_macro_3class": 0.435211,
+    "accuracy_binary": 0.602546,
+    "f1_macro_binary": 0.55078
+  },
+  "meta": {
+    "dataset": "Jain et al. Dataset 2 \u2014 ECG Dataset for Heart Condition Classification",
+    "source_path": "data/ECG Dataset for Heart Condition Classification/ECG Dataset/ECG Dataset",
+    "n_images": 707,
+    "classes_present": [
+      "Normal (0)",
+      "Arrhythmia (1)",
+      "History_of_MI (3)"
+    ],
+    "class_absent": "Myocardial_Infarction (2)",
+    "models_trained_on": "Dataset 1 \u2014 data/raw/ (929 images, 4 classes)",
+    "pipeline": "frozen svd_reducer.pkl + minmax_scaler.pkl + [x pi]",
+    "note": "Cross-dataset test: trained on Kaggle/Mendeley Dataset 1 (4-class), evaluated on Mendeley Dataset 2 (3-class, same hospital). MI predictions on Dataset 2 samples count as errors in 3-class score. Binary score collapses Arrhythmia + History_of_MI as Abnormal."
+  }
+}

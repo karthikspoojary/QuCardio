@@ -1,0 +1,64 @@
+{
+  "1_origin": {
+    "n": 45,
+    "svm_acc": 0.844444,
+    "qsvc_acc": 0.844444,
+    "pegasos_acc": 0.6
+  },
+  "2_photo": {
+    "n": 45,
+    "svm_acc": 0.844444,
+    "qsvc_acc": 0.844444,
+    "pegasos_acc": 0.777778
+  },
+  "3_add_brightness": {
+    "n": 45,
+    "svm_acc": 0.466667,
+    "qsvc_acc": 0.866667,
+    "pegasos_acc": 0.6
+  },
+  "4_reduce_brightness": {
+    "n": 45,
+    "svm_acc": 0.844444,
+    "qsvc_acc": 0.844444,
+    "pegasos_acc": 0.844444
+  },
+  "5_add_contrast": {
+    "n": 45,
+    "svm_acc": 0.844444,
+    "qsvc_acc": 0.844444,
+    "pegasos_acc": 0.577778
+  },
+  "6_reduce_contrast": {
+    "n": 45,
+    "svm_acc": 0.844444,
+    "qsvc_acc": 0.844444,
+    "pegasos_acc": 0.555556
+  },
+  "7_affine": {
+    "n": 45,
+    "svm_acc": 0.844444,
+    "qsvc_acc": 0.844444,
+    "pegasos_acc": 0.8
+  },
+  "8_angle": {
+    "n": 45,
+    "svm_acc": 0.822222,
+    "qsvc_acc": 0.844444,
+    "pegasos_acc": 0.822222
+  },
+  "9_ratio": {
+    "n": 45,
+    "svm_acc": 0.844444,
+    "qsvc_acc": 0.844444,
+    "pegasos_acc": 0.666667
+  },
+  "_metadata": {
+    "n_images": 45,
+    "classes": "Normal (NSR=7) vs Arrhythmia (AF+LBBB+RBBB+SNT+SNB+AVBI=38)",
+    "majority_class": "Arrhythmia",
+    "majority_class_baseline_pct": 84.4,
+    "majority_count": 38,
+    "note": "Clean accuracy 84.4% (38/45) equals the majority-class rate exactly. Under brightness+ the SVM falls to 46.7% (37.7 pp below majority baseline); the QSVC holds at 86.7% (2.3 pp above majority baseline)."
+  }
+}

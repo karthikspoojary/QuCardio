@@ -1,0 +1,12 @@
+{
+  "encoding": "[0,1]",
+  "entanglement": "full",
+  "reps": 2,
+  "C": 5.0,
+  "accuracy": 0.930108,
+  "n_correct": 173,
+  "n_test": 186,
+  "prabhu_reported": 94.09,
+  "reproduction_gap_pp": 1.08,
+  "note": "Prabhu et al. did not state entanglement; Qiskit ZZFeatureMap default is full"
+}

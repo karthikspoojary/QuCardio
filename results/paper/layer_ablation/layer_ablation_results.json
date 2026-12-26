@@ -1,0 +1,64 @@
+[
+  {
+    "layer_paper": "pool1\\_pool",
+    "layer_keras": "pool1_pool",
+    "output_shape": [
+      85,
+      85,
+      64
+    ],
+    "feat_dim_raw": 462400,
+    "expl_energy_pct": 87.8,
+    "qsvc_accuracy": 95.16,
+    "qsvc_macro_f1": 94.94,
+    "qsvc_mi_recall": 100.0,
+    "svm_accuracy": 75.81,
+    "elapsed_s": 47.6
+  },
+  {
+    "layer_paper": "conv3\\_block4\\_out",
+    "layer_keras": "conv3_block4_out",
+    "output_shape": [
+      43,
+      43,
+      512
+    ],
+    "feat_dim_raw": 946688,
+    "expl_energy_pct": 76.7,
+    "qsvc_accuracy": 91.94,
+    "qsvc_macro_f1": 92.06,
+    "qsvc_mi_recall": 100.0,
+    "svm_accuracy": 77.96,
+    "elapsed_s": 203.6
+  },
+  {
+    "layer_paper": "conv4\\_block6\\_out",
+    "layer_keras": "conv4_block6_out",
+    "output_shape": [
+      22,
+      22,
+      1024
+    ],
+    "feat_dim_raw": 495616,
+    "expl_energy_pct": 79.7,
+    "qsvc_accuracy": 92.47,
+    "qsvc_macro_f1": 92.47,
+    "qsvc_mi_recall": 100.0,
+    "svm_accuracy": 84.95,
+    "elapsed_s": 232.9
+  },
+  {
+    "layer_paper": "avg\\_pool",
+    "layer_keras": "avg_pool",
+    "output_shape": [
+      2048
+    ],
+    "feat_dim_raw": 2048,
+    "expl_energy_pct": 97.3,
+    "qsvc_accuracy": 93.01,
+    "qsvc_macro_f1": 93.19,
+    "qsvc_mi_recall": 100.0,
+    "svm_accuracy": 88.71,
+    "elapsed_s": 258.0
+  }
+]

@@ -1,0 +1,52 @@
+{
+  "model": "Multiclass Pegasos QSVC (Per-Model Tuned Pass 2, Statevector kernel)",
+  "accuracy": 0.9193548387096774,
+  "previous_accuracy_pass1": 0.8871,
+  "paper_accuracy": 0.9305,
+  "C_grid": [
+    2.0,
+    5.0,
+    10.0,
+    20.0,
+    50.0
+  ],
+  "tau_grid": [
+    2000,
+    3000,
+    5000,
+    8000,
+    10000
+  ],
+  "best_params": {
+    "0_1": {
+      "C": 5.0,
+      "tau": 3000,
+      "binary_acc": 0.9231
+    },
+    "0_2": {
+      "C": 10.0,
+      "tau": 5000,
+      "binary_acc": 1.0
+    },
+    "0_3": {
+      "C": 20.0,
+      "tau": 10000,
+      "binary_acc": 0.978
+    },
+    "1_2": {
+      "C": 10.0,
+      "tau": 2000,
+      "binary_acc": 0.9684
+    },
+    "1_3": {
+      "C": 10.0,
+      "tau": 2000,
+      "binary_acc": 0.9136
+    },
+    "2_3": {
+      "C": 2.0,
+      "tau": 3000,
+      "binary_acc": 1.0
+    }
+  }
+}

@@ -1,0 +1,387 @@
+{
+  "part1_ext_svm_and_temp": {
+    "holdout_ext_svm": {
+      "best_params": {
+        "C": 5,
+        "gamma": 100.0
+      },
+      "acc_cal": 93.55,
+      "macro_f1_cal": 0.9311,
+      "macro_auc_cal": 0.9807,
+      "acc_uncal": 94.09,
+      "mcnemar_vs_qsvc_nested": {
+        "b": 3,
+        "c": 4,
+        "chi2": 0.0,
+        "p": 1.0
+      }
+    },
+    "temp_oof_cv": {
+      "QSVC_deployed": {
+        "T_oof": 1.74,
+        "top_ece_15": 0.0693,
+        "top_ece_10_adaptive": 0.0728,
+        "ovr_macro_ece_15": 0.0489,
+        "brier": 0.1075,
+        "nll": 0.2551,
+        "mean_max_conf": 0.877,
+        "max_conf": 0.9018
+      },
+      "QSVC_nested": {
+        "T_oof": 1.88,
+        "top_ece_15": 0.0904,
+        "top_ece_10_adaptive": 0.0992,
+        "ovr_macro_ece_15": 0.036,
+        "brier": 0.1257,
+        "nll": 0.2714,
+        "mean_max_conf": 0.8957,
+        "max_conf": 0.9223
+      }
+    },
+    "cv_25_ext_svm": {
+      "mean_acc": 90.75,
+      "std_acc": 2.33,
+      "mean_f1": 90.3,
+      "mean_mi": 100.0,
+      "nb_vs_qsvc_nested": {
+        "diff_mean": 0.58,
+        "diff_sd": 3.01,
+        "t_nb": 0.361,
+        "p_nb": 0.721225664373043,
+        "t_naive": 0.97,
+        "p_naive": 0.34067780269934317,
+        "wins": 9,
+        "ties": 3,
+        "losses": 13
+      },
+      "accs": [
+        92.47,
+        93.01,
+        88.71,
+        85.95,
+        90.81,
+        93.55,
+        88.71,
+        88.17,
+        87.57,
+        91.35,
+        93.01,
+        90.32,
+        90.32,
+        92.97,
+        90.81,
+        91.4,
+        89.25,
+        94.62,
+        90.81,
+        91.35,
+        93.01,
+        94.09,
+        91.4,
+        87.03,
+        88.11
+      ],
+      "selected_c_max_count": 7,
+      "selected_g_max_count": 9
+    }
+  },
+  "part2_3_hidim_bright_occ": {
+    "hi_dim_ext": {
+      "9D": {
+        "svm_cv_score": 88.42,
+        "svm_best_params": {
+          "C": 500,
+          "gamma": 5.0
+        },
+        "svm_acc": 92.47,
+        "svm_f1": 0.9175,
+        "rf_cv_score": 88.82,
+        "rf_acc": 91.94,
+        "rf_f1": 0.9131
+      },
+      "16D": {
+        "svm_cv_score": 89.63,
+        "svm_best_params": {
+          "C": 500,
+          "gamma": 0.5
+        },
+        "svm_acc": 96.24,
+        "svm_f1": 0.9589,
+        "rf_cv_score": 90.03,
+        "rf_acc": 93.01,
+        "rf_f1": 0.9241
+      },
+      "32D": {
+        "svm_cv_score": 91.51,
+        "svm_best_params": {
+          "C": 100,
+          "gamma": 1.0
+        },
+        "svm_acc": 94.09,
+        "svm_f1": 0.9378,
+        "rf_cv_score": 91.78,
+        "rf_acc": 94.09,
+        "rf_f1": 0.9351
+      },
+      "64D": {
+        "svm_cv_score": 93.0,
+        "svm_best_params": {
+          "C": 10,
+          "gamma": 1.0
+        },
+        "svm_acc": 95.7,
+        "svm_f1": 0.9539,
+        "rf_cv_score": 91.78,
+        "rf_acc": 95.7,
+        "rf_f1": 0.9515
+      }
+    },
+    "nested_dim_svm": {
+      "dim": 64,
+      "cv": 93.0,
+      "test_acc": 95.7
+    },
+    "nested_dim_rf": {
+      "dim": 64,
+      "cv": 91.78,
+      "test_acc": 95.7
+    },
+    "brightness_dual": {
+      "clean_reproc": {
+        "SVM_base": {
+          "acc": 84.95,
+          "macro_f1": 0.841,
+          "arrhythmia_pred_cnt": 42,
+          "arrhythmia_pred_pct": 22.6
+        },
+        "SVM_wide": {
+          "acc": 93.55,
+          "macro_f1": 0.9311,
+          "arrhythmia_pred_cnt": 43,
+          "arrhythmia_pred_pct": 23.1
+        },
+        "Pegasos": {
+          "acc": 91.94,
+          "macro_f1": 0.9131,
+          "arrhythmia_pred_cnt": 36,
+          "arrhythmia_pred_pct": 19.4
+        },
+        "QSVC_nested": {
+          "acc": 93.01,
+          "macro_f1": 0.9271,
+          "arrhythmia_pred_cnt": 42,
+          "arrhythmia_pred_pct": 22.6
+        },
+        "QSVC_deployed": {
+          "acc": 94.62,
+          "macro_f1": 0.9439,
+          "arrhythmia_pred_cnt": 49,
+          "arrhythmia_pred_pct": 26.3
+        }
+      },
+      "bright_mult_1.30": {
+        "SVM_base": {
+          "acc": 70.97,
+          "macro_f1": 0.6985,
+          "arrhythmia_pred_cnt": 21,
+          "arrhythmia_pred_pct": 11.3
+        },
+        "SVM_wide": {
+          "acc": 84.95,
+          "macro_f1": 0.8512,
+          "arrhythmia_pred_cnt": 52,
+          "arrhythmia_pred_pct": 28.0
+        },
+        "Pegasos": {
+          "acc": 81.18,
+          "macro_f1": 0.7939,
+          "arrhythmia_pred_cnt": 22,
+          "arrhythmia_pred_pct": 11.8
+        },
+        "QSVC_nested": {
+          "acc": 52.15,
+          "macro_f1": 0.5038,
+          "arrhythmia_pred_cnt": 92,
+          "arrhythmia_pred_pct": 49.5
+        },
+        "QSVC_deployed": {
+          "acc": 61.29,
+          "macro_f1": 0.61,
+          "arrhythmia_pred_cnt": 94,
+          "arrhythmia_pred_pct": 50.5
+        }
+      },
+      "bright_add_76": {
+        "SVM_base": {
+          "acc": 70.97,
+          "macro_f1": 0.6985,
+          "arrhythmia_pred_cnt": 21,
+          "arrhythmia_pred_pct": 11.3
+        },
+        "SVM_wide": {
+          "acc": 84.95,
+          "macro_f1": 0.8512,
+          "arrhythmia_pred_cnt": 52,
+          "arrhythmia_pred_pct": 28.0
+        },
+        "Pegasos": {
+          "acc": 81.18,
+          "macro_f1": 0.7939,
+          "arrhythmia_pred_cnt": 22,
+          "arrhythmia_pred_pct": 11.8
+        },
+        "QSVC_nested": {
+          "acc": 52.15,
+          "macro_f1": 0.5038,
+          "arrhythmia_pred_cnt": 92,
+          "arrhythmia_pred_pct": 49.5
+        },
+        "QSVC_deployed": {
+          "acc": 61.29,
+          "macro_f1": 0.61,
+          "arrhythmia_pred_cnt": 94,
+          "arrhythmia_pred_pct": 50.5
+        }
+      }
+    },
+    "occlusion_fine": [
+      {
+        "class": "Normal",
+        "base_prob": 0.6966,
+        "prob_after_10pct_occ": 0.227,
+        "prob_after_10pct_c5": 0.2287,
+        "auc_2pct_occ": 0.2355,
+        "auc_2pct_c5": 0.2629,
+        "auc_2pct_rand_mean": 0.2682,
+        "auc_2pct_rand_std": 0.0105
+      },
+      {
+        "class": "Arrhythmia",
+        "base_prob": 0.7239,
+        "prob_after_10pct_occ": 0.67,
+        "prob_after_10pct_c5": 0.6785,
+        "auc_2pct_occ": 0.6748,
+        "auc_2pct_c5": 0.677,
+        "auc_2pct_rand_mean": 0.6779,
+        "auc_2pct_rand_std": 0.0022
+      },
+      {
+        "class": "Myocardial Infarction",
+        "base_prob": 0.7239,
+        "prob_after_10pct_occ": 0.0227,
+        "prob_after_10pct_c5": 0.0229,
+        "auc_2pct_occ": 0.0295,
+        "auc_2pct_c5": 0.0567,
+        "auc_2pct_rand_mean": 0.0678,
+        "auc_2pct_rand_std": 0.0107
+      },
+      {
+        "class": "History of MI",
+        "base_prob": 0.7178,
+        "prob_after_10pct_occ": 0.0724,
+        "prob_after_10pct_c5": 0.0742,
+        "auc_2pct_occ": 0.0916,
+        "auc_2pct_c5": 0.1198,
+        "auc_2pct_rand_mean": 0.1316,
+        "auc_2pct_rand_std": 0.0203
+      }
+    ]
+  },
+  "part4_ptbxl": {
+    "bal_acc_4class": {
+      "A_to_A_SVM": 84.41,
+      "A_to_A_QSVC": 94.05,
+      "A_to_B_SVM": 24.79,
+      "A_to_B_QSVC": 25.0,
+      "B_to_B_SVM": 24.41,
+      "B_to_B_QSVC": 25.74,
+      "B_to_A_SVM": 27.91,
+      "B_to_A_QSVC": 25.0
+    },
+    "binary_norm_vs_mi": {
+      "n_test_A": 105,
+      "n_test_B": 3008,
+      "A_to_A": {
+        "SVM": {
+          "acc": 100.0,
+          "bal_acc": 100.0,
+          "f1": 1.0
+        },
+        "QSVC": {
+          "acc": 100.0,
+          "bal_acc": 100.0,
+          "f1": 1.0
+        }
+      },
+      "A_to_B": {
+        "SVM": {
+          "acc": 63.76,
+          "bal_acc": 50.0,
+          "f1": 0.0
+        },
+        "QSVC": {
+          "acc": 63.76,
+          "bal_acc": 50.0,
+          "f1": 0.0
+        }
+      },
+      "B_to_B": {
+        "SVM": {
+          "acc": 49.67,
+          "bal_acc": 50.47,
+          "f1": 0.4347
+        },
+        "QSVC": {
+          "acc": 49.93,
+          "bal_acc": 49.61,
+          "f1": 0.4122
+        }
+      },
+      "B_to_A": {
+        "SVM": {
+          "acc": 54.29,
+          "bal_acc": 50.0,
+          "f1": 0.0
+        },
+        "QSVC": {
+          "acc": 54.29,
+          "bal_acc": 50.0,
+          "f1": 0.0
+        }
+      }
+    }
+  },
+  "part5_noise_c_rescaling": {
+    "depol_0.02": {
+      "mean_purity": 0.2389,
+      "C5_acc": 95.7,
+      "C_scaled_val": 20.93,
+      "C_scaled_acc": 95.16,
+      "C_cv_best": 50.0,
+      "C_cv_train_score": 87.88,
+      "C_cv_acc": 95.16,
+      "elapsed_s": 58.0
+    },
+    "depol_0.05": {
+      "mean_purity": 0.0355,
+      "C5_acc": 53.23,
+      "C_scaled_val": 140.79,
+      "C_scaled_acc": 91.94,
+      "C_cv_best": 200.0,
+      "C_cv_train_score": 87.33,
+      "C_cv_acc": 91.94,
+      "elapsed_s": 45.8
+    },
+    "nisq_high": {
+      "mean_purity": 0.1165,
+      "C5_acc": 90.32,
+      "C_scaled_val": 42.91,
+      "C_scaled_acc": 94.09,
+      "C_cv_best": 50.0,
+      "C_cv_train_score": 87.74,
+      "C_cv_acc": 94.09,
+      "elapsed_s": 47.6
+    }
+  },
+  "total_elapsed_s": 379.7
+}

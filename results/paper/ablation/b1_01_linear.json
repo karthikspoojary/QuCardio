@@ -1,0 +1,9 @@
+{
+  "encoding": "[0,1]",
+  "entanglement": "linear",
+  "reps": 2,
+  "C": 5.0,
+  "qsvc_accuracy": 0.897849,
+  "qsvc_f1_macro": 0.891815,
+  "n_test": 186
+}

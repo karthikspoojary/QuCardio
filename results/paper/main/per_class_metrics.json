@@ -1,0 +1,80 @@
+{
+  "QSVC": {
+    "Normal": {
+      "precision": 0.9483,
+      "recall": 0.9649,
+      "f1": 0.9565,
+      "support": 57
+    },
+    "Arrhythmia": {
+      "precision": 0.8776,
+      "recall": 0.9149,
+      "f1": 0.8958,
+      "support": 47
+    },
+    "Myocardial_Infarction": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 48
+    },
+    "History_of_MI": {
+      "precision": 0.9677,
+      "recall": 0.8824,
+      "f1": 0.9231,
+      "support": 34
+    }
+  },
+  "Pegasos_QSVC": {
+    "Normal": {
+      "precision": 0.8906,
+      "recall": 1.0,
+      "f1": 0.9421,
+      "support": 57
+    },
+    "Arrhythmia": {
+      "precision": 0.9444,
+      "recall": 0.7234,
+      "f1": 0.8193,
+      "support": 47
+    },
+    "Myocardial_Infarction": {
+      "precision": 0.9796,
+      "recall": 1.0,
+      "f1": 0.9897,
+      "support": 48
+    },
+    "History_of_MI": {
+      "precision": 0.8649,
+      "recall": 0.9412,
+      "f1": 0.9014,
+      "support": 34
+    }
+  },
+  "Classical_SVM": {
+    "Normal": {
+      "precision": 0.8704,
+      "recall": 0.8246,
+      "f1": 0.8468,
+      "support": 57
+    },
+    "Arrhythmia": {
+      "precision": 0.881,
+      "recall": 0.7872,
+      "f1": 0.8315,
+      "support": 47
+    },
+    "Myocardial_Infarction": {
+      "precision": 0.8727,
+      "recall": 1.0,
+      "f1": 0.932,
+      "support": 48
+    },
+    "History_of_MI": {
+      "precision": 0.7429,
+      "recall": 0.7647,
+      "f1": 0.7536,
+      "support": 34
+    }
+  }
+}

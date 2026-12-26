@@ -1,0 +1,12 @@
+{
+  "model": "QSVC (Tuned \u2014 ZZFeatureMap, Statevector kernel)",
+  "accuracy": 0.9462365591397849,
+  "feature_variant": "minmax_0pi",
+  "feature_dimension": 9,
+  "reps": 2,
+  "entanglement": "circular",
+  "C": 5.0,
+  "class_weight": "None",
+  "paper_accuracy": 0.9409,
+  "improvement_vs_paper": 0.534
+}

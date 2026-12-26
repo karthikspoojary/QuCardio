@@ -1,0 +1,56 @@
+{
+  "Heuristic Validator (11 checks)": {
+    "mean_ms": 529.82,
+    "std_ms": 104.27
+  },
+  "Gatekeeper (MobileNetV2)": {
+    "mean_ms": 224.44,
+    "std_ms": 68.42
+  },
+  "Preprocessing (Fixed Thresh+JPEG)": {
+    "mean_ms": 272.23,
+    "std_ms": 68.57
+  },
+  "Periodicity + Axis Gate": {
+    "mean_ms": 7.92,
+    "std_ms": 1.17
+  },
+  "ResNet50 pool1_pool (462,400-D)": {
+    "mean_ms": 25.1,
+    "std_ms": 6.6
+  },
+  "Truncated SVD + MinMax (9-D)": {
+    "mean_ms": 2.36,
+    "std_ms": 1.78
+  },
+  "Classical RBF SVM": {
+    "mean_ms": 7.86,
+    "std_ms": 2.29
+  },
+  "QSVC State Preparation": {
+    "mean_ms": 9.79,
+    "std_ms": 3.06
+  },
+  "QSVC Kernel Overlap & Predict": {
+    "mean_ms": 15.31,
+    "std_ms": 11.54
+  },
+  "QSVC Classifier Total": {
+    "mean_ms": 25.1,
+    "std_ms": 13.47
+  },
+  "Pegasos QSVC Classifier Total": {
+    "mean_ms": 20.9,
+    "std_ms": 6.4
+  },
+  "Class-Discriminative Grad-CAM": {
+    "mean_ms": 1188.2,
+    "std_ms": 373.75
+  },
+  "totals": {
+    "core_pipeline_qsvc_ms": 324.79,
+    "full_gated_qsvc_ms": 1086.97,
+    "full_gated_svm_ms": 1069.73,
+    "runs": 20
+  }
+}

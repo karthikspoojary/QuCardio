@@ -1,0 +1,22 @@
+[
+  {
+    "true_class": "Normal",
+    "filename": "Normal(1).jpg",
+    "predicted_class": "Normal"
+  },
+  {
+    "true_class": "Arrhythmia",
+    "filename": "HB(1).jpg",
+    "predicted_class": "Arrhythmia"
+  },
+  {
+    "true_class": "Myocardial_Infarction",
+    "filename": "MI(1).jpg",
+    "predicted_class": "Myocardial_Infarction"
+  },
+  {
+    "true_class": "History_of_MI",
+    "filename": "PMI(1).jpg",
+    "predicted_class": "History_of_MI"
+  }
+]

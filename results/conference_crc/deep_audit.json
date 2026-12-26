@@ -1,0 +1,43 @@
+{
+  "gram_pca_9d": {
+    "qsvc_nested_cfg": {
+      "acc": 90.32,
+      "f1": 0.8995
+    },
+    "qsvc_deployed_cfg": {
+      "acc": 90.32,
+      "f1": 0.8987
+    },
+    "rbf_400_uncal": {
+      "acc": 92.47,
+      "params": {
+        "C": 5,
+        "class_weight": null,
+        "gamma": 500.0
+      }
+    }
+  },
+  "hi64_mcnemar_vs_nested": {
+    "svm_64_acc": 95.7,
+    "svm_64_mc": {
+      "b": 2,
+      "c": 7,
+      "chi2": 1.7778,
+      "p_exact": 0.1796875,
+      "diff_pp": 2.69
+    },
+    "rf_64_acc": 95.7,
+    "rf_64_mc": {
+      "b": 1,
+      "c": 6,
+      "chi2": 2.2857,
+      "p_exact": 0.125,
+      "diff_pp": 2.69
+    }
+  },
+  "border_masked_30px": {
+    "qsvc_nested_acc": 93.01,
+    "rbf400_uncal_acc": 93.55,
+    "agree_qsvc_pct": 100.0
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "SVM": {
+    "accuracy_4class": 0.844444,
+    "accuracy_2class": 0.844444,
+    "f1_macro_4class": 0.457831
+  },
+  "QSVC": {
+    "accuracy_4class": 0.844444,
+    "accuracy_2class": 0.844444,
+    "f1_macro_4class": 0.457831
+  },
+  "Pegasos": {
+    "accuracy_4class": 0.6,
+    "accuracy_2class": 0.6,
+    "f1_macro_4class": 0.421429
+  },
+  "meta": {
+    "n_images": 45,
+    "source": "data/new ecg data/1_origin/",
+    "active_classes": "Normal (0), Arrhythmia (1) \u2014 MI/History_MI absent",
+    "label_mapping": "NSR\u21920; AF/RBBB/LBBB/SNT/SNB/AVBI/LBBB_AF\u21921",
+    "models_trained_on": "data/raw/ (742-sample baseline)",
+    "preprocessing": "frozen \u2014 old fixed-threshold pipeline (thresh=200)"
+  }
+}

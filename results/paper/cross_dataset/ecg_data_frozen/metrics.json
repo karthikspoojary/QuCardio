@@ -1,0 +1,21 @@
+{
+  "SVM": {
+    "accuracy": 0.875,
+    "f1_macro": 0.869475
+  },
+  "QSVC": {
+    "accuracy": 0.989224,
+    "f1_macro": 0.988796
+  },
+  "Pegasos": {
+    "accuracy": 0.967672,
+    "f1_macro": 0.966231
+  },
+  "meta": {
+    "n_images": 928,
+    "source": "data/ECG_DATA/test/",
+    "models_trained_on": "data/raw/ (742-sample baseline)",
+    "preprocessing": "frozen \u2014 old fixed-threshold pipeline (thresh=200)",
+    "svd_scaler": "frozen \u2014 backend/models/svd_reducer.pkl + minmax_scaler.pkl"
+  }
+}

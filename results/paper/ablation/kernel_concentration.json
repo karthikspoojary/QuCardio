@@ -1,0 +1,38 @@
+{
+  "raw (no scaling)": {
+    "n_samples": 200,
+    "off_diag_mean": 0.01387651,
+    "off_diag_std": 0.07356443,
+    "off_diag_var": 0.00541173,
+    "off_diag_min": 0.0,
+    "off_diag_max": 1.0,
+    "effective_rank": 94.551
+  },
+  "[0, 1]": {
+    "n_samples": 200,
+    "off_diag_mean": 0.01387651,
+    "off_diag_std": 0.07356443,
+    "off_diag_var": 0.00541173,
+    "off_diag_min": 0.0,
+    "off_diag_max": 1.0,
+    "effective_rank": 94.551
+  },
+  "[0, \u03c0]": {
+    "n_samples": 200,
+    "off_diag_mean": 0.00597733,
+    "off_diag_std": 0.0514399,
+    "off_diag_var": 0.00264606,
+    "off_diag_min": 0.0,
+    "off_diag_max": 1.0,
+    "effective_rank": 130.406
+  },
+  "[0, 2\u03c0]": {
+    "n_samples": 200,
+    "off_diag_mean": 0.00566135,
+    "off_diag_std": 0.04797505,
+    "off_diag_var": 0.00230161,
+    "off_diag_min": 0.0,
+    "off_diag_max": 1.0,
+    "effective_rank": 136.575
+  }
+}

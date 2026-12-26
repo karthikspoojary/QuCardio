@@ -1,0 +1,37 @@
+{
+  "SVM": {
+    "accuracy": 0.294216,
+    "f1_macro": 0.23276,
+    "f1_weighted": 0.282022,
+    "n_train": 1000,
+    "n_test": 4184
+  },
+  "QSVC": {
+    "accuracy": 0.273901,
+    "f1_macro": 0.249197,
+    "f1_weighted": 0.290943,
+    "n_train": 1000,
+    "n_test": 4184
+  },
+  "meta": {
+    "method": "PTB-XL within-domain: train folds 1\u20138 (stratified), test folds 9\u201310",
+    "n_train": 1000,
+    "n_test": 4184,
+    "class_dist_train": {
+      "Normal": 250,
+      "Arrhythmia": 250,
+      "Myocardial_Infarction": 250,
+      "History_of_MI": 250
+    },
+    "class_dist_test": {
+      "Normal": 1918,
+      "Arrhythmia": 548,
+      "Myocardial_Infarction": 1090,
+      "History_of_MI": 628
+    },
+    "svd": "TruncatedSVD(9) fit on PTB-XL train subset",
+    "encoding": "minmax_0pi (\u00d7\u03c0) \u2014 same as main paper QSVC",
+    "entanglement": "circular, reps=2 \u2014 same as main paper",
+    "note": "SVD fitted on PTB-XL images, not Kaggle. Directly comparable to main paper result (94.62% on Kaggle test) as a scaling/cross-domain study. Published SOTA on PTB-XL 4-superclass with CNNs on raw signals: ~93% AUC. Our image+quantum approach expected 55\u201375% given 9D compression."
+  }
+}

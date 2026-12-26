@@ -1,0 +1,58 @@
+{
+  "A_to_A": {
+    "SVM": {
+      "accuracy": 0.8495,
+      "f1_macro": 0.841,
+      "mi_recall": 1.0,
+      "total": 186
+    },
+    "QSVC": {
+      "accuracy": 0.9462,
+      "f1_macro": 0.9439,
+      "mi_recall": 1.0,
+      "total": 186
+    }
+  },
+  "A_to_B": {
+    "SVM": {
+      "accuracy": 0.1812,
+      "f1_macro": 0.116,
+      "mi_recall": 0.0,
+      "total": 4184
+    },
+    "QSVC": {
+      "accuracy": 0.131,
+      "f1_macro": 0.0579,
+      "mi_recall": 0.0,
+      "total": 4184
+    }
+  },
+  "B_to_B": {
+    "SVM": {
+      "accuracy": 0.2507,
+      "f1_macro": 0.1733,
+      "mi_recall": 0.7073,
+      "total": 4184
+    },
+    "QSVC": {
+      "accuracy": 0.2557,
+      "f1_macro": 0.2375,
+      "mi_recall": 0.1853,
+      "total": 4184
+    }
+  },
+  "B_to_A": {
+    "SVM": {
+      "accuracy": 0.2204,
+      "f1_macro": 0.1499,
+      "mi_recall": 0.0,
+      "total": 186
+    },
+    "QSVC": {
+      "accuracy": 0.1828,
+      "f1_macro": 0.0773,
+      "mi_recall": 0.0,
+      "total": 186
+    }
+  }
+}

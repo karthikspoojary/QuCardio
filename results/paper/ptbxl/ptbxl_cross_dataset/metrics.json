@@ -1,0 +1,56 @@
+{
+  "SVM": {
+    "accuracy": 0.181166,
+    "f1_macro": 0.116008,
+    "f1_weighted": 0.135149,
+    "f1_per_class": {
+      "Normal": 0.226586,
+      "Arrhythmia": 0.22807,
+      "Myocardial_Infarction": 0.0,
+      "History_of_MI": 0.009375
+    },
+    "n_samples": 4184
+  },
+  "QSVC": {
+    "accuracy": 0.130975,
+    "f1_macro": 0.057904,
+    "f1_weighted": 0.030336,
+    "f1_per_class": {
+      "Normal": 0.0,
+      "Arrhythmia": 0.231615,
+      "Myocardial_Infarction": 0.0,
+      "History_of_MI": 0.0
+    },
+    "n_samples": 4184
+  },
+  "Pegasos": {
+    "accuracy": 0.130975,
+    "f1_macro": 0.057904,
+    "f1_weighted": 0.030336,
+    "f1_per_class": {
+      "Normal": 0.0,
+      "Arrhythmia": 0.231615,
+      "Myocardial_Infarction": 0.0,
+      "History_of_MI": 0.0
+    },
+    "n_samples": 4184
+  },
+  "meta": {
+    "dataset": "PTB-XL folds 9+10 (strat_fold in {9,10})",
+    "n_images": 4184,
+    "class_distribution": {
+      "Normal": 1918,
+      "Arrhythmia": 548,
+      "Myocardial_Infarction": 1090,
+      "History_of_MI": 628
+    },
+    "source_images": "data/ptb-xl-images",
+    "image_renderer": "matplotlib (convert_ptbxl_matplotlib.py)",
+    "models_trained_on": "data/raw/ (742-sample baseline, Kaggle ECG dataset)",
+    "preprocessing": "frozen \u2014 old fixed-threshold pipeline (thresh=200)",
+    "svd_reducer": "backend/models/svd_reducer.pkl (TruncatedSVD, n=9)",
+    "minmax_scaler": "backend/models/minmax_scaler.pkl",
+    "label_mapping": "NORM\u2192Normal(0), MI\u2192Myocardial_Infarction(2), CD\u2192Arrhythmia(1), STTC\u2192History_of_MI(3)",
+    "note": "Cross-dataset test: models trained on Kaggle ECG paper scans, evaluated on PTB-XL clinical 12-lead signals rendered as images. No retraining, no fine-tuning. This measures zero-shot visual generalization across acquisition domains."
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "Classical SVM": {
+    "accuracy": 0.849462,
+    "n": 186,
+    "ci_lower": 0.795699,
+    "ci_upper": 0.897849,
+    "margin": 0.051075,
+    "formatted": "84.95% [95% CI 79.57%\u201389.78%]",
+    "method": "bootstrap percentile, B=10000"
+  },
+  "QSVC": {
+    "accuracy": 0.946237,
+    "n": 186,
+    "ci_lower": 0.913978,
+    "ci_upper": 0.973118,
+    "margin": 0.02957,
+    "formatted": "94.62% [95% CI 91.40%\u201397.31%]",
+    "method": "bootstrap percentile, B=10000"
+  },
+  "Random Forest": {
+    "accuracy": 0.919355,
+    "n": 186,
+    "ci_lower": 0.876344,
+    "ci_upper": 0.956989,
+    "margin": 0.040323,
+    "formatted": "91.94% [95% CI 87.63%\u201395.70%]",
+    "method": "bootstrap percentile, B=10000"
+  },
+  "Pegasos QSVC": {
+    "accuracy": 0.919355,
+    "n": 186,
+    "ci_lower": 0.876344,
+    "ci_upper": 0.956989,
+    "margin": 0.040323,
+    "formatted": "91.94% [95% CI 87.63%\u201395.70%]",
+    "method": "bootstrap percentile, B=10000"
+  },
+  "XGBoost": {
+    "accuracy": 0.913978,
+    "n": 186,
+    "ci_lower": 0.870968,
+    "ci_upper": 0.951613,
+    "margin": 0.040323,
+    "formatted": "91.40% [95% CI 87.10%\u201395.16%]",
+    "method": "bootstrap percentile, B=10000"
+  },
+  "LightGBM": {
+    "accuracy": 0.903226,
+    "n": 186,
+    "ci_lower": 0.860215,
+    "ci_upper": 0.94086,
+    "margin": 0.040323,
+    "formatted": "90.32% [95% CI 86.02%\u201394.09%]",
+    "method": "bootstrap percentile, B=10000"
+  }
+}
