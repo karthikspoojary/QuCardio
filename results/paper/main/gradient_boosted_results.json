@@ -1,0 +1,18 @@
+{
+  "XGBoost": {
+    "accuracy": 0.913978,
+    "f1_macro": 0.909284,
+    "precision_macro": 0.908092,
+    "recall_macro": 0.914559,
+    "fit_time_s": 1.765,
+    "hyperparams": "n_estimators=300, max_depth=6, lr=0.1"
+  },
+  "LightGBM": {
+    "accuracy": 0.903226,
+    "f1_macro": 0.897896,
+    "precision_macro": 0.901063,
+    "recall_macro": 0.90392,
+    "fit_time_s": 0.236,
+    "hyperparams": "n_estimators=300, max_depth=6, lr=0.1, balanced"
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "Random Forest": {
+    "accuracy": 0.919355,
+    "f1_macro": 0.912009,
+    "precision_macro": 0.913911,
+    "recall_macro": 0.918012,
+    "cv_mean": 0.88148,
+    "cv_std": 0.031202,
+    "fit_time_s": 1.405,
+    "inference_ms": 188.72,
+    "per_class": {
+      "Normal": {
+        "precision": 0.9483,
+        "recall": 0.9649,
+        "f1": 0.9565
+      },
+      "Arrhythmia": {
+        "precision": 0.9474,
+        "recall": 0.766,
+        "f1": 0.8471
+      },
+      "Myocardial_Infarction": {
+        "precision": 0.96,
+        "recall": 1.0,
+        "f1": 0.9796
+      },
+      "History_of_MI": {
+        "precision": 0.8,
+        "recall": 0.9412,
+        "f1": 0.8649
+      }
+    }
+  },
+  "KNN": {
+    "accuracy": 0.849462,
+    "f1_macro": 0.836077,
+    "precision_macro": 0.855404,
+    "recall_macro": 0.850729,
+    "cv_mean": 0.811409,
+    "cv_std": 0.030761,
+    "fit_time_s": 0.002,
+    "inference_ms": 24.3,
+    "per_class": {
+      "Normal": {
+        "precision": 0.8281,
+        "recall": 0.9298,
+        "f1": 0.876
+      },
+      "Arrhythmia": {
+        "precision": 0.9259,
+        "recall": 0.5319,
+        "f1": 0.6757
+      },
+      "Myocardial_Infarction": {
+        "precision": 0.9057,
+        "recall": 1.0,
+        "f1": 0.9505
+      },
+      "History_of_MI": {
+        "precision": 0.7619,
+        "recall": 0.9412,
+        "f1": 0.8421
+      }
+    }
+  },
+  "Logistic Regression": {
+    "accuracy": 0.467742,
+    "f1_macro": 0.463595,
+    "precision_macro": 0.464267,
+    "recall_macro": 0.487742,
+    "cv_mean": 0.555179,
+    "cv_std": 0.034031,
+    "fit_time_s": 0.02,
+    "inference_ms": 0.36,
+    "per_class": {
+      "Normal": {
+        "precision": 0.5385,
+        "recall": 0.4912,
+        "f1": 0.5138
+      },
+      "Arrhythmia": {
+        "precision": 0.4722,
+        "recall": 0.3617,
+        "f1": 0.4096
+      },
+      "Myocardial_Infarction": {
+        "precision": 0.3902,
+        "recall": 0.3333,
+        "f1": 0.3596
+      },
+      "History_of_MI": {
+        "precision": 0.4561,
+        "recall": 0.7647,
+        "f1": 0.5714
+      }
+    }
+  },
+  "MLP": {
+    "accuracy": 0.586022,
+    "f1_macro": 0.576311,
+    "precision_macro": 0.581834,
+    "recall_macro": 0.583832,
+    "cv_mean": 0.480002,
+    "cv_std": 0.124281,
+    "fit_time_s": 0.333,
+    "inference_ms": 0.43,
+    "per_class": {
+      "Normal": {
+        "precision": 0.6406,
+        "recall": 0.7193,
+        "f1": 0.6777
+      },
+      "Arrhythmia": {
+        "precision": 0.5581,
+        "recall": 0.5106,
+        "f1": 0.5333
+      },
+      "Myocardial_Infarction": {
+        "precision": 0.6286,
+        "recall": 0.4583,
+        "f1": 0.5301
+      },
+      "History_of_MI": {
+        "precision": 0.5,
+        "recall": 0.6471,
+        "f1": 0.5641
+      }
+    }
+  }
+}

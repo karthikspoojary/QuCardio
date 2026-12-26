@@ -1,0 +1,15 @@
+{
+  "model_a": "QSVC",
+  "model_b": "Random Forest",
+  "accuracy_a": 0.946237,
+  "accuracy_b": 0.919355,
+  "n_test": 186,
+  "contingency": {
+    "b_b_right_a_wrong": 6,
+    "c_a_right_b_wrong": 11
+  },
+  "mcnemar_chi2_cc": 0.9412,
+  "p_value": 0.331975,
+  "significant": false,
+  "conclusion": "QSVC (94.62%) vs Random Forest (91.94%): b=6, c=11, chi2=0.941, p=0.332. NOT significant at alpha=0.05."
+}

@@ -238,12 +238,12 @@ def make_ablation_panel():
         1, 4, figsize=(10.8, 1.50), dpi=300,
         gridspec_kw={"width_ratios": [1.35, 1.05, 1.0, 1.15]},
     )
-    plt.rcParams.update({"font.size": 8.2})
+    plt.rcParams.update({"font.size": 8.2, "pdf.fonttype": 42, "ps.fonttype": 42})
 
     # (a) Scaling
     ax = axes[0]
     labels_s = ["L2", "Raw", "[0,1]", "[0,π]", "[0,2π]"]
-    hold_s = [68.28, 92.47, 92.47, 94.62, 94.09]
+    hold_s = [68.28, 91.94, 92.47, 94.62, 94.09]
     cv25_s = [70.97, crc_ab["scale_raw"]["cv25_mean"], crc_ab["scale_01"]["cv25_mean"],
               crc_ab["scale_0pi"]["cv25_mean"], crc_ab["scale_02pi"]["cv25_mean"]]
     x = np.arange(len(labels_s))
@@ -308,12 +308,15 @@ def make_ablation_panel():
     fig.tight_layout(pad=0.35)
     tmp_png = OUT_JSON / "fig_ablation_crc.png"
     fig.savefig(tmp_png, dpi=300)
+    fig.savefig(FIG_DIR / "fig_ablation_crc.png", dpi=300)
+    fig.savefig(FIG_DIR / "fig_ablation_crc.pdf")
     plt.close(fig)
     save_clean_jpg(tmp_png, FIG_DIR / "fig_ablation_crc.jpg")
-    print("Saved fig_ablation_crc.jpg", flush=True)
+    print("Saved fig_ablation_crc.{jpg,png,pdf}", flush=True)
 
 
 def make_layer_noise_panel():
+    plt.rcParams.update({"pdf.fonttype": 42, "ps.fonttype": 42})
     lay = json.loads((ROOT / "results/paper/layer_ablation/layer_ablation_results.json").read_text())
     noi = json.loads((ROOT / "results/paper/noise_model/noise_accuracy.json").read_text())
 
@@ -326,7 +329,7 @@ def make_layer_noise_panel():
     x = np.arange(len(lnames))
     w = 0.36
     b1 = ax1.bar(x - w/2, q_acc, w, label="QSVC (dep.†, [0,π])", color="#2563eb", edgecolor="#1e293b")
-    b2 = ax1.bar(x + w/2, s_acc, w, label="RBF SVM (def. γ, C=10)", color="#cbd5e1", edgecolor="#1e293b")
+    b2 = ax1.bar(x + w/2, s_acc, w, label="RBF SVM (fixed γ, C=10)", color="#cbd5e1", edgecolor="#1e293b")
     for bar in b1:
         ax1.text(bar.get_x() + bar.get_width()/2, bar.get_height() + 0.6, f"{bar.get_height():.1f}%",
                  ha="center", va="bottom", fontsize=7.8, fontweight="bold")
@@ -352,7 +355,7 @@ def make_layer_noise_panel():
     ax2.plot(x_pts, accs, "o-", color="#2563eb", lw=1.7, ms=4.8, label="Depol. (fixed C=5)")
     ax2.plot([5, 6], [95.16, 91.94], "D", color="#ea580c", ms=5.8, zorder=5, label="Rescaled C=5/purity")
     ax2.axhline(94.30, color="#0284c7", linestyle=":", lw=1.3, label="4,096 shots (94.3%)")
-    ax2.axhline(84.95, color="#dc2626", linestyle="--", lw=1.2, label="RBF SVM (def., 84.95%)")
+    ax2.axhline(84.95, color="#dc2626", linestyle="--", lw=1.2, label="RBF SVM (fixed, 84.95%)")
     ax2.annotate("91.94%\n(C=140.8)", xy=(6, 91.94), xytext=(5.15, 72),
                  arrowprops=dict(arrowstyle="->", color="#ea580c", lw=1.2),
                  ha="center", fontsize=7.2, fontweight="bold", color="#c2410c",
@@ -379,9 +382,11 @@ def make_layer_noise_panel():
     fig.tight_layout(pad=0.35, w_pad=1.6)
     tmp_png = OUT_JSON / "fig_layer_noise_crc.png"
     fig.savefig(tmp_png, dpi=300)
+    fig.savefig(FIG_DIR / "fig_layer_noise_crc.png", dpi=300)
+    fig.savefig(FIG_DIR / "fig_layer_noise_crc.pdf")
     plt.close(fig)
     save_clean_jpg(tmp_png, FIG_DIR / "fig_layer_noise_crc.jpg")
-    print("Saved fig_layer_noise_crc.jpg", flush=True)
+    print("Saved fig_layer_noise_crc.{jpg,png,pdf}", flush=True)
 
 
 def main():

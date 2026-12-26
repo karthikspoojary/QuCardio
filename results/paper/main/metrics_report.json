@@ -1,0 +1,88 @@
+{
+  "dataset": "ECG Images \u2014 Ch. Pervaiz Elahi Institute of Cardiology",
+  "total_samples": 929,
+  "train": 742,
+  "test": 186,
+  "classes": [
+    "Normal",
+    "Arrhythmia",
+    "Myocardial_Infarction",
+    "History_of_MI"
+  ],
+  "feature_pipeline": "ResNet50 pool1_pool (462,400-D) \u2192 TruncatedSVD(9) \u2192 MinMax[0,1]",
+  "models": {
+    "Classical SVM": {
+      "accuracy": 0.8495,
+      "precision": 0.8417,
+      "recall": 0.8441,
+      "f1": 0.841,
+      "specificity": 0.95,
+      "paper_accuracy": 0.8333,
+      "delta_vs_paper": 0.0162,
+      "inference_time_ms": 8.21,
+      "config": "RBF kernel, C=10, class_weight=balanced, CalibratedClassifierCV"
+    },
+    "QSVC": {
+      "accuracy": 0.9462,
+      "precision": 0.9484,
+      "recall": 0.9405,
+      "f1": 0.9439,
+      "specificity": 0.9817,
+      "paper_accuracy": 0.9409,
+      "delta_vs_paper": 0.0053,
+      "inference_time_ms": 0.94,
+      "config": "ZZFeatureMap reps=2 circular, feats\u00d7\u03c0, SVC precomputed C=5.0"
+    },
+    "Pegasos QSVC": {
+      "accuracy": 0.9194,
+      "precision": 0.9199,
+      "recall": 0.9161,
+      "f1": 0.9131,
+      "specificity": 0.9728,
+      "paper_accuracy": 0.9305,
+      "delta_vs_paper": -0.0111,
+      "inference_time_ms": 16.7,
+      "config": "6 binary models, per-model C & \u03c4 tuning (3-pass grid), Algorithm 1"
+    },
+    "Random Forest": {
+      "accuracy": 0.919355,
+      "precision": 0.913911,
+      "recall": 0.918012,
+      "f1": 0.912009,
+      "inference_time_ms": 188.72,
+      "cv_5fold_mean": 0.88148,
+      "cv_5fold_std": 0.031202,
+      "config": "ST-4B classical baseline, 9-D SVD features"
+    },
+    "KNN": {
+      "accuracy": 0.849462,
+      "precision": 0.855404,
+      "recall": 0.850729,
+      "f1": 0.836077,
+      "inference_time_ms": 24.3,
+      "cv_5fold_mean": 0.811409,
+      "cv_5fold_std": 0.030761,
+      "config": "ST-4B classical baseline, 9-D SVD features"
+    },
+    "Logistic Regression": {
+      "accuracy": 0.467742,
+      "precision": 0.464267,
+      "recall": 0.487742,
+      "f1": 0.463595,
+      "inference_time_ms": 0.36,
+      "cv_5fold_mean": 0.555179,
+      "cv_5fold_std": 0.034031,
+      "config": "ST-4B classical baseline, 9-D SVD features"
+    },
+    "MLP": {
+      "accuracy": 0.586022,
+      "precision": 0.581834,
+      "recall": 0.583832,
+      "f1": 0.576311,
+      "inference_time_ms": 0.43,
+      "cv_5fold_mean": 0.480002,
+      "cv_5fold_std": 0.124281,
+      "config": "ST-4B classical baseline, 9-D SVD features"
+    }
+  }
+}

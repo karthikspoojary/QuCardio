@@ -1,0 +1,14 @@
+{
+  "raw_margins_only": {
+    "acc": 84.41,
+    "macro_f1": 0.8272
+  },
+  "raw_dims_and_margins": {
+    "acc": 84.41,
+    "macro_f1": 0.8272
+  },
+  "preprocessed_12px_border": {
+    "acc": 87.1,
+    "macro_f1": 0.871
+  }
+}

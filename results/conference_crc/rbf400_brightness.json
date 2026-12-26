@@ -1,0 +1,53 @@
+{
+  "clean": {
+    "rbf400_cal": {
+      "acc": 93.55,
+      "macro_f1": 0.9311,
+      "arrhythmia_pred_cnt": 43
+    },
+    "rbf400_uncal": {
+      "acc": 93.55,
+      "macro_f1": 0.9311,
+      "arrhythmia_pred_cnt": 43
+    },
+    "rbf135_cal": {
+      "acc": 93.55,
+      "macro_f1": 0.9311,
+      "arrhythmia_pred_cnt": 43
+    }
+  },
+  "bright_mult_1.30": {
+    "rbf400_cal": {
+      "acc": 85.48,
+      "macro_f1": 0.855,
+      "arrhythmia_pred_cnt": 47
+    },
+    "rbf400_uncal": {
+      "acc": 86.56,
+      "macro_f1": 0.8664,
+      "arrhythmia_pred_cnt": 49
+    },
+    "rbf135_cal": {
+      "acc": 84.95,
+      "macro_f1": 0.8512,
+      "arrhythmia_pred_cnt": 52
+    }
+  },
+  "bright_add_76": {
+    "rbf400_cal": {
+      "acc": 85.48,
+      "macro_f1": 0.855,
+      "arrhythmia_pred_cnt": 47
+    },
+    "rbf400_uncal": {
+      "acc": 86.56,
+      "macro_f1": 0.8664,
+      "arrhythmia_pred_cnt": 49
+    },
+    "rbf135_cal": {
+      "acc": 84.95,
+      "macro_f1": 0.8512,
+      "arrhythmia_pred_cnt": 52
+    }
+  }
+}

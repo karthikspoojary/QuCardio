@@ -21,15 +21,32 @@ __pycache__/
 # ============================
 *.pdf
 *.PDF
+!Doc/Conference_CRC/conference_crc_bundle/figures/*.pdf
 *.txt
 !requirements.txt
 *.md
 !README.md
 !frontend/README.md
-!NOVELTY_CONTRIBUTIONS.md
-!PROJECT_STATUS.md
-!Doc/**/*.md
-!Doc/*.md
+
+# Non-CRC drafts, internal review notes, unused figures, and LaTeX build intermediates
+Doc/Review/
+Doc/Journal/
+Doc/Report/
+Doc/report/
+Doc/Latex/
+Doc/Paper/
+Doc/Refer/
+Doc/Project_Docs/
+Doc/screenshots/
+Doc/Conference_CRC/drafts/
+Doc/Conference_CRC/QuCardio_Paper_v12_CRC.tex
+Doc/Conference_CRC/conference_crc_bundle/*.aux
+Doc/Conference_CRC/conference_crc_bundle/*.log
+Doc/Conference_CRC/conference_crc_bundle/figures/*.jpg
+Doc/Conference_CRC/conference_crc_bundle/figures/*.png
+!Doc/Conference_CRC/conference_crc_bundle/figures/fig1_architecture.jpg
+!Doc/Conference_CRC/conference_crc_bundle/figures/fig_ablation_crc.jpg
+!Doc/Conference_CRC/conference_crc_bundle/figures/fig_layer_noise_crc.jpg
 
 # ============================
 # Databases & Archives
@@ -65,13 +82,16 @@ data/ECG Dataset for Heart Condition Classification/
 backend/models/*.pkl
 
 # ============================
-# Results & Generated Files
+# Results & Generated Files (keep paper JSON metrics, ignore images/caches/exploratory)
 # ============================
-results/
+results/**
+!results/**/
+!results/**/*.json
+results/exploratory/
 reports/
 
 # ============================
-# Temp Files & Uploads
+# Temp Files, Scratch & Throwaway Scripts
 # ============================
 temp_uploaded.png
 *.tmp
@@ -82,6 +102,32 @@ check_img.py
 verify_y*.py
 scratchpad_*.py
 *_backup.*
+backend/fix_lists.py
+backend/fix_report.py
+scripts/create_*.py
+scripts/generate_class_diagram.py
+scripts/generate_sequence_diagram.py
+scripts/generate_uml_diagrams.py
+scripts/generate_docx.py
+scripts/build_figures_html.py
+scripts/fix_fig*.py
+scripts/fix_statevectors.py
+scripts/read_*.py
+scripts/regen_fig*.py
+scripts/regen_report*.py
+scripts/debug_*.py
+scripts/diagnose*.py
+scripts/deep_*.py
+scripts/check_*.py
+scripts/find_dark_ecg.py
+scripts/final_test.py
+scripts/patch_redis.py
+scripts/memory_estimate.py
+scripts/test_*.py
+scripts/calibrate_*.py
+scripts/journal/build_overleaf_bundle.py
+scripts/journal/patch_*.py
+scripts/journal/update_v16_figs.py
 
 # ============================
 # Node.js (Frontend)

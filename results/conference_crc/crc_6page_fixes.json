@@ -1,0 +1,57 @@
+{
+  "part1_pca_64d": null,
+  "part2_rbf400_alignment": {
+    "rbf400_calib": {
+      "ovr_ece_15": 0.071,
+      "top_ece_15": 0.104,
+      "adapt_ece_10": 0.104,
+      "brier": 0.148,
+      "nll": 0.462
+    },
+    "rbf400_per_class": {
+      "Normal": {
+        "prec": 0.948,
+        "rec": 0.965,
+        "f1": 0.957
+      },
+      "Arrhythmia": {
+        "prec": 0.907,
+        "rec": 0.83,
+        "f1": 0.867
+      },
+      "MI": {
+        "prec": 1.0,
+        "rec": 1.0,
+        "f1": 1.0
+      },
+      "History_of_MI": {
+        "prec": 0.865,
+        "rec": 0.941,
+        "f1": 0.901
+      }
+    },
+    "rbf400_cv25": {
+      "mean_acc": 90.17,
+      "std_acc": 2.93,
+      "mean_f1": 0.897,
+      "mean_mi": 100.0,
+      "nb_vs_qsvc_nested": {
+        "diff_mean": 1.17,
+        "t_nb": 0.657,
+        "p_nb": 0.5173429232794517,
+        "wins": 12,
+        "ties": 3,
+        "losses": 10
+      }
+    },
+    "cosine_cv25_mi_rec": 42.7,
+    "periodic_cv25_mi_rec": 100.0,
+    "factorial_nb_holm4": {
+      "0pi_vs_01_circular": 0.015557,
+      "0pi_vs_01_linear": 0.021488,
+      "circ_vs_lin_01": 0.03338,
+      "circ_vs_lin_0pi": 0.143688
+    }
+  },
+  "elapsed_s": 214.3
+}

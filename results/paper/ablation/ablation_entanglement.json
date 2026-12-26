@@ -1,0 +1,37 @@
+{
+  "linear": {
+    "qsvc_acc": 0.930108,
+    "qsvc_f1": 0.926003,
+    "pegasos_acc": 0.88172,
+    "pegasos_f1": 0.872311,
+    "elapsed_s": 3.0
+  },
+  "full": {
+    "qsvc_acc": 0.924731,
+    "qsvc_f1": 0.927929,
+    "pegasos_acc": 0.88172,
+    "pegasos_f1": 0.886521,
+    "elapsed_s": 7.1
+  },
+  "circular": {
+    "qsvc_acc": 0.946237,
+    "qsvc_f1": 0.943858,
+    "pegasos_acc": 0.908602,
+    "pegasos_f1": 0.900998,
+    "elapsed_s": 2.9
+  },
+  "sca": {
+    "qsvc_acc": 0.946237,
+    "qsvc_f1": 0.943858,
+    "pegasos_acc": 0.908602,
+    "pegasos_f1": 0.900998,
+    "elapsed_s": 2.9
+  },
+  "pairwise": {
+    "qsvc_acc": 0.930108,
+    "qsvc_f1": 0.926003,
+    "pegasos_acc": 0.88172,
+    "pegasos_f1": 0.872311,
+    "elapsed_s": 2.7
+  }
+}

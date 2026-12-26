@@ -1,0 +1,23 @@
+{
+  "SVM": {
+    "Normal": 0.9291,
+    "Arrhythmia": 0.9117,
+    "Myocardial_Infarction": 0.9869,
+    "History_of_MI": 0.9272,
+    "macro_AUC": 0.94
+  },
+  "QSVC": {
+    "Normal": 0.9965,
+    "Arrhythmia": 0.9735,
+    "Myocardial_Infarction": 1.0,
+    "History_of_MI": 0.9837,
+    "macro_AUC": 0.9894
+  },
+  "Pegasos": {
+    "Normal": 0.9716,
+    "Arrhythmia": 0.9121,
+    "Myocardial_Infarction": 1.0,
+    "History_of_MI": 0.9785,
+    "macro_AUC": 0.967
+  }
+}
