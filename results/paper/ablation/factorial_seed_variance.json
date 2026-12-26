@@ -1,0 +1,90 @@
+{
+  "[0,1]+linear": {
+    "encoding": "[0,1]",
+    "entanglement": "linear",
+    "seeds": [
+      0,
+      7,
+      21,
+      42,
+      99
+    ],
+    "accuracies": [
+      0.897849,
+      0.849462,
+      0.887097,
+      0.822581,
+      0.860215
+    ],
+    "mean": 0.863441,
+    "std": 0.030079,
+    "mean_pct": 86.34,
+    "std_pct": 3.01
+  },
+  "[0,1]+circular": {
+    "encoding": "[0,1]",
+    "entanglement": "circular",
+    "seeds": [
+      0,
+      7,
+      21,
+      42,
+      99
+    ],
+    "accuracies": [
+      0.903226,
+      0.887097,
+      0.897849,
+      0.860215,
+      0.860215
+    ],
+    "mean": 0.88172,
+    "std": 0.020473,
+    "mean_pct": 88.17,
+    "std_pct": 2.05
+  },
+  "[0,pi]+linear": {
+    "encoding": "[0,pi]",
+    "entanglement": "linear",
+    "seeds": [
+      0,
+      7,
+      21,
+      42,
+      99
+    ],
+    "accuracies": [
+      0.908602,
+      0.913978,
+      0.924731,
+      0.913978,
+      0.887097
+    ],
+    "mean": 0.909677,
+    "std": 0.013916,
+    "mean_pct": 90.97,
+    "std_pct": 1.39
+  },
+  "[0,pi]+circular": {
+    "encoding": "[0,pi]",
+    "entanglement": "circular",
+    "seeds": [
+      0,
+      7,
+      21,
+      42,
+      99
+    ],
+    "accuracies": [
+      0.903226,
+      0.930108,
+      0.924731,
+      0.94086,
+      0.908602
+    ],
+    "mean": 0.921505,
+    "std": 0.015489,
+    "mean_pct": 92.15,
+    "std_pct": 1.55
+  }
+}

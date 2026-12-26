@@ -1,0 +1,50 @@
+{
+  "QSVC_vs_SVM": {
+    "accuracy_a": 94.6237,
+    "accuracy_b": 84.9462,
+    "model_a": "QSVC",
+    "model_b": "SVM",
+    "contingency_table": {
+      "n11": 153,
+      "n10": 23,
+      "n01": 5,
+      "n00": 5
+    },
+    "chi2": 10.321429,
+    "p_value": 0.00131494,
+    "significant": true,
+    "conclusion": "The accuracy gain of QSVC (94.62%) over SVM (84.95%) is statistically significant (McNemar \u03c7\u00b2=10.321, p<0.05)."
+  },
+  "QSVC_vs_Pegasos": {
+    "accuracy_a": 94.6237,
+    "accuracy_b": 91.9355,
+    "model_a": "QSVC",
+    "model_b": "Pegasos",
+    "contingency_table": {
+      "n11": 167,
+      "n10": 9,
+      "n01": 4,
+      "n00": 6
+    },
+    "chi2": 1.230769,
+    "p_value": 0.26725749,
+    "significant": false,
+    "conclusion": "The accuracy gain of QSVC (94.62%) over Pegasos (91.94%) is NOT statistically significant (McNemar \u03c7\u00b2=1.231, p=0.267)."
+  },
+  "Pegasos_vs_SVM": {
+    "accuracy_a": 91.9355,
+    "accuracy_b": 84.9462,
+    "model_a": "Pegasos",
+    "model_b": "SVM",
+    "contingency_table": {
+      "n11": 152,
+      "n10": 19,
+      "n01": 6,
+      "n00": 9
+    },
+    "chi2": 5.76,
+    "p_value": 0.01639507,
+    "significant": true,
+    "conclusion": "The accuracy gain of Pegasos (91.94%) over SVM (84.95%) is statistically significant (McNemar \u03c7\u00b2=5.760, p<0.05)."
+  }
+}

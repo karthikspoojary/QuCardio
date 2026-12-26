@@ -1,0 +1,19 @@
+{
+  "config_A": {
+    "encoding": "[0,1]",
+    "entanglement": "linear",
+    "accuracy": 0.897849
+  },
+  "config_B": {
+    "encoding": "[0,pi]",
+    "entanglement": "linear",
+    "accuracy": 0.930108
+  },
+  "n_test": 186,
+  "positions_differ": 12,
+  "positions_agree": 174,
+  "b_B_right_A_wrong": 8,
+  "c_A_right_B_wrong": 2,
+  "mcnemar_chi2_cc": 2.5,
+  "verdict": "DIFFERENT: b=8, c=2 \u2014 genuine discordance, models behave differently"
+}

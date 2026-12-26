@@ -1,0 +1,10 @@
+{
+  "model": "Multiclass Pegasos QSVC (Per-Model Tuned Pass 3, Statevector kernel)",
+  "accuracy": 0.9193548387096774,
+  "feature_dimension": 9,
+  "reps": 2,
+  "entanglement": "linear",
+  "kernel": "ZZFeatureMap statevector fidelity",
+  "tuning": "per-model 3-pass grid search",
+  "num_steps": "per-model"
+}

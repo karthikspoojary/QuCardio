@@ -1,0 +1,58 @@
+{
+  "2": {
+    "accuracy": 0.505376,
+    "f1_macro": 0.50548,
+    "elapsed_s": 11.3,
+    "sv_dim": 4
+  },
+  "4": {
+    "accuracy": 0.774194,
+    "f1_macro": 0.76093,
+    "elapsed_s": 12.7,
+    "sv_dim": 16
+  },
+  "6": {
+    "accuracy": 0.903226,
+    "f1_macro": 0.896092,
+    "elapsed_s": 8.6,
+    "sv_dim": 64
+  },
+  "7": {
+    "accuracy": 0.908602,
+    "f1_macro": 0.903928,
+    "elapsed_s": 8.0,
+    "sv_dim": 128
+  },
+  "8": {
+    "accuracy": 0.913978,
+    "f1_macro": 0.911762,
+    "elapsed_s": 9.7,
+    "sv_dim": 256
+  },
+  "9": {
+    "accuracy": 0.946237,
+    "f1_macro": 0.943858,
+    "elapsed_s": 5.8,
+    "sv_dim": 512
+  },
+  "10": {
+    "accuracy": 0.924731,
+    "f1_macro": 0.921936,
+    "elapsed_s": 10.4,
+    "sv_dim": 1024
+  },
+  "12": {
+    "accuracy": 0.946237,
+    "f1_macro": 0.945982,
+    "elapsed_s": 13.5,
+    "sv_dim": 4096
+  },
+  "16": {
+    "skipped": true,
+    "reason": "statevector_dim=65536"
+  },
+  "32": {
+    "skipped": true,
+    "reason": "statevector_dim=4294967296"
+  }
+}

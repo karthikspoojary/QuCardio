@@ -1,0 +1,26 @@
+{
+  "ZFeatureMap": {
+    "accuracy": 0.876344,
+    "f1_macro": 0.871172,
+    "description": "Single-qubit Rz only, no entanglement",
+    "elapsed_s": 2.7
+  },
+  "ZZFeatureMap": {
+    "accuracy": 0.946237,
+    "f1_macro": 0.943858,
+    "description": "Pauli-Z + ZZ (our best config)",
+    "elapsed_s": 5.2
+  },
+  "PauliFeatureMap_XX": {
+    "accuracy": 0.919355,
+    "f1_macro": 0.913251,
+    "description": "Pauli-X + XX interactions, circular",
+    "elapsed_s": 8.0
+  },
+  "PauliFeatureMap_YY": {
+    "accuracy": 0.833333,
+    "f1_macro": 0.835083,
+    "description": "Pauli-Y + YY interactions, circular",
+    "elapsed_s": 7.6
+  }
+}

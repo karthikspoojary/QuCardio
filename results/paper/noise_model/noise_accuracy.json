@@ -1,0 +1,112 @@
+{
+  "depolarizing": [
+    {
+      "label": "depol_0.0",
+      "p_2q": 0.0,
+      "p_1q": 0.0,
+      "mean_purity": 1.0,
+      "accuracy": 94.62,
+      "macro_f1": 94.39,
+      "MI_recall": 100.0,
+      "elapsed_s": 0.1
+    },
+    {
+      "label": "depol_0.001",
+      "p_2q": 0.001,
+      "p_1q": 0.0002,
+      "mean_purity": 0.9291,
+      "accuracy": 94.62,
+      "macro_f1": 94.39,
+      "MI_recall": 100.0,
+      "elapsed_s": 42.5
+    },
+    {
+      "label": "depol_0.002",
+      "p_2q": 0.002,
+      "p_1q": 0.0004,
+      "mean_purity": 0.8634,
+      "accuracy": 94.62,
+      "macro_f1": 94.39,
+      "MI_recall": 100.0,
+      "elapsed_s": 215.9
+    },
+    {
+      "label": "depol_0.005",
+      "p_2q": 0.005,
+      "p_1q": 0.001,
+      "mean_purity": 0.6935,
+      "accuracy": 95.7,
+      "macro_f1": 95.31,
+      "MI_recall": 100.0,
+      "elapsed_s": 214.5
+    },
+    {
+      "label": "depol_0.01",
+      "p_2q": 0.01,
+      "p_1q": 0.002,
+      "mean_purity": 0.4833,
+      "accuracy": 95.7,
+      "macro_f1": 95.31,
+      "MI_recall": 100.0,
+      "elapsed_s": 84.7
+    },
+    {
+      "label": "depol_0.02",
+      "p_2q": 0.02,
+      "p_1q": 0.004,
+      "mean_purity": 0.2389,
+      "accuracy": 95.7,
+      "macro_f1": 95.31,
+      "MI_recall": 100.0,
+      "elapsed_s": 51.7
+    },
+    {
+      "label": "depol_0.05",
+      "p_2q": 0.05,
+      "p_1q": 0.01,
+      "mean_purity": 0.0355,
+      "accuracy": 53.23,
+      "macro_f1": 39.68,
+      "MI_recall": 83.3,
+      "elapsed_s": 52.1
+    }
+  ],
+  "nisq_profiles": [
+    {
+      "label": "NISQ Moderate (T1=150us, T2=100us, p2q=0.005)",
+      "p_2q": 0.005,
+      "p_1q": 0.001,
+      "mean_purity": 0.5402,
+      "accuracy": 95.7,
+      "macro_f1": 95.31,
+      "MI_recall": 100.0,
+      "elapsed_s": 48.3,
+      "t1_us": 150.0,
+      "t2_us": 100.0
+    },
+    {
+      "label": "NISQ Typical  (T1=100us, T2=80us,  p2q=0.010)",
+      "p_2q": 0.01,
+      "p_1q": 0.002,
+      "mean_purity": 0.3597,
+      "accuracy": 95.7,
+      "macro_f1": 95.31,
+      "MI_recall": 100.0,
+      "elapsed_s": 50.1,
+      "t1_us": 100.0,
+      "t2_us": 80.0
+    },
+    {
+      "label": "NISQ High     (T1=50us,  T2=30us,  p2q=0.020)",
+      "p_2q": 0.02,
+      "p_1q": 0.004,
+      "mean_purity": 0.1165,
+      "accuracy": 90.32,
+      "macro_f1": 89.23,
+      "MI_recall": 100.0,
+      "elapsed_s": 45.6,
+      "t1_us": 50.0,
+      "t2_us": 30.0
+    }
+  ]
+}

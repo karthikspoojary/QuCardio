@@ -1,0 +1,52 @@
+{
+  "higher_dim_svd": {
+    "9D": {
+      "svm_wide_acc": 92.47,
+      "svm_wide_f1": 0.9175,
+      "svm_best_params": {
+        "C": 500,
+        "gamma": 5.0
+      },
+      "rf_acc": 91.94,
+      "rf_f1": 0.9131
+    },
+    "16D": {
+      "svm_wide_acc": 96.24,
+      "svm_wide_f1": 0.9589,
+      "svm_best_params": {
+        "C": 500,
+        "gamma": 0.5
+      },
+      "rf_acc": 93.01,
+      "rf_f1": 0.9241
+    },
+    "32D": {
+      "svm_wide_acc": 94.09,
+      "svm_wide_f1": 0.9378,
+      "svm_best_params": {
+        "C": 100,
+        "gamma": 1.0
+      },
+      "rf_acc": 94.09,
+      "rf_f1": 0.9351
+    },
+    "64D": {
+      "svm_wide_acc": 95.7,
+      "svm_wide_f1": 0.9539,
+      "svm_best_params": {
+        "C": 10,
+        "gamma": 1.0
+      },
+      "rf_acc": 95.7,
+      "rf_f1": 0.9515
+    }
+  },
+  "mobilenetv2_linear_head": {
+    "acc": 81.72
+  },
+  "mobilenetv2_finetuned": {
+    "acc": 89.78,
+    "macro_f1": 0.8977
+  },
+  "elapsed_s": 490.1
+}
