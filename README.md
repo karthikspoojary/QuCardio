@@ -211,7 +211,7 @@ python scripts/verify_topology_edges.py
 # Re-run 400-cfg classical kernels, Holm-McNemar, and 240-cfg ablation 25-fold CV
 python scripts/conference_crc_experiments.py
 
-# Re-run centered KTA sweep across the 80 nominal grid configs (using [0,1] for raw)
+# Re-run centered KTA sweep across 400 nominal configs (100 tuples deduplicated to 60 distinct circuits)
 python scripts/run_kta_sweep.py
 ```
 
