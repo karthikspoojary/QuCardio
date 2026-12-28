@@ -12,6 +12,9 @@ from pathlib import Path
 
 import matplotlib
 matplotlib.use("Agg")
+plt_rc = matplotlib.rcParams
+plt_rc["pdf.fonttype"] = 42
+plt_rc["ps.fonttype"] = 42
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
 import numpy as np
@@ -138,9 +141,10 @@ def make_fig1_crc():
     fig.tight_layout(pad=0.2)
     tmp_png = OUT_JSON / "fig1_architecture_crc.png"
     fig.savefig(tmp_png, dpi=300, bbox_inches="tight")
+    fig.savefig(FIG_DIR / "fig1_architecture_072.pdf", bbox_inches="tight", pad_inches=0.02)
     plt.close(fig)
     save_clean_jpg(tmp_png, FIG_DIR / "fig1_architecture.jpg", max_w=2000)
-    print("Saved fig1_architecture.jpg", flush=True)
+    print("Saved fig1_architecture_072.pdf and fig1_architecture.jpg", flush=True)
 
 
 def save_clean_jpg(png_path: Path, jpg_path: Path, max_w: int = 1800):

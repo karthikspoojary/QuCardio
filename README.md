@@ -65,7 +65,7 @@ Research prototype accompanying the AISEE 2027 paper *"A Systematic Ablation of 
 
 **Calibration, noise, shortcuts, and transfer**
 
-- Raw QSVC scores (`T=1`) have top-label ECE of 0.243–0.255. Out-of-fold temperature scaling (`T_OOF` = 1.74 deployed, 1.88 train-selected) lowers it to 0.069 and 0.090. The web prototype uses a heuristic `T=4.0` to sharpen narrow confidence margins.
+- Raw QSVC scores (`T=1`) have top-label ECE of 0.243–0.255. Out-of-fold inverse-temperature scaling in `softmax(T·f(x))` (`T_OOF` = 1.74 deployed, 1.88 train-selected) lowers it to 0.069 and 0.090; the web prototype uses a heuristic `T=4.0` to sharpen narrow confidence margins.
 - In Aer density-matrix noise simulation of the deployed circuit, rescaling `C = 5/purity` recovers depolarizing degradation (53.23% → 91.94% at p₂q = 0.05).
 - Holdout brightening (+30%), an outer 30-px border-cue check (84.41% RF accuracy), and external tests (Ray and rendered PTB-XL) expose shortcut sensitivity and poor transfer.
 
@@ -192,7 +192,7 @@ All datasets referenced in the paper are public and de-identified.
 |---|---|---|
 | Khan *et al.* (2021) | Mendeley Data V2, [`10.17632/gwbz3fsgp8.2`](https://doi.org/10.17632/gwbz3fsgp8.2) | Training and holdout; place in `data/raw/` (928 readable scans, 4 classes) |
 | Ray (2024) | Mendeley Data V2, [`10.17632/xw9sd3btcs.2`](https://doi.org/10.17632/xw9sd3btcs.2) | External test (`N = 707`, 3 classes) |
-| PTB-XL (Wagner *et al.*, 2020) | Rendered as 12-lead ECG images | Transfer: test folds 9–10 (`N = 4,184`); 1,200 training images from folds 1–8 |
+| PTB-XL (Wagner *et al.*, 2020) | Rendered as 12-lead ECG images | Transfer: test folds 9–10 (`N = 4,184`); 1,200 training images from folds 1–8 (`1,000` for refitted SVD) |
 
 The paper's inputs come from the fixed-threshold routine in `src/preprocessing/preprocess_inference.py`. `preprocess_ecg.py` is an Otsu-threshold variant and does not reproduce them.
 
@@ -211,7 +211,7 @@ python scripts/verify_topology_edges.py
 # Re-run 400-cfg classical kernels, Holm-McNemar, and 240-cfg ablation 25-fold CV
 python scripts/conference_crc_experiments.py
 
-# Re-run centered KTA sweep across 60 distinct circuits (training split)
+# Re-run centered KTA sweep across 400 nominal configs (100 tuples deduplicated to 60 distinct circuits)
 python scripts/run_kta_sweep.py
 ```
 
@@ -262,7 +262,7 @@ QuCardio/
 │   └── ood/                     # Gate 1–3 OOD detectors and training
 │
 ├── scripts/                     # Verification, experiment, and figure scripts
-├── Doc/Conference_CRC/          # Conference paper LaTeX sources (QKernel_ECG_CRC.tex)
+├── Doc/Conference_CRC/          # Conference paper sources (QKernel_ECG_CRC.tex, bundle)
 └── results/                     # Experiment JSON outputs
 ```
 

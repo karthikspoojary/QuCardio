@@ -2,566 +2,647 @@
   "raw|linear|reps1|C0.1": {
     "encoding": "raw",
     "entanglement": "linear",
+    "canonical_topology": "linear",
     "reps": 1,
     "C": 0.1,
-    "kta": 0.10786005
+    "kta": 0.10583119
   },
   "raw|linear|reps1|C1.0": {
     "encoding": "raw",
     "entanglement": "linear",
+    "canonical_topology": "linear",
     "reps": 1,
     "C": 1.0,
-    "kta": 0.10786005
+    "kta": 0.10583119
   },
   "raw|linear|reps1|C5.0": {
     "encoding": "raw",
     "entanglement": "linear",
+    "canonical_topology": "linear",
     "reps": 1,
     "C": 5.0,
-    "kta": 0.10786005
+    "kta": 0.10583119
   },
   "raw|linear|reps1|C10.0": {
     "encoding": "raw",
     "entanglement": "linear",
+    "canonical_topology": "linear",
     "reps": 1,
     "C": 10.0,
-    "kta": 0.10786005
+    "kta": 0.10583119
   },
   "raw|linear|reps2|C0.1": {
     "encoding": "raw",
     "entanglement": "linear",
+    "canonical_topology": "linear",
     "reps": 2,
     "C": 0.1,
-    "kta": 0.10808515
+    "kta": 0.1053485
   },
   "raw|linear|reps2|C1.0": {
     "encoding": "raw",
     "entanglement": "linear",
+    "canonical_topology": "linear",
     "reps": 2,
     "C": 1.0,
-    "kta": 0.10808515
+    "kta": 0.1053485
   },
   "raw|linear|reps2|C5.0": {
     "encoding": "raw",
     "entanglement": "linear",
+    "canonical_topology": "linear",
     "reps": 2,
     "C": 5.0,
-    "kta": 0.10808515
+    "kta": 0.1053485
   },
   "raw|linear|reps2|C10.0": {
     "encoding": "raw",
     "entanglement": "linear",
+    "canonical_topology": "linear",
     "reps": 2,
     "C": 10.0,
-    "kta": 0.10808515
+    "kta": 0.1053485
   },
   "raw|linear|reps3|C0.1": {
     "encoding": "raw",
     "entanglement": "linear",
+    "canonical_topology": "linear",
     "reps": 3,
     "C": 0.1,
-    "kta": 0.11374766
+    "kta": 0.10612892
   },
   "raw|linear|reps3|C1.0": {
     "encoding": "raw",
     "entanglement": "linear",
+    "canonical_topology": "linear",
     "reps": 3,
     "C": 1.0,
-    "kta": 0.11374766
+    "kta": 0.10612892
   },
   "raw|linear|reps3|C5.0": {
     "encoding": "raw",
     "entanglement": "linear",
+    "canonical_topology": "linear",
     "reps": 3,
     "C": 5.0,
-    "kta": 0.11374766
+    "kta": 0.10612892
   },
   "raw|linear|reps3|C10.0": {
     "encoding": "raw",
     "entanglement": "linear",
+    "canonical_topology": "linear",
     "reps": 3,
     "C": 10.0,
-    "kta": 0.11374766
+    "kta": 0.10612892
   },
   "raw|linear|reps4|C0.1": {
     "encoding": "raw",
     "entanglement": "linear",
+    "canonical_topology": "linear",
     "reps": 4,
     "C": 0.1,
-    "kta": 0.11835519
+    "kta": 0.10593613
   },
   "raw|linear|reps4|C1.0": {
     "encoding": "raw",
     "entanglement": "linear",
+    "canonical_topology": "linear",
     "reps": 4,
     "C": 1.0,
-    "kta": 0.11835519
+    "kta": 0.10593613
   },
   "raw|linear|reps4|C5.0": {
     "encoding": "raw",
     "entanglement": "linear",
+    "canonical_topology": "linear",
     "reps": 4,
     "C": 5.0,
-    "kta": 0.11835519
+    "kta": 0.10593613
   },
   "raw|linear|reps4|C10.0": {
     "encoding": "raw",
     "entanglement": "linear",
+    "canonical_topology": "linear",
     "reps": 4,
     "C": 10.0,
-    "kta": 0.11835519
+    "kta": 0.10593613
   },
   "raw|full|reps1|C0.1": {
     "encoding": "raw",
     "entanglement": "full",
+    "canonical_topology": "full",
     "reps": 1,
     "C": 0.1,
-    "kta": 0.12770981
+    "kta": 0.10615242
   },
   "raw|full|reps1|C1.0": {
     "encoding": "raw",
     "entanglement": "full",
+    "canonical_topology": "full",
     "reps": 1,
     "C": 1.0,
-    "kta": 0.12770981
+    "kta": 0.10615242
   },
   "raw|full|reps1|C5.0": {
     "encoding": "raw",
     "entanglement": "full",
+    "canonical_topology": "full",
     "reps": 1,
     "C": 5.0,
-    "kta": 0.12770981
+    "kta": 0.10615242
   },
   "raw|full|reps1|C10.0": {
     "encoding": "raw",
     "entanglement": "full",
+    "canonical_topology": "full",
     "reps": 1,
     "C": 10.0,
-    "kta": 0.12770981
+    "kta": 0.10615242
   },
   "raw|full|reps2|C0.1": {
     "encoding": "raw",
     "entanglement": "full",
+    "canonical_topology": "full",
     "reps": 2,
     "C": 0.1,
-    "kta": 0.11622397
+    "kta": 0.10639432
   },
   "raw|full|reps2|C1.0": {
     "encoding": "raw",
     "entanglement": "full",
+    "canonical_topology": "full",
     "reps": 2,
     "C": 1.0,
-    "kta": 0.11622397
+    "kta": 0.10639432
   },
   "raw|full|reps2|C5.0": {
     "encoding": "raw",
     "entanglement": "full",
+    "canonical_topology": "full",
     "reps": 2,
     "C": 5.0,
-    "kta": 0.11622397
+    "kta": 0.10639432
   },
   "raw|full|reps2|C10.0": {
     "encoding": "raw",
     "entanglement": "full",
+    "canonical_topology": "full",
     "reps": 2,
     "C": 10.0,
-    "kta": 0.11622397
+    "kta": 0.10639432
   },
   "raw|full|reps3|C0.1": {
     "encoding": "raw",
     "entanglement": "full",
+    "canonical_topology": "full",
     "reps": 3,
     "C": 0.1,
-    "kta": 0.11123845
+    "kta": 0.10646879
   },
   "raw|full|reps3|C1.0": {
     "encoding": "raw",
     "entanglement": "full",
+    "canonical_topology": "full",
     "reps": 3,
     "C": 1.0,
-    "kta": 0.11123845
+    "kta": 0.10646879
   },
   "raw|full|reps3|C5.0": {
     "encoding": "raw",
     "entanglement": "full",
+    "canonical_topology": "full",
     "reps": 3,
     "C": 5.0,
-    "kta": 0.11123845
+    "kta": 0.10646879
   },
   "raw|full|reps3|C10.0": {
     "encoding": "raw",
     "entanglement": "full",
+    "canonical_topology": "full",
     "reps": 3,
     "C": 10.0,
-    "kta": 0.11123845
+    "kta": 0.10646879
   },
   "raw|full|reps4|C0.1": {
     "encoding": "raw",
     "entanglement": "full",
+    "canonical_topology": "full",
     "reps": 4,
     "C": 0.1,
-    "kta": 0.10938813
+    "kta": 0.10596791
   },
   "raw|full|reps4|C1.0": {
     "encoding": "raw",
     "entanglement": "full",
+    "canonical_topology": "full",
     "reps": 4,
     "C": 1.0,
-    "kta": 0.10938813
+    "kta": 0.10596791
   },
   "raw|full|reps4|C5.0": {
     "encoding": "raw",
     "entanglement": "full",
+    "canonical_topology": "full",
     "reps": 4,
     "C": 5.0,
-    "kta": 0.10938813
+    "kta": 0.10596791
   },
   "raw|full|reps4|C10.0": {
     "encoding": "raw",
     "entanglement": "full",
+    "canonical_topology": "full",
     "reps": 4,
     "C": 10.0,
-    "kta": 0.10938813
+    "kta": 0.10596791
   },
   "raw|circular|reps1|C0.1": {
     "encoding": "raw",
     "entanglement": "circular",
+    "canonical_topology": "circular",
     "reps": 1,
     "C": 0.1,
-    "kta": 0.11368442
+    "kta": 0.10554221
   },
   "raw|circular|reps1|C1.0": {
     "encoding": "raw",
     "entanglement": "circular",
+    "canonical_topology": "circular",
     "reps": 1,
     "C": 1.0,
-    "kta": 0.11368442
+    "kta": 0.10554221
   },
   "raw|circular|reps1|C5.0": {
     "encoding": "raw",
     "entanglement": "circular",
+    "canonical_topology": "circular",
     "reps": 1,
     "C": 5.0,
-    "kta": 0.11368442
+    "kta": 0.10554221
   },
   "raw|circular|reps1|C10.0": {
     "encoding": "raw",
     "entanglement": "circular",
+    "canonical_topology": "circular",
     "reps": 1,
     "C": 10.0,
-    "kta": 0.11368442
+    "kta": 0.10554221
   },
   "raw|circular|reps2|C0.1": {
     "encoding": "raw",
     "entanglement": "circular",
+    "canonical_topology": "circular",
     "reps": 2,
     "C": 0.1,
-    "kta": 0.11113128
+    "kta": 0.10615562
   },
   "raw|circular|reps2|C1.0": {
     "encoding": "raw",
     "entanglement": "circular",
+    "canonical_topology": "circular",
     "reps": 2,
     "C": 1.0,
-    "kta": 0.11113128
+    "kta": 0.10615562
   },
   "raw|circular|reps2|C5.0": {
     "encoding": "raw",
     "entanglement": "circular",
+    "canonical_topology": "circular",
     "reps": 2,
     "C": 5.0,
-    "kta": 0.11113128
+    "kta": 0.10615562
   },
   "raw|circular|reps2|C10.0": {
     "encoding": "raw",
     "entanglement": "circular",
+    "canonical_topology": "circular",
     "reps": 2,
     "C": 10.0,
-    "kta": 0.11113128
+    "kta": 0.10615562
   },
   "raw|circular|reps3|C0.1": {
     "encoding": "raw",
     "entanglement": "circular",
+    "canonical_topology": "circular",
     "reps": 3,
     "C": 0.1,
-    "kta": 0.11591054
+    "kta": 0.10611362
   },
   "raw|circular|reps3|C1.0": {
     "encoding": "raw",
     "entanglement": "circular",
+    "canonical_topology": "circular",
     "reps": 3,
     "C": 1.0,
-    "kta": 0.11591054
+    "kta": 0.10611362
   },
   "raw|circular|reps3|C5.0": {
     "encoding": "raw",
     "entanglement": "circular",
+    "canonical_topology": "circular",
     "reps": 3,
     "C": 5.0,
-    "kta": 0.11591054
+    "kta": 0.10611362
   },
   "raw|circular|reps3|C10.0": {
     "encoding": "raw",
     "entanglement": "circular",
+    "canonical_topology": "circular",
     "reps": 3,
     "C": 10.0,
-    "kta": 0.11591054
+    "kta": 0.10611362
   },
   "raw|circular|reps4|C0.1": {
     "encoding": "raw",
     "entanglement": "circular",
+    "canonical_topology": "circular",
     "reps": 4,
     "C": 0.1,
-    "kta": 0.11830277
+    "kta": 0.10615958
   },
   "raw|circular|reps4|C1.0": {
     "encoding": "raw",
     "entanglement": "circular",
+    "canonical_topology": "circular",
     "reps": 4,
     "C": 1.0,
-    "kta": 0.11830277
+    "kta": 0.10615958
   },
   "raw|circular|reps4|C5.0": {
     "encoding": "raw",
     "entanglement": "circular",
+    "canonical_topology": "circular",
     "reps": 4,
     "C": 5.0,
-    "kta": 0.11830277
+    "kta": 0.10615958
   },
   "raw|circular|reps4|C10.0": {
     "encoding": "raw",
     "entanglement": "circular",
+    "canonical_topology": "circular",
     "reps": 4,
     "C": 10.0,
-    "kta": 0.11830277
+    "kta": 0.10615958
   },
   "raw|pairwise|reps1|C0.1": {
     "encoding": "raw",
     "entanglement": "pairwise",
+    "canonical_topology": "linear",
     "reps": 1,
     "C": 0.1,
-    "kta": 0.10786005
+    "kta": 0.10583119
   },
   "raw|pairwise|reps1|C1.0": {
     "encoding": "raw",
     "entanglement": "pairwise",
+    "canonical_topology": "linear",
     "reps": 1,
     "C": 1.0,
-    "kta": 0.10786005
+    "kta": 0.10583119
   },
   "raw|pairwise|reps1|C5.0": {
     "encoding": "raw",
     "entanglement": "pairwise",
+    "canonical_topology": "linear",
     "reps": 1,
     "C": 5.0,
-    "kta": 0.10786005
+    "kta": 0.10583119
   },
   "raw|pairwise|reps1|C10.0": {
     "encoding": "raw",
     "entanglement": "pairwise",
+    "canonical_topology": "linear",
     "reps": 1,
     "C": 10.0,
-    "kta": 0.10786005
+    "kta": 0.10583119
   },
   "raw|pairwise|reps2|C0.1": {
     "encoding": "raw",
     "entanglement": "pairwise",
+    "canonical_topology": "linear",
     "reps": 2,
     "C": 0.1,
-    "kta": 0.10808515
+    "kta": 0.1053485
   },
   "raw|pairwise|reps2|C1.0": {
     "encoding": "raw",
     "entanglement": "pairwise",
+    "canonical_topology": "linear",
     "reps": 2,
     "C": 1.0,
-    "kta": 0.10808515
+    "kta": 0.1053485
   },
   "raw|pairwise|reps2|C5.0": {
     "encoding": "raw",
     "entanglement": "pairwise",
+    "canonical_topology": "linear",
     "reps": 2,
     "C": 5.0,
-    "kta": 0.10808515
+    "kta": 0.1053485
   },
   "raw|pairwise|reps2|C10.0": {
     "encoding": "raw",
     "entanglement": "pairwise",
+    "canonical_topology": "linear",
     "reps": 2,
     "C": 10.0,
-    "kta": 0.10808515
+    "kta": 0.1053485
   },
   "raw|pairwise|reps3|C0.1": {
     "encoding": "raw",
     "entanglement": "pairwise",
+    "canonical_topology": "linear",
     "reps": 3,
     "C": 0.1,
-    "kta": 0.11374766
+    "kta": 0.10612892
   },
   "raw|pairwise|reps3|C1.0": {
     "encoding": "raw",
     "entanglement": "pairwise",
+    "canonical_topology": "linear",
     "reps": 3,
     "C": 1.0,
-    "kta": 0.11374766
+    "kta": 0.10612892
   },
   "raw|pairwise|reps3|C5.0": {
     "encoding": "raw",
     "entanglement": "pairwise",
+    "canonical_topology": "linear",
     "reps": 3,
     "C": 5.0,
-    "kta": 0.11374766
+    "kta": 0.10612892
   },
   "raw|pairwise|reps3|C10.0": {
     "encoding": "raw",
     "entanglement": "pairwise",
+    "canonical_topology": "linear",
     "reps": 3,
     "C": 10.0,
-    "kta": 0.11374766
+    "kta": 0.10612892
   },
   "raw|pairwise|reps4|C0.1": {
     "encoding": "raw",
     "entanglement": "pairwise",
+    "canonical_topology": "linear",
     "reps": 4,
     "C": 0.1,
-    "kta": 0.11835519
+    "kta": 0.10593613
   },
   "raw|pairwise|reps4|C1.0": {
     "encoding": "raw",
     "entanglement": "pairwise",
+    "canonical_topology": "linear",
     "reps": 4,
     "C": 1.0,
-    "kta": 0.11835519
+    "kta": 0.10593613
   },
   "raw|pairwise|reps4|C5.0": {
     "encoding": "raw",
     "entanglement": "pairwise",
+    "canonical_topology": "linear",
     "reps": 4,
     "C": 5.0,
-    "kta": 0.11835519
+    "kta": 0.10593613
   },
   "raw|pairwise|reps4|C10.0": {
     "encoding": "raw",
     "entanglement": "pairwise",
+    "canonical_topology": "linear",
     "reps": 4,
     "C": 10.0,
-    "kta": 0.11835519
+    "kta": 0.10593613
   },
   "raw|sca|reps1|C0.1": {
     "encoding": "raw",
     "entanglement": "sca",
+    "canonical_topology": "circular",
     "reps": 1,
     "C": 0.1,
-    "kta": null
+    "kta": 0.10554221
   },
   "raw|sca|reps1|C1.0": {
     "encoding": "raw",
     "entanglement": "sca",
+    "canonical_topology": "circular",
     "reps": 1,
     "C": 1.0,
-    "kta": null
+    "kta": 0.10554221
   },
   "raw|sca|reps1|C5.0": {
     "encoding": "raw",
     "entanglement": "sca",
+    "canonical_topology": "circular",
     "reps": 1,
     "C": 5.0,
-    "kta": null
+    "kta": 0.10554221
   },
   "raw|sca|reps1|C10.0": {
     "encoding": "raw",
     "entanglement": "sca",
+    "canonical_topology": "circular",
     "reps": 1,
     "C": 10.0,
-    "kta": null
+    "kta": 0.10554221
   },
   "raw|sca|reps2|C0.1": {
     "encoding": "raw",
     "entanglement": "sca",
+    "canonical_topology": "circular",
     "reps": 2,
     "C": 0.1,
-    "kta": null
+    "kta": 0.10615562
   },
   "raw|sca|reps2|C1.0": {
     "encoding": "raw",
     "entanglement": "sca",
+    "canonical_topology": "circular",
     "reps": 2,
     "C": 1.0,
-    "kta": null
+    "kta": 0.10615562
   },
   "raw|sca|reps2|C5.0": {
     "encoding": "raw",
     "entanglement": "sca",
+    "canonical_topology": "circular",
     "reps": 2,
     "C": 5.0,
-    "kta": null
+    "kta": 0.10615562
   },
   "raw|sca|reps2|C10.0": {
     "encoding": "raw",
     "entanglement": "sca",
+    "canonical_topology": "circular",
     "reps": 2,
     "C": 10.0,
-    "kta": null
+    "kta": 0.10615562
   },
   "raw|sca|reps3|C0.1": {
     "encoding": "raw",
     "entanglement": "sca",
+    "canonical_topology": "circular",
     "reps": 3,
     "C": 0.1,
-    "kta": null
+    "kta": 0.10611362
   },
   "raw|sca|reps3|C1.0": {
     "encoding": "raw",
     "entanglement": "sca",
+    "canonical_topology": "circular",
     "reps": 3,
     "C": 1.0,
-    "kta": null
+    "kta": 0.10611362
   },
   "raw|sca|reps3|C5.0": {
     "encoding": "raw",
     "entanglement": "sca",
+    "canonical_topology": "circular",
     "reps": 3,
     "C": 5.0,
-    "kta": null
+    "kta": 0.10611362
   },
   "raw|sca|reps3|C10.0": {
     "encoding": "raw",
     "entanglement": "sca",
+    "canonical_topology": "circular",
     "reps": 3,
     "C": 10.0,
-    "kta": null
+    "kta": 0.10611362
   },
   "raw|sca|reps4|C0.1": {
     "encoding": "raw",
     "entanglement": "sca",
+    "canonical_topology": "circular",
     "reps": 4,
     "C": 0.1,
-    "kta": null
+    "kta": 0.10615958
   },
   "raw|sca|reps4|C1.0": {
     "encoding": "raw",
     "entanglement": "sca",
+    "canonical_topology": "circular",
     "reps": 4,
     "C": 1.0,
-    "kta": null
+    "kta": 0.10615958
   },
   "raw|sca|reps4|C5.0": {
     "encoding": "raw",
     "entanglement": "sca",
+    "canonical_topology": "circular",
     "reps": 4,
     "C": 5.0,
-    "kta": null
+    "kta": 0.10615958
   },
   "raw|sca|reps4|C10.0": {
     "encoding": "raw",
     "entanglement": "sca",
+    "canonical_topology": "circular",
     "reps": 4,
     "C": 10.0,
-    "kta": null
+    "kta": 0.10615958
   },
   "l2_norm|linear|reps1|C0.1": {
     "encoding": "l2_norm",
     "entanglement": "linear",
+    "canonical_topology": "linear",
     "reps": 1,
     "C": 0.1,
     "kta": 0.11376774
@@ -569,6 +650,7 @@
   "l2_norm|linear|reps1|C1.0": {
     "encoding": "l2_norm",
     "entanglement": "linear",
+    "canonical_topology": "linear",
     "reps": 1,
     "C": 1.0,
     "kta": 0.11376774
@@ -576,6 +658,7 @@
   "l2_norm|linear|reps1|C5.0": {
     "encoding": "l2_norm",
     "entanglement": "linear",
+    "canonical_topology": "linear",
     "reps": 1,
     "C": 5.0,
     "kta": 0.11376774
@@ -583,6 +666,7 @@
   "l2_norm|linear|reps1|C10.0": {
     "encoding": "l2_norm",
     "entanglement": "linear",
+    "canonical_topology": "linear",
     "reps": 1,
     "C": 10.0,
     "kta": 0.11376774
@@ -590,6 +674,7 @@
   "l2_norm|linear|reps2|C0.1": {
     "encoding": "l2_norm",
     "entanglement": "linear",
+    "canonical_topology": "linear",
     "reps": 2,
     "C": 0.1,
     "kta": 0.11049163
@@ -597,6 +682,7 @@
   "l2_norm|linear|reps2|C1.0": {
     "encoding": "l2_norm",
     "entanglement": "linear",
+    "canonical_topology": "linear",
     "reps": 2,
     "C": 1.0,
     "kta": 0.11049163
@@ -604,6 +690,7 @@
   "l2_norm|linear|reps2|C5.0": {
     "encoding": "l2_norm",
     "entanglement": "linear",
+    "canonical_topology": "linear",
     "reps": 2,
     "C": 5.0,
     "kta": 0.11049163
@@ -611,6 +698,7 @@
   "l2_norm|linear|reps2|C10.0": {
     "encoding": "l2_norm",
     "entanglement": "linear",
+    "canonical_topology": "linear",
     "reps": 2,
     "C": 10.0,
     "kta": 0.11049163
@@ -618,6 +706,7 @@
   "l2_norm|linear|reps3|C0.1": {
     "encoding": "l2_norm",
     "entanglement": "linear",
+    "canonical_topology": "linear",
     "reps": 3,
     "C": 0.1,
     "kta": 0.11138545
@@ -625,6 +714,7 @@
   "l2_norm|linear|reps3|C1.0": {
     "encoding": "l2_norm",
     "entanglement": "linear",
+    "canonical_topology": "linear",
     "reps": 3,
     "C": 1.0,
     "kta": 0.11138545
@@ -632,6 +722,7 @@
   "l2_norm|linear|reps3|C5.0": {
     "encoding": "l2_norm",
     "entanglement": "linear",
+    "canonical_topology": "linear",
     "reps": 3,
     "C": 5.0,
     "kta": 0.11138545
@@ -639,6 +730,7 @@
   "l2_norm|linear|reps3|C10.0": {
     "encoding": "l2_norm",
     "entanglement": "linear",
+    "canonical_topology": "linear",
     "reps": 3,
     "C": 10.0,
     "kta": 0.11138545
@@ -646,6 +738,7 @@
   "l2_norm|linear|reps4|C0.1": {
     "encoding": "l2_norm",
     "entanglement": "linear",
+    "canonical_topology": "linear",
     "reps": 4,
     "C": 0.1,
     "kta": 0.11405926
@@ -653,6 +746,7 @@
   "l2_norm|linear|reps4|C1.0": {
     "encoding": "l2_norm",
     "entanglement": "linear",
+    "canonical_topology": "linear",
     "reps": 4,
     "C": 1.0,
     "kta": 0.11405926
@@ -660,6 +754,7 @@
   "l2_norm|linear|reps4|C5.0": {
     "encoding": "l2_norm",
     "entanglement": "linear",
+    "canonical_topology": "linear",
     "reps": 4,
     "C": 5.0,
     "kta": 0.11405926
@@ -667,6 +762,7 @@
   "l2_norm|linear|reps4|C10.0": {
     "encoding": "l2_norm",
     "entanglement": "linear",
+    "canonical_topology": "linear",
     "reps": 4,
     "C": 10.0,
     "kta": 0.11405926
@@ -674,6 +770,7 @@
   "l2_norm|full|reps1|C0.1": {
     "encoding": "l2_norm",
     "entanglement": "full",
+    "canonical_topology": "full",
     "reps": 1,
     "C": 0.1,
     "kta": 0.12132186
@@ -681,6 +778,7 @@
   "l2_norm|full|reps1|C1.0": {
     "encoding": "l2_norm",
     "entanglement": "full",
+    "canonical_topology": "full",
     "reps": 1,
     "C": 1.0,
     "kta": 0.12132186
@@ -688,6 +786,7 @@
   "l2_norm|full|reps1|C5.0": {
     "encoding": "l2_norm",
     "entanglement": "full",
+    "canonical_topology": "full",
     "reps": 1,
     "C": 5.0,
     "kta": 0.12132186
@@ -695,6 +794,7 @@
   "l2_norm|full|reps1|C10.0": {
     "encoding": "l2_norm",
     "entanglement": "full",
+    "canonical_topology": "full",
     "reps": 1,
     "C": 10.0,
     "kta": 0.12132186
@@ -702,6 +802,7 @@
   "l2_norm|full|reps2|C0.1": {
     "encoding": "l2_norm",
     "entanglement": "full",
+    "canonical_topology": "full",
     "reps": 2,
     "C": 0.1,
     "kta": 0.11488348
@@ -709,6 +810,7 @@
   "l2_norm|full|reps2|C1.0": {
     "encoding": "l2_norm",
     "entanglement": "full",
+    "canonical_topology": "full",
     "reps": 2,
     "C": 1.0,
     "kta": 0.11488348
@@ -716,6 +818,7 @@
   "l2_norm|full|reps2|C5.0": {
     "encoding": "l2_norm",
     "entanglement": "full",
+    "canonical_topology": "full",
     "reps": 2,
     "C": 5.0,
     "kta": 0.11488348
@@ -723,6 +826,7 @@
   "l2_norm|full|reps2|C10.0": {
     "encoding": "l2_norm",
     "entanglement": "full",
+    "canonical_topology": "full",
     "reps": 2,
     "C": 10.0,
     "kta": 0.11488348
@@ -730,6 +834,7 @@
   "l2_norm|full|reps3|C0.1": {
     "encoding": "l2_norm",
     "entanglement": "full",
+    "canonical_topology": "full",
     "reps": 3,
     "C": 0.1,
     "kta": 0.11504842
@@ -737,6 +842,7 @@
   "l2_norm|full|reps3|C1.0": {
     "encoding": "l2_norm",
     "entanglement": "full",
+    "canonical_topology": "full",
     "reps": 3,
     "C": 1.0,
     "kta": 0.11504842
@@ -744,6 +850,7 @@
   "l2_norm|full|reps3|C5.0": {
     "encoding": "l2_norm",
     "entanglement": "full",
+    "canonical_topology": "full",
     "reps": 3,
     "C": 5.0,
     "kta": 0.11504842
@@ -751,6 +858,7 @@
   "l2_norm|full|reps3|C10.0": {
     "encoding": "l2_norm",
     "entanglement": "full",
+    "canonical_topology": "full",
     "reps": 3,
     "C": 10.0,
     "kta": 0.11504842
@@ -758,6 +866,7 @@
   "l2_norm|full|reps4|C0.1": {
     "encoding": "l2_norm",
     "entanglement": "full",
+    "canonical_topology": "full",
     "reps": 4,
     "C": 0.1,
     "kta": 0.11541815
@@ -765,6 +874,7 @@
   "l2_norm|full|reps4|C1.0": {
     "encoding": "l2_norm",
     "entanglement": "full",
+    "canonical_topology": "full",
     "reps": 4,
     "C": 1.0,
     "kta": 0.11541815
@@ -772,6 +882,7 @@
   "l2_norm|full|reps4|C5.0": {
     "encoding": "l2_norm",
     "entanglement": "full",
+    "canonical_topology": "full",
     "reps": 4,
     "C": 5.0,
     "kta": 0.11541815
@@ -779,6 +890,7 @@
   "l2_norm|full|reps4|C10.0": {
     "encoding": "l2_norm",
     "entanglement": "full",
+    "canonical_topology": "full",
     "reps": 4,
     "C": 10.0,
     "kta": 0.11541815
@@ -786,6 +898,7 @@
   "l2_norm|circular|reps1|C0.1": {
     "encoding": "l2_norm",
     "entanglement": "circular",
+    "canonical_topology": "circular",
     "reps": 1,
     "C": 0.1,
     "kta": 0.11517353
@@ -793,6 +906,7 @@
   "l2_norm|circular|reps1|C1.0": {
     "encoding": "l2_norm",
     "entanglement": "circular",
+    "canonical_topology": "circular",
     "reps": 1,
     "C": 1.0,
     "kta": 0.11517353
@@ -800,6 +914,7 @@
   "l2_norm|circular|reps1|C5.0": {
     "encoding": "l2_norm",
     "entanglement": "circular",
+    "canonical_topology": "circular",
     "reps": 1,
     "C": 5.0,
     "kta": 0.11517353
@@ -807,6 +922,7 @@
   "l2_norm|circular|reps1|C10.0": {
     "encoding": "l2_norm",
     "entanglement": "circular",
+    "canonical_topology": "circular",
     "reps": 1,
     "C": 10.0,
     "kta": 0.11517353
@@ -814,6 +930,7 @@
   "l2_norm|circular|reps2|C0.1": {
     "encoding": "l2_norm",
     "entanglement": "circular",
+    "canonical_topology": "circular",
     "reps": 2,
     "C": 0.1,
     "kta": 0.11456808
@@ -821,6 +938,7 @@
   "l2_norm|circular|reps2|C1.0": {
     "encoding": "l2_norm",
     "entanglement": "circular",
+    "canonical_topology": "circular",
     "reps": 2,
     "C": 1.0,
     "kta": 0.11456808
@@ -828,6 +946,7 @@
   "l2_norm|circular|reps2|C5.0": {
     "encoding": "l2_norm",
     "entanglement": "circular",
+    "canonical_topology": "circular",
     "reps": 2,
     "C": 5.0,
     "kta": 0.11456808
@@ -835,6 +954,7 @@
   "l2_norm|circular|reps2|C10.0": {
     "encoding": "l2_norm",
     "entanglement": "circular",
+    "canonical_topology": "circular",
     "reps": 2,
     "C": 10.0,
     "kta": 0.11456808
@@ -842,6 +962,7 @@
   "l2_norm|circular|reps3|C0.1": {
     "encoding": "l2_norm",
     "entanglement": "circular",
+    "canonical_topology": "circular",
     "reps": 3,
     "C": 0.1,
     "kta": 0.11609582
@@ -849,6 +970,7 @@
   "l2_norm|circular|reps3|C1.0": {
     "encoding": "l2_norm",
     "entanglement": "circular",
+    "canonical_topology": "circular",
     "reps": 3,
     "C": 1.0,
     "kta": 0.11609582
@@ -856,6 +978,7 @@
   "l2_norm|circular|reps3|C5.0": {
     "encoding": "l2_norm",
     "entanglement": "circular",
+    "canonical_topology": "circular",
     "reps": 3,
     "C": 5.0,
     "kta": 0.11609582
@@ -863,6 +986,7 @@
   "l2_norm|circular|reps3|C10.0": {
     "encoding": "l2_norm",
     "entanglement": "circular",
+    "canonical_topology": "circular",
     "reps": 3,
     "C": 10.0,
     "kta": 0.11609582
@@ -870,6 +994,7 @@
   "l2_norm|circular|reps4|C0.1": {
     "encoding": "l2_norm",
     "entanglement": "circular",
+    "canonical_topology": "circular",
     "reps": 4,
     "C": 0.1,
     "kta": 0.12002483
@@ -877,6 +1002,7 @@
   "l2_norm|circular|reps4|C1.0": {
     "encoding": "l2_norm",
     "entanglement": "circular",
+    "canonical_topology": "circular",
     "reps": 4,
     "C": 1.0,
     "kta": 0.12002483
@@ -884,6 +1010,7 @@
   "l2_norm|circular|reps4|C5.0": {
     "encoding": "l2_norm",
     "entanglement": "circular",
+    "canonical_topology": "circular",
     "reps": 4,
     "C": 5.0,
     "kta": 0.12002483
@@ -891,6 +1018,7 @@
   "l2_norm|circular|reps4|C10.0": {
     "encoding": "l2_norm",
     "entanglement": "circular",
+    "canonical_topology": "circular",
     "reps": 4,
     "C": 10.0,
     "kta": 0.12002483
@@ -898,6 +1026,7 @@
   "l2_norm|pairwise|reps1|C0.1": {
     "encoding": "l2_norm",
     "entanglement": "pairwise",
+    "canonical_topology": "linear",
     "reps": 1,
     "C": 0.1,
     "kta": 0.11376774
@@ -905,6 +1034,7 @@
   "l2_norm|pairwise|reps1|C1.0": {
     "encoding": "l2_norm",
     "entanglement": "pairwise",
+    "canonical_topology": "linear",
     "reps": 1,
     "C": 1.0,
     "kta": 0.11376774
@@ -912,6 +1042,7 @@
   "l2_norm|pairwise|reps1|C5.0": {
     "encoding": "l2_norm",
     "entanglement": "pairwise",
+    "canonical_topology": "linear",
     "reps": 1,
     "C": 5.0,
     "kta": 0.11376774
@@ -919,6 +1050,7 @@
   "l2_norm|pairwise|reps1|C10.0": {
     "encoding": "l2_norm",
     "entanglement": "pairwise",
+    "canonical_topology": "linear",
     "reps": 1,
     "C": 10.0,
     "kta": 0.11376774
@@ -926,6 +1058,7 @@
   "l2_norm|pairwise|reps2|C0.1": {
     "encoding": "l2_norm",
     "entanglement": "pairwise",
+    "canonical_topology": "linear",
     "reps": 2,
     "C": 0.1,
     "kta": 0.11049163
@@ -933,6 +1066,7 @@
   "l2_norm|pairwise|reps2|C1.0": {
     "encoding": "l2_norm",
     "entanglement": "pairwise",
+    "canonical_topology": "linear",
     "reps": 2,
     "C": 1.0,
     "kta": 0.11049163
@@ -940,6 +1074,7 @@
   "l2_norm|pairwise|reps2|C5.0": {
     "encoding": "l2_norm",
     "entanglement": "pairwise",
+    "canonical_topology": "linear",
     "reps": 2,
     "C": 5.0,
     "kta": 0.11049163
@@ -947,6 +1082,7 @@
   "l2_norm|pairwise|reps2|C10.0": {
     "encoding": "l2_norm",
     "entanglement": "pairwise",
+    "canonical_topology": "linear",
     "reps": 2,
     "C": 10.0,
     "kta": 0.11049163
@@ -954,6 +1090,7 @@
   "l2_norm|pairwise|reps3|C0.1": {
     "encoding": "l2_norm",
     "entanglement": "pairwise",
+    "canonical_topology": "linear",
     "reps": 3,
     "C": 0.1,
     "kta": 0.11138545
@@ -961,6 +1098,7 @@
   "l2_norm|pairwise|reps3|C1.0": {
     "encoding": "l2_norm",
     "entanglement": "pairwise",
+    "canonical_topology": "linear",
     "reps": 3,
     "C": 1.0,
     "kta": 0.11138545
@@ -968,6 +1106,7 @@
   "l2_norm|pairwise|reps3|C5.0": {
     "encoding": "l2_norm",
     "entanglement": "pairwise",
+    "canonical_topology": "linear",
     "reps": 3,
     "C": 5.0,
     "kta": 0.11138545
@@ -975,6 +1114,7 @@
   "l2_norm|pairwise|reps3|C10.0": {
     "encoding": "l2_norm",
     "entanglement": "pairwise",
+    "canonical_topology": "linear",
     "reps": 3,
     "C": 10.0,
     "kta": 0.11138545
@@ -982,6 +1122,7 @@
   "l2_norm|pairwise|reps4|C0.1": {
     "encoding": "l2_norm",
     "entanglement": "pairwise",
+    "canonical_topology": "linear",
     "reps": 4,
     "C": 0.1,
     "kta": 0.11405926
@@ -989,6 +1130,7 @@
   "l2_norm|pairwise|reps4|C1.0": {
     "encoding": "l2_norm",
     "entanglement": "pairwise",
+    "canonical_topology": "linear",
     "reps": 4,
     "C": 1.0,
     "kta": 0.11405926
@@ -996,6 +1138,7 @@
   "l2_norm|pairwise|reps4|C5.0": {
     "encoding": "l2_norm",
     "entanglement": "pairwise",
+    "canonical_topology": "linear",
     "reps": 4,
     "C": 5.0,
     "kta": 0.11405926
@@ -1003,6 +1146,7 @@
   "l2_norm|pairwise|reps4|C10.0": {
     "encoding": "l2_norm",
     "entanglement": "pairwise",
+    "canonical_topology": "linear",
     "reps": 4,
     "C": 10.0,
     "kta": 0.11405926
@@ -1010,118 +1154,135 @@
   "l2_norm|sca|reps1|C0.1": {
     "encoding": "l2_norm",
     "entanglement": "sca",
+    "canonical_topology": "circular",
     "reps": 1,
     "C": 0.1,
-    "kta": null
+    "kta": 0.11517353
   },
   "l2_norm|sca|reps1|C1.0": {
     "encoding": "l2_norm",
     "entanglement": "sca",
+    "canonical_topology": "circular",
     "reps": 1,
     "C": 1.0,
-    "kta": null
+    "kta": 0.11517353
   },
   "l2_norm|sca|reps1|C5.0": {
     "encoding": "l2_norm",
     "entanglement": "sca",
+    "canonical_topology": "circular",
     "reps": 1,
     "C": 5.0,
-    "kta": null
+    "kta": 0.11517353
   },
   "l2_norm|sca|reps1|C10.0": {
     "encoding": "l2_norm",
     "entanglement": "sca",
+    "canonical_topology": "circular",
     "reps": 1,
     "C": 10.0,
-    "kta": null
+    "kta": 0.11517353
   },
   "l2_norm|sca|reps2|C0.1": {
     "encoding": "l2_norm",
     "entanglement": "sca",
+    "canonical_topology": "circular",
     "reps": 2,
     "C": 0.1,
-    "kta": null
+    "kta": 0.11456808
   },
   "l2_norm|sca|reps2|C1.0": {
     "encoding": "l2_norm",
     "entanglement": "sca",
+    "canonical_topology": "circular",
     "reps": 2,
     "C": 1.0,
-    "kta": null
+    "kta": 0.11456808
   },
   "l2_norm|sca|reps2|C5.0": {
     "encoding": "l2_norm",
     "entanglement": "sca",
+    "canonical_topology": "circular",
     "reps": 2,
     "C": 5.0,
-    "kta": null
+    "kta": 0.11456808
   },
   "l2_norm|sca|reps2|C10.0": {
     "encoding": "l2_norm",
     "entanglement": "sca",
+    "canonical_topology": "circular",
     "reps": 2,
     "C": 10.0,
-    "kta": null
+    "kta": 0.11456808
   },
   "l2_norm|sca|reps3|C0.1": {
     "encoding": "l2_norm",
     "entanglement": "sca",
+    "canonical_topology": "circular",
     "reps": 3,
     "C": 0.1,
-    "kta": null
+    "kta": 0.11609582
   },
   "l2_norm|sca|reps3|C1.0": {
     "encoding": "l2_norm",
     "entanglement": "sca",
+    "canonical_topology": "circular",
     "reps": 3,
     "C": 1.0,
-    "kta": null
+    "kta": 0.11609582
   },
   "l2_norm|sca|reps3|C5.0": {
     "encoding": "l2_norm",
     "entanglement": "sca",
+    "canonical_topology": "circular",
     "reps": 3,
     "C": 5.0,
-    "kta": null
+    "kta": 0.11609582
   },
   "l2_norm|sca|reps3|C10.0": {
     "encoding": "l2_norm",
     "entanglement": "sca",
+    "canonical_topology": "circular",
     "reps": 3,
     "C": 10.0,
-    "kta": null
+    "kta": 0.11609582
   },
   "l2_norm|sca|reps4|C0.1": {
     "encoding": "l2_norm",
     "entanglement": "sca",
+    "canonical_topology": "circular",
     "reps": 4,
     "C": 0.1,
-    "kta": null
+    "kta": 0.12002483
   },
   "l2_norm|sca|reps4|C1.0": {
     "encoding": "l2_norm",
     "entanglement": "sca",
+    "canonical_topology": "circular",
     "reps": 4,
     "C": 1.0,
-    "kta": null
+    "kta": 0.12002483
   },
   "l2_norm|sca|reps4|C5.0": {
     "encoding": "l2_norm",
     "entanglement": "sca",
+    "canonical_topology": "circular",
     "reps": 4,
     "C": 5.0,
-    "kta": null
+    "kta": 0.12002483
   },
   "l2_norm|sca|reps4|C10.0": {
     "encoding": "l2_norm",
     "entanglement": "sca",
+    "canonical_topology": "circular",
     "reps": 4,
     "C": 10.0,
-    "kta": null
+    "kta": 0.12002483
   },
   "minmax_01|linear|reps1|C0.1": {
     "encoding": "minmax_01",
     "entanglement": "linear",
+    "canonical_topology": "linear",
     "reps": 1,
     "C": 0.1,
     "kta": 0.10786005
@@ -1129,6 +1290,7 @@
   "minmax_01|linear|reps1|C1.0": {
     "encoding": "minmax_01",
     "entanglement": "linear",
+    "canonical_topology": "linear",
     "reps": 1,
     "C": 1.0,
     "kta": 0.10786005
@@ -1136,6 +1298,7 @@
   "minmax_01|linear|reps1|C5.0": {
     "encoding": "minmax_01",
     "entanglement": "linear",
+    "canonical_topology": "linear",
     "reps": 1,
     "C": 5.0,
     "kta": 0.10786005
@@ -1143,6 +1306,7 @@
   "minmax_01|linear|reps1|C10.0": {
     "encoding": "minmax_01",
     "entanglement": "linear",
+    "canonical_topology": "linear",
     "reps": 1,
     "C": 10.0,
     "kta": 0.10786005
@@ -1150,6 +1314,7 @@
   "minmax_01|linear|reps2|C0.1": {
     "encoding": "minmax_01",
     "entanglement": "linear",
+    "canonical_topology": "linear",
     "reps": 2,
     "C": 0.1,
     "kta": 0.10808515
@@ -1157,6 +1322,7 @@
   "minmax_01|linear|reps2|C1.0": {
     "encoding": "minmax_01",
     "entanglement": "linear",
+    "canonical_topology": "linear",
     "reps": 2,
     "C": 1.0,
     "kta": 0.10808515
@@ -1164,6 +1330,7 @@
   "minmax_01|linear|reps2|C5.0": {
     "encoding": "minmax_01",
     "entanglement": "linear",
+    "canonical_topology": "linear",
     "reps": 2,
     "C": 5.0,
     "kta": 0.10808515
@@ -1171,6 +1338,7 @@
   "minmax_01|linear|reps2|C10.0": {
     "encoding": "minmax_01",
     "entanglement": "linear",
+    "canonical_topology": "linear",
     "reps": 2,
     "C": 10.0,
     "kta": 0.10808515
@@ -1178,6 +1346,7 @@
   "minmax_01|linear|reps3|C0.1": {
     "encoding": "minmax_01",
     "entanglement": "linear",
+    "canonical_topology": "linear",
     "reps": 3,
     "C": 0.1,
     "kta": 0.11374766
@@ -1185,6 +1354,7 @@
   "minmax_01|linear|reps3|C1.0": {
     "encoding": "minmax_01",
     "entanglement": "linear",
+    "canonical_topology": "linear",
     "reps": 3,
     "C": 1.0,
     "kta": 0.11374766
@@ -1192,6 +1362,7 @@
   "minmax_01|linear|reps3|C5.0": {
     "encoding": "minmax_01",
     "entanglement": "linear",
+    "canonical_topology": "linear",
     "reps": 3,
     "C": 5.0,
     "kta": 0.11374766
@@ -1199,6 +1370,7 @@
   "minmax_01|linear|reps3|C10.0": {
     "encoding": "minmax_01",
     "entanglement": "linear",
+    "canonical_topology": "linear",
     "reps": 3,
     "C": 10.0,
     "kta": 0.11374766
@@ -1206,6 +1378,7 @@
   "minmax_01|linear|reps4|C0.1": {
     "encoding": "minmax_01",
     "entanglement": "linear",
+    "canonical_topology": "linear",
     "reps": 4,
     "C": 0.1,
     "kta": 0.11835519
@@ -1213,6 +1386,7 @@
   "minmax_01|linear|reps4|C1.0": {
     "encoding": "minmax_01",
     "entanglement": "linear",
+    "canonical_topology": "linear",
     "reps": 4,
     "C": 1.0,
     "kta": 0.11835519
@@ -1220,6 +1394,7 @@
   "minmax_01|linear|reps4|C5.0": {
     "encoding": "minmax_01",
     "entanglement": "linear",
+    "canonical_topology": "linear",
     "reps": 4,
     "C": 5.0,
     "kta": 0.11835519
@@ -1227,6 +1402,7 @@
   "minmax_01|linear|reps4|C10.0": {
     "encoding": "minmax_01",
     "entanglement": "linear",
+    "canonical_topology": "linear",
     "reps": 4,
     "C": 10.0,
     "kta": 0.11835519
@@ -1234,6 +1410,7 @@
   "minmax_01|full|reps1|C0.1": {
     "encoding": "minmax_01",
     "entanglement": "full",
+    "canonical_topology": "full",
     "reps": 1,
     "C": 0.1,
     "kta": 0.12770981
@@ -1241,6 +1418,7 @@
   "minmax_01|full|reps1|C1.0": {
     "encoding": "minmax_01",
     "entanglement": "full",
+    "canonical_topology": "full",
     "reps": 1,
     "C": 1.0,
     "kta": 0.12770981
@@ -1248,6 +1426,7 @@
   "minmax_01|full|reps1|C5.0": {
     "encoding": "minmax_01",
     "entanglement": "full",
+    "canonical_topology": "full",
     "reps": 1,
     "C": 5.0,
     "kta": 0.12770981
@@ -1255,6 +1434,7 @@
   "minmax_01|full|reps1|C10.0": {
     "encoding": "minmax_01",
     "entanglement": "full",
+    "canonical_topology": "full",
     "reps": 1,
     "C": 10.0,
     "kta": 0.12770981
@@ -1262,6 +1442,7 @@
   "minmax_01|full|reps2|C0.1": {
     "encoding": "minmax_01",
     "entanglement": "full",
+    "canonical_topology": "full",
     "reps": 2,
     "C": 0.1,
     "kta": 0.11622397
@@ -1269,6 +1450,7 @@
   "minmax_01|full|reps2|C1.0": {
     "encoding": "minmax_01",
     "entanglement": "full",
+    "canonical_topology": "full",
     "reps": 2,
     "C": 1.0,
     "kta": 0.11622397
@@ -1276,6 +1458,7 @@
   "minmax_01|full|reps2|C5.0": {
     "encoding": "minmax_01",
     "entanglement": "full",
+    "canonical_topology": "full",
     "reps": 2,
     "C": 5.0,
     "kta": 0.11622397
@@ -1283,6 +1466,7 @@
   "minmax_01|full|reps2|C10.0": {
     "encoding": "minmax_01",
     "entanglement": "full",
+    "canonical_topology": "full",
     "reps": 2,
     "C": 10.0,
     "kta": 0.11622397
@@ -1290,6 +1474,7 @@
   "minmax_01|full|reps3|C0.1": {
     "encoding": "minmax_01",
     "entanglement": "full",
+    "canonical_topology": "full",
     "reps": 3,
     "C": 0.1,
     "kta": 0.11123845
@@ -1297,6 +1482,7 @@
   "minmax_01|full|reps3|C1.0": {
     "encoding": "minmax_01",
     "entanglement": "full",
+    "canonical_topology": "full",
     "reps": 3,
     "C": 1.0,
     "kta": 0.11123845
@@ -1304,6 +1490,7 @@
   "minmax_01|full|reps3|C5.0": {
     "encoding": "minmax_01",
     "entanglement": "full",
+    "canonical_topology": "full",
     "reps": 3,
     "C": 5.0,
     "kta": 0.11123845
@@ -1311,6 +1498,7 @@
   "minmax_01|full|reps3|C10.0": {
     "encoding": "minmax_01",
     "entanglement": "full",
+    "canonical_topology": "full",
     "reps": 3,
     "C": 10.0,
     "kta": 0.11123845
@@ -1318,6 +1506,7 @@
   "minmax_01|full|reps4|C0.1": {
     "encoding": "minmax_01",
     "entanglement": "full",
+    "canonical_topology": "full",
     "reps": 4,
     "C": 0.1,
     "kta": 0.10938813
@@ -1325,6 +1514,7 @@
   "minmax_01|full|reps4|C1.0": {
     "encoding": "minmax_01",
     "entanglement": "full",
+    "canonical_topology": "full",
     "reps": 4,
     "C": 1.0,
     "kta": 0.10938813
@@ -1332,6 +1522,7 @@
   "minmax_01|full|reps4|C5.0": {
     "encoding": "minmax_01",
     "entanglement": "full",
+    "canonical_topology": "full",
     "reps": 4,
     "C": 5.0,
     "kta": 0.10938813
@@ -1339,6 +1530,7 @@
   "minmax_01|full|reps4|C10.0": {
     "encoding": "minmax_01",
     "entanglement": "full",
+    "canonical_topology": "full",
     "reps": 4,
     "C": 10.0,
     "kta": 0.10938813
@@ -1346,6 +1538,7 @@
   "minmax_01|circular|reps1|C0.1": {
     "encoding": "minmax_01",
     "entanglement": "circular",
+    "canonical_topology": "circular",
     "reps": 1,
     "C": 0.1,
     "kta": 0.11368442
@@ -1353,6 +1546,7 @@
   "minmax_01|circular|reps1|C1.0": {
     "encoding": "minmax_01",
     "entanglement": "circular",
+    "canonical_topology": "circular",
     "reps": 1,
     "C": 1.0,
     "kta": 0.11368442
@@ -1360,6 +1554,7 @@
   "minmax_01|circular|reps1|C5.0": {
     "encoding": "minmax_01",
     "entanglement": "circular",
+    "canonical_topology": "circular",
     "reps": 1,
     "C": 5.0,
     "kta": 0.11368442
@@ -1367,6 +1562,7 @@
   "minmax_01|circular|reps1|C10.0": {
     "encoding": "minmax_01",
     "entanglement": "circular",
+    "canonical_topology": "circular",
     "reps": 1,
     "C": 10.0,
     "kta": 0.11368442
@@ -1374,6 +1570,7 @@
   "minmax_01|circular|reps2|C0.1": {
     "encoding": "minmax_01",
     "entanglement": "circular",
+    "canonical_topology": "circular",
     "reps": 2,
     "C": 0.1,
     "kta": 0.11113128
@@ -1381,6 +1578,7 @@
   "minmax_01|circular|reps2|C1.0": {
     "encoding": "minmax_01",
     "entanglement": "circular",
+    "canonical_topology": "circular",
     "reps": 2,
     "C": 1.0,
     "kta": 0.11113128
@@ -1388,6 +1586,7 @@
   "minmax_01|circular|reps2|C5.0": {
     "encoding": "minmax_01",
     "entanglement": "circular",
+    "canonical_topology": "circular",
     "reps": 2,
     "C": 5.0,
     "kta": 0.11113128
@@ -1395,6 +1594,7 @@
   "minmax_01|circular|reps2|C10.0": {
     "encoding": "minmax_01",
     "entanglement": "circular",
+    "canonical_topology": "circular",
     "reps": 2,
     "C": 10.0,
     "kta": 0.11113128
@@ -1402,6 +1602,7 @@
   "minmax_01|circular|reps3|C0.1": {
     "encoding": "minmax_01",
     "entanglement": "circular",
+    "canonical_topology": "circular",
     "reps": 3,
     "C": 0.1,
     "kta": 0.11591054
@@ -1409,6 +1610,7 @@
   "minmax_01|circular|reps3|C1.0": {
     "encoding": "minmax_01",
     "entanglement": "circular",
+    "canonical_topology": "circular",
     "reps": 3,
     "C": 1.0,
     "kta": 0.11591054
@@ -1416,6 +1618,7 @@
   "minmax_01|circular|reps3|C5.0": {
     "encoding": "minmax_01",
     "entanglement": "circular",
+    "canonical_topology": "circular",
     "reps": 3,
     "C": 5.0,
     "kta": 0.11591054
@@ -1423,6 +1626,7 @@
   "minmax_01|circular|reps3|C10.0": {
     "encoding": "minmax_01",
     "entanglement": "circular",
+    "canonical_topology": "circular",
     "reps": 3,
     "C": 10.0,
     "kta": 0.11591054
@@ -1430,6 +1634,7 @@
   "minmax_01|circular|reps4|C0.1": {
     "encoding": "minmax_01",
     "entanglement": "circular",
+    "canonical_topology": "circular",
     "reps": 4,
     "C": 0.1,
     "kta": 0.11830277
@@ -1437,6 +1642,7 @@
   "minmax_01|circular|reps4|C1.0": {
     "encoding": "minmax_01",
     "entanglement": "circular",
+    "canonical_topology": "circular",
     "reps": 4,
     "C": 1.0,
     "kta": 0.11830277
@@ -1444,6 +1650,7 @@
   "minmax_01|circular|reps4|C5.0": {
     "encoding": "minmax_01",
     "entanglement": "circular",
+    "canonical_topology": "circular",
     "reps": 4,
     "C": 5.0,
     "kta": 0.11830277
@@ -1451,6 +1658,7 @@
   "minmax_01|circular|reps4|C10.0": {
     "encoding": "minmax_01",
     "entanglement": "circular",
+    "canonical_topology": "circular",
     "reps": 4,
     "C": 10.0,
     "kta": 0.11830277
@@ -1458,6 +1666,7 @@
   "minmax_01|pairwise|reps1|C0.1": {
     "encoding": "minmax_01",
     "entanglement": "pairwise",
+    "canonical_topology": "linear",
     "reps": 1,
     "C": 0.1,
     "kta": 0.10786005
@@ -1465,6 +1674,7 @@
   "minmax_01|pairwise|reps1|C1.0": {
     "encoding": "minmax_01",
     "entanglement": "pairwise",
+    "canonical_topology": "linear",
     "reps": 1,
     "C": 1.0,
     "kta": 0.10786005
@@ -1472,6 +1682,7 @@
   "minmax_01|pairwise|reps1|C5.0": {
     "encoding": "minmax_01",
     "entanglement": "pairwise",
+    "canonical_topology": "linear",
     "reps": 1,
     "C": 5.0,
     "kta": 0.10786005
@@ -1479,6 +1690,7 @@
   "minmax_01|pairwise|reps1|C10.0": {
     "encoding": "minmax_01",
     "entanglement": "pairwise",
+    "canonical_topology": "linear",
     "reps": 1,
     "C": 10.0,
     "kta": 0.10786005
@@ -1486,6 +1698,7 @@
   "minmax_01|pairwise|reps2|C0.1": {
     "encoding": "minmax_01",
     "entanglement": "pairwise",
+    "canonical_topology": "linear",
     "reps": 2,
     "C": 0.1,
     "kta": 0.10808515
@@ -1493,6 +1706,7 @@
   "minmax_01|pairwise|reps2|C1.0": {
     "encoding": "minmax_01",
     "entanglement": "pairwise",
+    "canonical_topology": "linear",
     "reps": 2,
     "C": 1.0,
     "kta": 0.10808515
@@ -1500,6 +1714,7 @@
   "minmax_01|pairwise|reps2|C5.0": {
     "encoding": "minmax_01",
     "entanglement": "pairwise",
+    "canonical_topology": "linear",
     "reps": 2,
     "C": 5.0,
     "kta": 0.10808515
@@ -1507,6 +1722,7 @@
   "minmax_01|pairwise|reps2|C10.0": {
     "encoding": "minmax_01",
     "entanglement": "pairwise",
+    "canonical_topology": "linear",
     "reps": 2,
     "C": 10.0,
     "kta": 0.10808515
@@ -1514,6 +1730,7 @@
   "minmax_01|pairwise|reps3|C0.1": {
     "encoding": "minmax_01",
     "entanglement": "pairwise",
+    "canonical_topology": "linear",
     "reps": 3,
     "C": 0.1,
     "kta": 0.11374766
@@ -1521,6 +1738,7 @@
   "minmax_01|pairwise|reps3|C1.0": {
     "encoding": "minmax_01",
     "entanglement": "pairwise",
+    "canonical_topology": "linear",
     "reps": 3,
     "C": 1.0,
     "kta": 0.11374766
@@ -1528,6 +1746,7 @@
   "minmax_01|pairwise|reps3|C5.0": {
     "encoding": "minmax_01",
     "entanglement": "pairwise",
+    "canonical_topology": "linear",
     "reps": 3,
     "C": 5.0,
     "kta": 0.11374766
@@ -1535,6 +1754,7 @@
   "minmax_01|pairwise|reps3|C10.0": {
     "encoding": "minmax_01",
     "entanglement": "pairwise",
+    "canonical_topology": "linear",
     "reps": 3,
     "C": 10.0,
     "kta": 0.11374766
@@ -1542,6 +1762,7 @@
   "minmax_01|pairwise|reps4|C0.1": {
     "encoding": "minmax_01",
     "entanglement": "pairwise",
+    "canonical_topology": "linear",
     "reps": 4,
     "C": 0.1,
     "kta": 0.11835519
@@ -1549,6 +1770,7 @@
   "minmax_01|pairwise|reps4|C1.0": {
     "encoding": "minmax_01",
     "entanglement": "pairwise",
+    "canonical_topology": "linear",
     "reps": 4,
     "C": 1.0,
     "kta": 0.11835519
@@ -1556,6 +1778,7 @@
   "minmax_01|pairwise|reps4|C5.0": {
     "encoding": "minmax_01",
     "entanglement": "pairwise",
+    "canonical_topology": "linear",
     "reps": 4,
     "C": 5.0,
     "kta": 0.11835519
@@ -1563,6 +1786,7 @@
   "minmax_01|pairwise|reps4|C10.0": {
     "encoding": "minmax_01",
     "entanglement": "pairwise",
+    "canonical_topology": "linear",
     "reps": 4,
     "C": 10.0,
     "kta": 0.11835519
@@ -1570,118 +1794,135 @@
   "minmax_01|sca|reps1|C0.1": {
     "encoding": "minmax_01",
     "entanglement": "sca",
+    "canonical_topology": "circular",
     "reps": 1,
     "C": 0.1,
-    "kta": null
+    "kta": 0.11368442
   },
   "minmax_01|sca|reps1|C1.0": {
     "encoding": "minmax_01",
     "entanglement": "sca",
+    "canonical_topology": "circular",
     "reps": 1,
     "C": 1.0,
-    "kta": null
+    "kta": 0.11368442
   },
   "minmax_01|sca|reps1|C5.0": {
     "encoding": "minmax_01",
     "entanglement": "sca",
+    "canonical_topology": "circular",
     "reps": 1,
     "C": 5.0,
-    "kta": null
+    "kta": 0.11368442
   },
   "minmax_01|sca|reps1|C10.0": {
     "encoding": "minmax_01",
     "entanglement": "sca",
+    "canonical_topology": "circular",
     "reps": 1,
     "C": 10.0,
-    "kta": null
+    "kta": 0.11368442
   },
   "minmax_01|sca|reps2|C0.1": {
     "encoding": "minmax_01",
     "entanglement": "sca",
+    "canonical_topology": "circular",
     "reps": 2,
     "C": 0.1,
-    "kta": null
+    "kta": 0.11113128
   },
   "minmax_01|sca|reps2|C1.0": {
     "encoding": "minmax_01",
     "entanglement": "sca",
+    "canonical_topology": "circular",
     "reps": 2,
     "C": 1.0,
-    "kta": null
+    "kta": 0.11113128
   },
   "minmax_01|sca|reps2|C5.0": {
     "encoding": "minmax_01",
     "entanglement": "sca",
+    "canonical_topology": "circular",
     "reps": 2,
     "C": 5.0,
-    "kta": null
+    "kta": 0.11113128
   },
   "minmax_01|sca|reps2|C10.0": {
     "encoding": "minmax_01",
     "entanglement": "sca",
+    "canonical_topology": "circular",
     "reps": 2,
     "C": 10.0,
-    "kta": null
+    "kta": 0.11113128
   },
   "minmax_01|sca|reps3|C0.1": {
     "encoding": "minmax_01",
     "entanglement": "sca",
+    "canonical_topology": "circular",
     "reps": 3,
     "C": 0.1,
-    "kta": null
+    "kta": 0.11591054
   },
   "minmax_01|sca|reps3|C1.0": {
     "encoding": "minmax_01",
     "entanglement": "sca",
+    "canonical_topology": "circular",
     "reps": 3,
     "C": 1.0,
-    "kta": null
+    "kta": 0.11591054
   },
   "minmax_01|sca|reps3|C5.0": {
     "encoding": "minmax_01",
     "entanglement": "sca",
+    "canonical_topology": "circular",
     "reps": 3,
     "C": 5.0,
-    "kta": null
+    "kta": 0.11591054
   },
   "minmax_01|sca|reps3|C10.0": {
     "encoding": "minmax_01",
     "entanglement": "sca",
+    "canonical_topology": "circular",
     "reps": 3,
     "C": 10.0,
-    "kta": null
+    "kta": 0.11591054
   },
   "minmax_01|sca|reps4|C0.1": {
     "encoding": "minmax_01",
     "entanglement": "sca",
+    "canonical_topology": "circular",
     "reps": 4,
     "C": 0.1,
-    "kta": null
+    "kta": 0.11830277
   },
   "minmax_01|sca|reps4|C1.0": {
     "encoding": "minmax_01",
     "entanglement": "sca",
+    "canonical_topology": "circular",
     "reps": 4,
     "C": 1.0,
-    "kta": null
+    "kta": 0.11830277
   },
   "minmax_01|sca|reps4|C5.0": {
     "encoding": "minmax_01",
     "entanglement": "sca",
+    "canonical_topology": "circular",
     "reps": 4,
     "C": 5.0,
-    "kta": null
+    "kta": 0.11830277
   },
   "minmax_01|sca|reps4|C10.0": {
     "encoding": "minmax_01",
     "entanglement": "sca",
+    "canonical_topology": "circular",
     "reps": 4,
     "C": 10.0,
-    "kta": null
+    "kta": 0.11830277
   },
   "minmax_0pi|linear|reps1|C0.1": {
     "encoding": "minmax_0pi",
     "entanglement": "linear",
+    "canonical_topology": "linear",
     "reps": 1,
     "C": 0.1,
     "kta": 0.11493442
@@ -1689,6 +1930,7 @@
   "minmax_0pi|linear|reps1|C1.0": {
     "encoding": "minmax_0pi",
     "entanglement": "linear",
+    "canonical_topology": "linear",
     "reps": 1,
     "C": 1.0,
     "kta": 0.11493442
@@ -1696,6 +1938,7 @@
   "minmax_0pi|linear|reps1|C5.0": {
     "encoding": "minmax_0pi",
     "entanglement": "linear",
+    "canonical_topology": "linear",
     "reps": 1,
     "C": 5.0,
     "kta": 0.11493442
@@ -1703,6 +1946,7 @@
   "minmax_0pi|linear|reps1|C10.0": {
     "encoding": "minmax_0pi",
     "entanglement": "linear",
+    "canonical_topology": "linear",
     "reps": 1,
     "C": 10.0,
     "kta": 0.11493442
@@ -1710,6 +1954,7 @@
   "minmax_0pi|linear|reps2|C0.1": {
     "encoding": "minmax_0pi",
     "entanglement": "linear",
+    "canonical_topology": "linear",
     "reps": 2,
     "C": 0.1,
     "kta": 0.11365235
@@ -1717,6 +1962,7 @@
   "minmax_0pi|linear|reps2|C1.0": {
     "encoding": "minmax_0pi",
     "entanglement": "linear",
+    "canonical_topology": "linear",
     "reps": 2,
     "C": 1.0,
     "kta": 0.11365235
@@ -1724,6 +1970,7 @@
   "minmax_0pi|linear|reps2|C5.0": {
     "encoding": "minmax_0pi",
     "entanglement": "linear",
+    "canonical_topology": "linear",
     "reps": 2,
     "C": 5.0,
     "kta": 0.11365235
@@ -1731,6 +1978,7 @@
   "minmax_0pi|linear|reps2|C10.0": {
     "encoding": "minmax_0pi",
     "entanglement": "linear",
+    "canonical_topology": "linear",
     "reps": 2,
     "C": 10.0,
     "kta": 0.11365235
@@ -1738,6 +1986,7 @@
   "minmax_0pi|linear|reps3|C0.1": {
     "encoding": "minmax_0pi",
     "entanglement": "linear",
+    "canonical_topology": "linear",
     "reps": 3,
     "C": 0.1,
     "kta": 0.11193724
@@ -1745,6 +1994,7 @@
   "minmax_0pi|linear|reps3|C1.0": {
     "encoding": "minmax_0pi",
     "entanglement": "linear",
+    "canonical_topology": "linear",
     "reps": 3,
     "C": 1.0,
     "kta": 0.11193724
@@ -1752,6 +2002,7 @@
   "minmax_0pi|linear|reps3|C5.0": {
     "encoding": "minmax_0pi",
     "entanglement": "linear",
+    "canonical_topology": "linear",
     "reps": 3,
     "C": 5.0,
     "kta": 0.11193724
@@ -1759,6 +2010,7 @@
   "minmax_0pi|linear|reps3|C10.0": {
     "encoding": "minmax_0pi",
     "entanglement": "linear",
+    "canonical_topology": "linear",
     "reps": 3,
     "C": 10.0,
     "kta": 0.11193724
@@ -1766,6 +2018,7 @@
   "minmax_0pi|linear|reps4|C0.1": {
     "encoding": "minmax_0pi",
     "entanglement": "linear",
+    "canonical_topology": "linear",
     "reps": 4,
     "C": 0.1,
     "kta": 0.10972284
@@ -1773,6 +2026,7 @@
   "minmax_0pi|linear|reps4|C1.0": {
     "encoding": "minmax_0pi",
     "entanglement": "linear",
+    "canonical_topology": "linear",
     "reps": 4,
     "C": 1.0,
     "kta": 0.10972284
@@ -1780,6 +2034,7 @@
   "minmax_0pi|linear|reps4|C5.0": {
     "encoding": "minmax_0pi",
     "entanglement": "linear",
+    "canonical_topology": "linear",
     "reps": 4,
     "C": 5.0,
     "kta": 0.10972284
@@ -1787,6 +2042,7 @@
   "minmax_0pi|linear|reps4|C10.0": {
     "encoding": "minmax_0pi",
     "entanglement": "linear",
+    "canonical_topology": "linear",
     "reps": 4,
     "C": 10.0,
     "kta": 0.10972284
@@ -1794,6 +2050,7 @@
   "minmax_0pi|full|reps1|C0.1": {
     "encoding": "minmax_0pi",
     "entanglement": "full",
+    "canonical_topology": "full",
     "reps": 1,
     "C": 0.1,
     "kta": 0.11830328
@@ -1801,6 +2058,7 @@
   "minmax_0pi|full|reps1|C1.0": {
     "encoding": "minmax_0pi",
     "entanglement": "full",
+    "canonical_topology": "full",
     "reps": 1,
     "C": 1.0,
     "kta": 0.11830328
@@ -1808,6 +2066,7 @@
   "minmax_0pi|full|reps1|C5.0": {
     "encoding": "minmax_0pi",
     "entanglement": "full",
+    "canonical_topology": "full",
     "reps": 1,
     "C": 5.0,
     "kta": 0.11830328
@@ -1815,6 +2074,7 @@
   "minmax_0pi|full|reps1|C10.0": {
     "encoding": "minmax_0pi",
     "entanglement": "full",
+    "canonical_topology": "full",
     "reps": 1,
     "C": 10.0,
     "kta": 0.11830328
@@ -1822,6 +2082,7 @@
   "minmax_0pi|full|reps2|C0.1": {
     "encoding": "minmax_0pi",
     "entanglement": "full",
+    "canonical_topology": "full",
     "reps": 2,
     "C": 0.1,
     "kta": 0.10816739
@@ -1829,6 +2090,7 @@
   "minmax_0pi|full|reps2|C1.0": {
     "encoding": "minmax_0pi",
     "entanglement": "full",
+    "canonical_topology": "full",
     "reps": 2,
     "C": 1.0,
     "kta": 0.10816739
@@ -1836,6 +2098,7 @@
   "minmax_0pi|full|reps2|C5.0": {
     "encoding": "minmax_0pi",
     "entanglement": "full",
+    "canonical_topology": "full",
     "reps": 2,
     "C": 5.0,
     "kta": 0.10816739
@@ -1843,6 +2106,7 @@
   "minmax_0pi|full|reps2|C10.0": {
     "encoding": "minmax_0pi",
     "entanglement": "full",
+    "canonical_topology": "full",
     "reps": 2,
     "C": 10.0,
     "kta": 0.10816739
@@ -1850,6 +2114,7 @@
   "minmax_0pi|full|reps3|C0.1": {
     "encoding": "minmax_0pi",
     "entanglement": "full",
+    "canonical_topology": "full",
     "reps": 3,
     "C": 0.1,
     "kta": 0.10752777
@@ -1857,6 +2122,7 @@
   "minmax_0pi|full|reps3|C1.0": {
     "encoding": "minmax_0pi",
     "entanglement": "full",
+    "canonical_topology": "full",
     "reps": 3,
     "C": 1.0,
     "kta": 0.10752777
@@ -1864,6 +2130,7 @@
   "minmax_0pi|full|reps3|C5.0": {
     "encoding": "minmax_0pi",
     "entanglement": "full",
+    "canonical_topology": "full",
     "reps": 3,
     "C": 5.0,
     "kta": 0.10752777
@@ -1871,6 +2138,7 @@
   "minmax_0pi|full|reps3|C10.0": {
     "encoding": "minmax_0pi",
     "entanglement": "full",
+    "canonical_topology": "full",
     "reps": 3,
     "C": 10.0,
     "kta": 0.10752777
@@ -1878,6 +2146,7 @@
   "minmax_0pi|full|reps4|C0.1": {
     "encoding": "minmax_0pi",
     "entanglement": "full",
+    "canonical_topology": "full",
     "reps": 4,
     "C": 0.1,
     "kta": 0.10700225
@@ -1885,6 +2154,7 @@
   "minmax_0pi|full|reps4|C1.0": {
     "encoding": "minmax_0pi",
     "entanglement": "full",
+    "canonical_topology": "full",
     "reps": 4,
     "C": 1.0,
     "kta": 0.10700225
@@ -1892,6 +2162,7 @@
   "minmax_0pi|full|reps4|C5.0": {
     "encoding": "minmax_0pi",
     "entanglement": "full",
+    "canonical_topology": "full",
     "reps": 4,
     "C": 5.0,
     "kta": 0.10700225
@@ -1899,6 +2170,7 @@
   "minmax_0pi|full|reps4|C10.0": {
     "encoding": "minmax_0pi",
     "entanglement": "full",
+    "canonical_topology": "full",
     "reps": 4,
     "C": 10.0,
     "kta": 0.10700225
@@ -1906,6 +2178,7 @@
   "minmax_0pi|circular|reps1|C0.1": {
     "encoding": "minmax_0pi",
     "entanglement": "circular",
+    "canonical_topology": "circular",
     "reps": 1,
     "C": 0.1,
     "kta": 0.11541489
@@ -1913,6 +2186,7 @@
   "minmax_0pi|circular|reps1|C1.0": {
     "encoding": "minmax_0pi",
     "entanglement": "circular",
+    "canonical_topology": "circular",
     "reps": 1,
     "C": 1.0,
     "kta": 0.11541489
@@ -1920,6 +2194,7 @@
   "minmax_0pi|circular|reps1|C5.0": {
     "encoding": "minmax_0pi",
     "entanglement": "circular",
+    "canonical_topology": "circular",
     "reps": 1,
     "C": 5.0,
     "kta": 0.11541489
@@ -1927,6 +2202,7 @@
   "minmax_0pi|circular|reps1|C10.0": {
     "encoding": "minmax_0pi",
     "entanglement": "circular",
+    "canonical_topology": "circular",
     "reps": 1,
     "C": 10.0,
     "kta": 0.11541489
@@ -1934,6 +2210,7 @@
   "minmax_0pi|circular|reps2|C0.1": {
     "encoding": "minmax_0pi",
     "entanglement": "circular",
+    "canonical_topology": "circular",
     "reps": 2,
     "C": 0.1,
     "kta": 0.11307359
@@ -1941,6 +2218,7 @@
   "minmax_0pi|circular|reps2|C1.0": {
     "encoding": "minmax_0pi",
     "entanglement": "circular",
+    "canonical_topology": "circular",
     "reps": 2,
     "C": 1.0,
     "kta": 0.11307359
@@ -1948,6 +2226,7 @@
   "minmax_0pi|circular|reps2|C5.0": {
     "encoding": "minmax_0pi",
     "entanglement": "circular",
+    "canonical_topology": "circular",
     "reps": 2,
     "C": 5.0,
     "kta": 0.11307359
@@ -1955,6 +2234,7 @@
   "minmax_0pi|circular|reps2|C10.0": {
     "encoding": "minmax_0pi",
     "entanglement": "circular",
+    "canonical_topology": "circular",
     "reps": 2,
     "C": 10.0,
     "kta": 0.11307359
@@ -1962,6 +2242,7 @@
   "minmax_0pi|circular|reps3|C0.1": {
     "encoding": "minmax_0pi",
     "entanglement": "circular",
+    "canonical_topology": "circular",
     "reps": 3,
     "C": 0.1,
     "kta": 0.11141503
@@ -1969,6 +2250,7 @@
   "minmax_0pi|circular|reps3|C1.0": {
     "encoding": "minmax_0pi",
     "entanglement": "circular",
+    "canonical_topology": "circular",
     "reps": 3,
     "C": 1.0,
     "kta": 0.11141503
@@ -1976,6 +2258,7 @@
   "minmax_0pi|circular|reps3|C5.0": {
     "encoding": "minmax_0pi",
     "entanglement": "circular",
+    "canonical_topology": "circular",
     "reps": 3,
     "C": 5.0,
     "kta": 0.11141503
@@ -1983,6 +2266,7 @@
   "minmax_0pi|circular|reps3|C10.0": {
     "encoding": "minmax_0pi",
     "entanglement": "circular",
+    "canonical_topology": "circular",
     "reps": 3,
     "C": 10.0,
     "kta": 0.11141503
@@ -1990,6 +2274,7 @@
   "minmax_0pi|circular|reps4|C0.1": {
     "encoding": "minmax_0pi",
     "entanglement": "circular",
+    "canonical_topology": "circular",
     "reps": 4,
     "C": 0.1,
     "kta": 0.11028709
@@ -1997,6 +2282,7 @@
   "minmax_0pi|circular|reps4|C1.0": {
     "encoding": "minmax_0pi",
     "entanglement": "circular",
+    "canonical_topology": "circular",
     "reps": 4,
     "C": 1.0,
     "kta": 0.11028709
@@ -2004,6 +2290,7 @@
   "minmax_0pi|circular|reps4|C5.0": {
     "encoding": "minmax_0pi",
     "entanglement": "circular",
+    "canonical_topology": "circular",
     "reps": 4,
     "C": 5.0,
     "kta": 0.11028709
@@ -2011,6 +2298,7 @@
   "minmax_0pi|circular|reps4|C10.0": {
     "encoding": "minmax_0pi",
     "entanglement": "circular",
+    "canonical_topology": "circular",
     "reps": 4,
     "C": 10.0,
     "kta": 0.11028709
@@ -2018,6 +2306,7 @@
   "minmax_0pi|pairwise|reps1|C0.1": {
     "encoding": "minmax_0pi",
     "entanglement": "pairwise",
+    "canonical_topology": "linear",
     "reps": 1,
     "C": 0.1,
     "kta": 0.11493442
@@ -2025,6 +2314,7 @@
   "minmax_0pi|pairwise|reps1|C1.0": {
     "encoding": "minmax_0pi",
     "entanglement": "pairwise",
+    "canonical_topology": "linear",
     "reps": 1,
     "C": 1.0,
     "kta": 0.11493442
@@ -2032,6 +2322,7 @@
   "minmax_0pi|pairwise|reps1|C5.0": {
     "encoding": "minmax_0pi",
     "entanglement": "pairwise",
+    "canonical_topology": "linear",
     "reps": 1,
     "C": 5.0,
     "kta": 0.11493442
@@ -2039,6 +2330,7 @@
   "minmax_0pi|pairwise|reps1|C10.0": {
     "encoding": "minmax_0pi",
     "entanglement": "pairwise",
+    "canonical_topology": "linear",
     "reps": 1,
     "C": 10.0,
     "kta": 0.11493442
@@ -2046,6 +2338,7 @@
   "minmax_0pi|pairwise|reps2|C0.1": {
     "encoding": "minmax_0pi",
     "entanglement": "pairwise",
+    "canonical_topology": "linear",
     "reps": 2,
     "C": 0.1,
     "kta": 0.11365235
@@ -2053,6 +2346,7 @@
   "minmax_0pi|pairwise|reps2|C1.0": {
     "encoding": "minmax_0pi",
     "entanglement": "pairwise",
+    "canonical_topology": "linear",
     "reps": 2,
     "C": 1.0,
     "kta": 0.11365235
@@ -2060,6 +2354,7 @@
   "minmax_0pi|pairwise|reps2|C5.0": {
     "encoding": "minmax_0pi",
     "entanglement": "pairwise",
+    "canonical_topology": "linear",
     "reps": 2,
     "C": 5.0,
     "kta": 0.11365235
@@ -2067,6 +2362,7 @@
   "minmax_0pi|pairwise|reps2|C10.0": {
     "encoding": "minmax_0pi",
     "entanglement": "pairwise",
+    "canonical_topology": "linear",
     "reps": 2,
     "C": 10.0,
     "kta": 0.11365235
@@ -2074,6 +2370,7 @@
   "minmax_0pi|pairwise|reps3|C0.1": {
     "encoding": "minmax_0pi",
     "entanglement": "pairwise",
+    "canonical_topology": "linear",
     "reps": 3,
     "C": 0.1,
     "kta": 0.11193724
@@ -2081,6 +2378,7 @@
   "minmax_0pi|pairwise|reps3|C1.0": {
     "encoding": "minmax_0pi",
     "entanglement": "pairwise",
+    "canonical_topology": "linear",
     "reps": 3,
     "C": 1.0,
     "kta": 0.11193724
@@ -2088,6 +2386,7 @@
   "minmax_0pi|pairwise|reps3|C5.0": {
     "encoding": "minmax_0pi",
     "entanglement": "pairwise",
+    "canonical_topology": "linear",
     "reps": 3,
     "C": 5.0,
     "kta": 0.11193724
@@ -2095,6 +2394,7 @@
   "minmax_0pi|pairwise|reps3|C10.0": {
     "encoding": "minmax_0pi",
     "entanglement": "pairwise",
+    "canonical_topology": "linear",
     "reps": 3,
     "C": 10.0,
     "kta": 0.11193724
@@ -2102,6 +2402,7 @@
   "minmax_0pi|pairwise|reps4|C0.1": {
     "encoding": "minmax_0pi",
     "entanglement": "pairwise",
+    "canonical_topology": "linear",
     "reps": 4,
     "C": 0.1,
     "kta": 0.10972284
@@ -2109,6 +2410,7 @@
   "minmax_0pi|pairwise|reps4|C1.0": {
     "encoding": "minmax_0pi",
     "entanglement": "pairwise",
+    "canonical_topology": "linear",
     "reps": 4,
     "C": 1.0,
     "kta": 0.10972284
@@ -2116,6 +2418,7 @@
   "minmax_0pi|pairwise|reps4|C5.0": {
     "encoding": "minmax_0pi",
     "entanglement": "pairwise",
+    "canonical_topology": "linear",
     "reps": 4,
     "C": 5.0,
     "kta": 0.10972284
@@ -2123,6 +2426,7 @@
   "minmax_0pi|pairwise|reps4|C10.0": {
     "encoding": "minmax_0pi",
     "entanglement": "pairwise",
+    "canonical_topology": "linear",
     "reps": 4,
     "C": 10.0,
     "kta": 0.10972284
@@ -2130,118 +2434,135 @@
   "minmax_0pi|sca|reps1|C0.1": {
     "encoding": "minmax_0pi",
     "entanglement": "sca",
+    "canonical_topology": "circular",
     "reps": 1,
     "C": 0.1,
-    "kta": null
+    "kta": 0.11541489
   },
   "minmax_0pi|sca|reps1|C1.0": {
     "encoding": "minmax_0pi",
     "entanglement": "sca",
+    "canonical_topology": "circular",
     "reps": 1,
     "C": 1.0,
-    "kta": null
+    "kta": 0.11541489
   },
   "minmax_0pi|sca|reps1|C5.0": {
     "encoding": "minmax_0pi",
     "entanglement": "sca",
+    "canonical_topology": "circular",
     "reps": 1,
     "C": 5.0,
-    "kta": null
+    "kta": 0.11541489
   },
   "minmax_0pi|sca|reps1|C10.0": {
     "encoding": "minmax_0pi",
     "entanglement": "sca",
+    "canonical_topology": "circular",
     "reps": 1,
     "C": 10.0,
-    "kta": null
+    "kta": 0.11541489
   },
   "minmax_0pi|sca|reps2|C0.1": {
     "encoding": "minmax_0pi",
     "entanglement": "sca",
+    "canonical_topology": "circular",
     "reps": 2,
     "C": 0.1,
-    "kta": null
+    "kta": 0.11307359
   },
   "minmax_0pi|sca|reps2|C1.0": {
     "encoding": "minmax_0pi",
     "entanglement": "sca",
+    "canonical_topology": "circular",
     "reps": 2,
     "C": 1.0,
-    "kta": null
+    "kta": 0.11307359
   },
   "minmax_0pi|sca|reps2|C5.0": {
     "encoding": "minmax_0pi",
     "entanglement": "sca",
+    "canonical_topology": "circular",
     "reps": 2,
     "C": 5.0,
-    "kta": null
+    "kta": 0.11307359
   },
   "minmax_0pi|sca|reps2|C10.0": {
     "encoding": "minmax_0pi",
     "entanglement": "sca",
+    "canonical_topology": "circular",
     "reps": 2,
     "C": 10.0,
-    "kta": null
+    "kta": 0.11307359
   },
   "minmax_0pi|sca|reps3|C0.1": {
     "encoding": "minmax_0pi",
     "entanglement": "sca",
+    "canonical_topology": "circular",
     "reps": 3,
     "C": 0.1,
-    "kta": null
+    "kta": 0.11141503
   },
   "minmax_0pi|sca|reps3|C1.0": {
     "encoding": "minmax_0pi",
     "entanglement": "sca",
+    "canonical_topology": "circular",
     "reps": 3,
     "C": 1.0,
-    "kta": null
+    "kta": 0.11141503
   },
   "minmax_0pi|sca|reps3|C5.0": {
     "encoding": "minmax_0pi",
     "entanglement": "sca",
+    "canonical_topology": "circular",
     "reps": 3,
     "C": 5.0,
-    "kta": null
+    "kta": 0.11141503
   },
   "minmax_0pi|sca|reps3|C10.0": {
     "encoding": "minmax_0pi",
     "entanglement": "sca",
+    "canonical_topology": "circular",
     "reps": 3,
     "C": 10.0,
-    "kta": null
+    "kta": 0.11141503
   },
   "minmax_0pi|sca|reps4|C0.1": {
     "encoding": "minmax_0pi",
     "entanglement": "sca",
+    "canonical_topology": "circular",
     "reps": 4,
     "C": 0.1,
-    "kta": null
+    "kta": 0.11028709
   },
   "minmax_0pi|sca|reps4|C1.0": {
     "encoding": "minmax_0pi",
     "entanglement": "sca",
+    "canonical_topology": "circular",
     "reps": 4,
     "C": 1.0,
-    "kta": null
+    "kta": 0.11028709
   },
   "minmax_0pi|sca|reps4|C5.0": {
     "encoding": "minmax_0pi",
     "entanglement": "sca",
+    "canonical_topology": "circular",
     "reps": 4,
     "C": 5.0,
-    "kta": null
+    "kta": 0.11028709
   },
   "minmax_0pi|sca|reps4|C10.0": {
     "encoding": "minmax_0pi",
     "entanglement": "sca",
+    "canonical_topology": "circular",
     "reps": 4,
     "C": 10.0,
-    "kta": null
+    "kta": 0.11028709
   },
   "minmax_02pi|linear|reps1|C0.1": {
     "encoding": "minmax_02pi",
     "entanglement": "linear",
+    "canonical_topology": "linear",
     "reps": 1,
     "C": 0.1,
     "kta": 0.1103267
@@ -2249,6 +2570,7 @@
   "minmax_02pi|linear|reps1|C1.0": {
     "encoding": "minmax_02pi",
     "entanglement": "linear",
+    "canonical_topology": "linear",
     "reps": 1,
     "C": 1.0,
     "kta": 0.1103267
@@ -2256,6 +2578,7 @@
   "minmax_02pi|linear|reps1|C5.0": {
     "encoding": "minmax_02pi",
     "entanglement": "linear",
+    "canonical_topology": "linear",
     "reps": 1,
     "C": 5.0,
     "kta": 0.1103267
@@ -2263,6 +2586,7 @@
   "minmax_02pi|linear|reps1|C10.0": {
     "encoding": "minmax_02pi",
     "entanglement": "linear",
+    "canonical_topology": "linear",
     "reps": 1,
     "C": 10.0,
     "kta": 0.1103267
@@ -2270,6 +2594,7 @@
   "minmax_02pi|linear|reps2|C0.1": {
     "encoding": "minmax_02pi",
     "entanglement": "linear",
+    "canonical_topology": "linear",
     "reps": 2,
     "C": 0.1,
     "kta": 0.10743764
@@ -2277,6 +2602,7 @@
   "minmax_02pi|linear|reps2|C1.0": {
     "encoding": "minmax_02pi",
     "entanglement": "linear",
+    "canonical_topology": "linear",
     "reps": 2,
     "C": 1.0,
     "kta": 0.10743764
@@ -2284,6 +2610,7 @@
   "minmax_02pi|linear|reps2|C5.0": {
     "encoding": "minmax_02pi",
     "entanglement": "linear",
+    "canonical_topology": "linear",
     "reps": 2,
     "C": 5.0,
     "kta": 0.10743764
@@ -2291,6 +2618,7 @@
   "minmax_02pi|linear|reps2|C10.0": {
     "encoding": "minmax_02pi",
     "entanglement": "linear",
+    "canonical_topology": "linear",
     "reps": 2,
     "C": 10.0,
     "kta": 0.10743764
@@ -2298,6 +2626,7 @@
   "minmax_02pi|linear|reps3|C0.1": {
     "encoding": "minmax_02pi",
     "entanglement": "linear",
+    "canonical_topology": "linear",
     "reps": 3,
     "C": 0.1,
     "kta": 0.10636222
@@ -2305,6 +2634,7 @@
   "minmax_02pi|linear|reps3|C1.0": {
     "encoding": "minmax_02pi",
     "entanglement": "linear",
+    "canonical_topology": "linear",
     "reps": 3,
     "C": 1.0,
     "kta": 0.10636222
@@ -2312,6 +2642,7 @@
   "minmax_02pi|linear|reps3|C5.0": {
     "encoding": "minmax_02pi",
     "entanglement": "linear",
+    "canonical_topology": "linear",
     "reps": 3,
     "C": 5.0,
     "kta": 0.10636222
@@ -2319,6 +2650,7 @@
   "minmax_02pi|linear|reps3|C10.0": {
     "encoding": "minmax_02pi",
     "entanglement": "linear",
+    "canonical_topology": "linear",
     "reps": 3,
     "C": 10.0,
     "kta": 0.10636222
@@ -2326,6 +2658,7 @@
   "minmax_02pi|linear|reps4|C0.1": {
     "encoding": "minmax_02pi",
     "entanglement": "linear",
+    "canonical_topology": "linear",
     "reps": 4,
     "C": 0.1,
     "kta": 0.10674531
@@ -2333,6 +2666,7 @@
   "minmax_02pi|linear|reps4|C1.0": {
     "encoding": "minmax_02pi",
     "entanglement": "linear",
+    "canonical_topology": "linear",
     "reps": 4,
     "C": 1.0,
     "kta": 0.10674531
@@ -2340,6 +2674,7 @@
   "minmax_02pi|linear|reps4|C5.0": {
     "encoding": "minmax_02pi",
     "entanglement": "linear",
+    "canonical_topology": "linear",
     "reps": 4,
     "C": 5.0,
     "kta": 0.10674531
@@ -2347,6 +2682,7 @@
   "minmax_02pi|linear|reps4|C10.0": {
     "encoding": "minmax_02pi",
     "entanglement": "linear",
+    "canonical_topology": "linear",
     "reps": 4,
     "C": 10.0,
     "kta": 0.10674531
@@ -2354,6 +2690,7 @@
   "minmax_02pi|full|reps1|C0.1": {
     "encoding": "minmax_02pi",
     "entanglement": "full",
+    "canonical_topology": "full",
     "reps": 1,
     "C": 0.1,
     "kta": 0.11178913
@@ -2361,6 +2698,7 @@
   "minmax_02pi|full|reps1|C1.0": {
     "encoding": "minmax_02pi",
     "entanglement": "full",
+    "canonical_topology": "full",
     "reps": 1,
     "C": 1.0,
     "kta": 0.11178913
@@ -2368,6 +2706,7 @@
   "minmax_02pi|full|reps1|C5.0": {
     "encoding": "minmax_02pi",
     "entanglement": "full",
+    "canonical_topology": "full",
     "reps": 1,
     "C": 5.0,
     "kta": 0.11178913
@@ -2375,6 +2714,7 @@
   "minmax_02pi|full|reps1|C10.0": {
     "encoding": "minmax_02pi",
     "entanglement": "full",
+    "canonical_topology": "full",
     "reps": 1,
     "C": 10.0,
     "kta": 0.11178913
@@ -2382,6 +2722,7 @@
   "minmax_02pi|full|reps2|C0.1": {
     "encoding": "minmax_02pi",
     "entanglement": "full",
+    "canonical_topology": "full",
     "reps": 2,
     "C": 0.1,
     "kta": 0.10719263
@@ -2389,6 +2730,7 @@
   "minmax_02pi|full|reps2|C1.0": {
     "encoding": "minmax_02pi",
     "entanglement": "full",
+    "canonical_topology": "full",
     "reps": 2,
     "C": 1.0,
     "kta": 0.10719263
@@ -2396,6 +2738,7 @@
   "minmax_02pi|full|reps2|C5.0": {
     "encoding": "minmax_02pi",
     "entanglement": "full",
+    "canonical_topology": "full",
     "reps": 2,
     "C": 5.0,
     "kta": 0.10719263
@@ -2403,6 +2746,7 @@
   "minmax_02pi|full|reps2|C10.0": {
     "encoding": "minmax_02pi",
     "entanglement": "full",
+    "canonical_topology": "full",
     "reps": 2,
     "C": 10.0,
     "kta": 0.10719263
@@ -2410,6 +2754,7 @@
   "minmax_02pi|full|reps3|C0.1": {
     "encoding": "minmax_02pi",
     "entanglement": "full",
+    "canonical_topology": "full",
     "reps": 3,
     "C": 0.1,
     "kta": 0.10666411
@@ -2417,6 +2762,7 @@
   "minmax_02pi|full|reps3|C1.0": {
     "encoding": "minmax_02pi",
     "entanglement": "full",
+    "canonical_topology": "full",
     "reps": 3,
     "C": 1.0,
     "kta": 0.10666411
@@ -2424,6 +2770,7 @@
   "minmax_02pi|full|reps3|C5.0": {
     "encoding": "minmax_02pi",
     "entanglement": "full",
+    "canonical_topology": "full",
     "reps": 3,
     "C": 5.0,
     "kta": 0.10666411
@@ -2431,6 +2778,7 @@
   "minmax_02pi|full|reps3|C10.0": {
     "encoding": "minmax_02pi",
     "entanglement": "full",
+    "canonical_topology": "full",
     "reps": 3,
     "C": 10.0,
     "kta": 0.10666411
@@ -2438,6 +2786,7 @@
   "minmax_02pi|full|reps4|C0.1": {
     "encoding": "minmax_02pi",
     "entanglement": "full",
+    "canonical_topology": "full",
     "reps": 4,
     "C": 0.1,
     "kta": 0.10656876
@@ -2445,6 +2794,7 @@
   "minmax_02pi|full|reps4|C1.0": {
     "encoding": "minmax_02pi",
     "entanglement": "full",
+    "canonical_topology": "full",
     "reps": 4,
     "C": 1.0,
     "kta": 0.10656876
@@ -2452,6 +2802,7 @@
   "minmax_02pi|full|reps4|C5.0": {
     "encoding": "minmax_02pi",
     "entanglement": "full",
+    "canonical_topology": "full",
     "reps": 4,
     "C": 5.0,
     "kta": 0.10656876
@@ -2459,6 +2810,7 @@
   "minmax_02pi|full|reps4|C10.0": {
     "encoding": "minmax_02pi",
     "entanglement": "full",
+    "canonical_topology": "full",
     "reps": 4,
     "C": 10.0,
     "kta": 0.10656876
@@ -2466,6 +2818,7 @@
   "minmax_02pi|circular|reps1|C0.1": {
     "encoding": "minmax_02pi",
     "entanglement": "circular",
+    "canonical_topology": "circular",
     "reps": 1,
     "C": 0.1,
     "kta": 0.10977234
@@ -2473,6 +2826,7 @@
   "minmax_02pi|circular|reps1|C1.0": {
     "encoding": "minmax_02pi",
     "entanglement": "circular",
+    "canonical_topology": "circular",
     "reps": 1,
     "C": 1.0,
     "kta": 0.10977234
@@ -2480,6 +2834,7 @@
   "minmax_02pi|circular|reps1|C5.0": {
     "encoding": "minmax_02pi",
     "entanglement": "circular",
+    "canonical_topology": "circular",
     "reps": 1,
     "C": 5.0,
     "kta": 0.10977234
@@ -2487,6 +2842,7 @@
   "minmax_02pi|circular|reps1|C10.0": {
     "encoding": "minmax_02pi",
     "entanglement": "circular",
+    "canonical_topology": "circular",
     "reps": 1,
     "C": 10.0,
     "kta": 0.10977234
@@ -2494,6 +2850,7 @@
   "minmax_02pi|circular|reps2|C0.1": {
     "encoding": "minmax_02pi",
     "entanglement": "circular",
+    "canonical_topology": "circular",
     "reps": 2,
     "C": 0.1,
     "kta": 0.10788471
@@ -2501,6 +2858,7 @@
   "minmax_02pi|circular|reps2|C1.0": {
     "encoding": "minmax_02pi",
     "entanglement": "circular",
+    "canonical_topology": "circular",
     "reps": 2,
     "C": 1.0,
     "kta": 0.10788471
@@ -2508,6 +2866,7 @@
   "minmax_02pi|circular|reps2|C5.0": {
     "encoding": "minmax_02pi",
     "entanglement": "circular",
+    "canonical_topology": "circular",
     "reps": 2,
     "C": 5.0,
     "kta": 0.10788471
@@ -2515,6 +2874,7 @@
   "minmax_02pi|circular|reps2|C10.0": {
     "encoding": "minmax_02pi",
     "entanglement": "circular",
+    "canonical_topology": "circular",
     "reps": 2,
     "C": 10.0,
     "kta": 0.10788471
@@ -2522,6 +2882,7 @@
   "minmax_02pi|circular|reps3|C0.1": {
     "encoding": "minmax_02pi",
     "entanglement": "circular",
+    "canonical_topology": "circular",
     "reps": 3,
     "C": 0.1,
     "kta": 0.10629353
@@ -2529,6 +2890,7 @@
   "minmax_02pi|circular|reps3|C1.0": {
     "encoding": "minmax_02pi",
     "entanglement": "circular",
+    "canonical_topology": "circular",
     "reps": 3,
     "C": 1.0,
     "kta": 0.10629353
@@ -2536,6 +2898,7 @@
   "minmax_02pi|circular|reps3|C5.0": {
     "encoding": "minmax_02pi",
     "entanglement": "circular",
+    "canonical_topology": "circular",
     "reps": 3,
     "C": 5.0,
     "kta": 0.10629353
@@ -2543,6 +2906,7 @@
   "minmax_02pi|circular|reps3|C10.0": {
     "encoding": "minmax_02pi",
     "entanglement": "circular",
+    "canonical_topology": "circular",
     "reps": 3,
     "C": 10.0,
     "kta": 0.10629353
@@ -2550,6 +2914,7 @@
   "minmax_02pi|circular|reps4|C0.1": {
     "encoding": "minmax_02pi",
     "entanglement": "circular",
+    "canonical_topology": "circular",
     "reps": 4,
     "C": 0.1,
     "kta": 0.10724906
@@ -2557,6 +2922,7 @@
   "minmax_02pi|circular|reps4|C1.0": {
     "encoding": "minmax_02pi",
     "entanglement": "circular",
+    "canonical_topology": "circular",
     "reps": 4,
     "C": 1.0,
     "kta": 0.10724906
@@ -2564,6 +2930,7 @@
   "minmax_02pi|circular|reps4|C5.0": {
     "encoding": "minmax_02pi",
     "entanglement": "circular",
+    "canonical_topology": "circular",
     "reps": 4,
     "C": 5.0,
     "kta": 0.10724906
@@ -2571,6 +2938,7 @@
   "minmax_02pi|circular|reps4|C10.0": {
     "encoding": "minmax_02pi",
     "entanglement": "circular",
+    "canonical_topology": "circular",
     "reps": 4,
     "C": 10.0,
     "kta": 0.10724906
@@ -2578,6 +2946,7 @@
   "minmax_02pi|pairwise|reps1|C0.1": {
     "encoding": "minmax_02pi",
     "entanglement": "pairwise",
+    "canonical_topology": "linear",
     "reps": 1,
     "C": 0.1,
     "kta": 0.1103267
@@ -2585,6 +2954,7 @@
   "minmax_02pi|pairwise|reps1|C1.0": {
     "encoding": "minmax_02pi",
     "entanglement": "pairwise",
+    "canonical_topology": "linear",
     "reps": 1,
     "C": 1.0,
     "kta": 0.1103267
@@ -2592,6 +2962,7 @@
   "minmax_02pi|pairwise|reps1|C5.0": {
     "encoding": "minmax_02pi",
     "entanglement": "pairwise",
+    "canonical_topology": "linear",
     "reps": 1,
     "C": 5.0,
     "kta": 0.1103267
@@ -2599,6 +2970,7 @@
   "minmax_02pi|pairwise|reps1|C10.0": {
     "encoding": "minmax_02pi",
     "entanglement": "pairwise",
+    "canonical_topology": "linear",
     "reps": 1,
     "C": 10.0,
     "kta": 0.1103267
@@ -2606,6 +2978,7 @@
   "minmax_02pi|pairwise|reps2|C0.1": {
     "encoding": "minmax_02pi",
     "entanglement": "pairwise",
+    "canonical_topology": "linear",
     "reps": 2,
     "C": 0.1,
     "kta": 0.10743764
@@ -2613,6 +2986,7 @@
   "minmax_02pi|pairwise|reps2|C1.0": {
     "encoding": "minmax_02pi",
     "entanglement": "pairwise",
+    "canonical_topology": "linear",
     "reps": 2,
     "C": 1.0,
     "kta": 0.10743764
@@ -2620,6 +2994,7 @@
   "minmax_02pi|pairwise|reps2|C5.0": {
     "encoding": "minmax_02pi",
     "entanglement": "pairwise",
+    "canonical_topology": "linear",
     "reps": 2,
     "C": 5.0,
     "kta": 0.10743764
@@ -2627,6 +3002,7 @@
   "minmax_02pi|pairwise|reps2|C10.0": {
     "encoding": "minmax_02pi",
     "entanglement": "pairwise",
+    "canonical_topology": "linear",
     "reps": 2,
     "C": 10.0,
     "kta": 0.10743764
@@ -2634,6 +3010,7 @@
   "minmax_02pi|pairwise|reps3|C0.1": {
     "encoding": "minmax_02pi",
     "entanglement": "pairwise",
+    "canonical_topology": "linear",
     "reps": 3,
     "C": 0.1,
     "kta": 0.10636222
@@ -2641,6 +3018,7 @@
   "minmax_02pi|pairwise|reps3|C1.0": {
     "encoding": "minmax_02pi",
     "entanglement": "pairwise",
+    "canonical_topology": "linear",
     "reps": 3,
     "C": 1.0,
     "kta": 0.10636222
@@ -2648,6 +3026,7 @@
   "minmax_02pi|pairwise|reps3|C5.0": {
     "encoding": "minmax_02pi",
     "entanglement": "pairwise",
+    "canonical_topology": "linear",
     "reps": 3,
     "C": 5.0,
     "kta": 0.10636222
@@ -2655,6 +3034,7 @@
   "minmax_02pi|pairwise|reps3|C10.0": {
     "encoding": "minmax_02pi",
     "entanglement": "pairwise",
+    "canonical_topology": "linear",
     "reps": 3,
     "C": 10.0,
     "kta": 0.10636222
@@ -2662,6 +3042,7 @@
   "minmax_02pi|pairwise|reps4|C0.1": {
     "encoding": "minmax_02pi",
     "entanglement": "pairwise",
+    "canonical_topology": "linear",
     "reps": 4,
     "C": 0.1,
     "kta": 0.10674531
@@ -2669,6 +3050,7 @@
   "minmax_02pi|pairwise|reps4|C1.0": {
     "encoding": "minmax_02pi",
     "entanglement": "pairwise",
+    "canonical_topology": "linear",
     "reps": 4,
     "C": 1.0,
     "kta": 0.10674531
@@ -2676,6 +3058,7 @@
   "minmax_02pi|pairwise|reps4|C5.0": {
     "encoding": "minmax_02pi",
     "entanglement": "pairwise",
+    "canonical_topology": "linear",
     "reps": 4,
     "C": 5.0,
     "kta": 0.10674531
@@ -2683,6 +3066,7 @@
   "minmax_02pi|pairwise|reps4|C10.0": {
     "encoding": "minmax_02pi",
     "entanglement": "pairwise",
+    "canonical_topology": "linear",
     "reps": 4,
     "C": 10.0,
     "kta": 0.10674531
@@ -2690,113 +3074,129 @@
   "minmax_02pi|sca|reps1|C0.1": {
     "encoding": "minmax_02pi",
     "entanglement": "sca",
+    "canonical_topology": "circular",
     "reps": 1,
     "C": 0.1,
-    "kta": null
+    "kta": 0.10977234
   },
   "minmax_02pi|sca|reps1|C1.0": {
     "encoding": "minmax_02pi",
     "entanglement": "sca",
+    "canonical_topology": "circular",
     "reps": 1,
     "C": 1.0,
-    "kta": null
+    "kta": 0.10977234
   },
   "minmax_02pi|sca|reps1|C5.0": {
     "encoding": "minmax_02pi",
     "entanglement": "sca",
+    "canonical_topology": "circular",
     "reps": 1,
     "C": 5.0,
-    "kta": null
+    "kta": 0.10977234
   },
   "minmax_02pi|sca|reps1|C10.0": {
     "encoding": "minmax_02pi",
     "entanglement": "sca",
+    "canonical_topology": "circular",
     "reps": 1,
     "C": 10.0,
-    "kta": null
+    "kta": 0.10977234
   },
   "minmax_02pi|sca|reps2|C0.1": {
     "encoding": "minmax_02pi",
     "entanglement": "sca",
+    "canonical_topology": "circular",
     "reps": 2,
     "C": 0.1,
-    "kta": null
+    "kta": 0.10788471
   },
   "minmax_02pi|sca|reps2|C1.0": {
     "encoding": "minmax_02pi",
     "entanglement": "sca",
+    "canonical_topology": "circular",
     "reps": 2,
     "C": 1.0,
-    "kta": null
+    "kta": 0.10788471
   },
   "minmax_02pi|sca|reps2|C5.0": {
     "encoding": "minmax_02pi",
     "entanglement": "sca",
+    "canonical_topology": "circular",
     "reps": 2,
     "C": 5.0,
-    "kta": null
+    "kta": 0.10788471
   },
   "minmax_02pi|sca|reps2|C10.0": {
     "encoding": "minmax_02pi",
     "entanglement": "sca",
+    "canonical_topology": "circular",
     "reps": 2,
     "C": 10.0,
-    "kta": null
+    "kta": 0.10788471
   },
   "minmax_02pi|sca|reps3|C0.1": {
     "encoding": "minmax_02pi",
     "entanglement": "sca",
+    "canonical_topology": "circular",
     "reps": 3,
     "C": 0.1,
-    "kta": null
+    "kta": 0.10629353
   },
   "minmax_02pi|sca|reps3|C1.0": {
     "encoding": "minmax_02pi",
     "entanglement": "sca",
+    "canonical_topology": "circular",
     "reps": 3,
     "C": 1.0,
-    "kta": null
+    "kta": 0.10629353
   },
   "minmax_02pi|sca|reps3|C5.0": {
     "encoding": "minmax_02pi",
     "entanglement": "sca",
+    "canonical_topology": "circular",
     "reps": 3,
     "C": 5.0,
-    "kta": null
+    "kta": 0.10629353
   },
   "minmax_02pi|sca|reps3|C10.0": {
     "encoding": "minmax_02pi",
     "entanglement": "sca",
+    "canonical_topology": "circular",
     "reps": 3,
     "C": 10.0,
-    "kta": null
+    "kta": 0.10629353
   },
   "minmax_02pi|sca|reps4|C0.1": {
     "encoding": "minmax_02pi",
     "entanglement": "sca",
+    "canonical_topology": "circular",
     "reps": 4,
     "C": 0.1,
-    "kta": null
+    "kta": 0.10724906
   },
   "minmax_02pi|sca|reps4|C1.0": {
     "encoding": "minmax_02pi",
     "entanglement": "sca",
+    "canonical_topology": "circular",
     "reps": 4,
     "C": 1.0,
-    "kta": null
+    "kta": 0.10724906
   },
   "minmax_02pi|sca|reps4|C5.0": {
     "encoding": "minmax_02pi",
     "entanglement": "sca",
+    "canonical_topology": "circular",
     "reps": 4,
     "C": 5.0,
-    "kta": null
+    "kta": 0.10724906
   },
   "minmax_02pi|sca|reps4|C10.0": {
     "encoding": "minmax_02pi",
     "entanglement": "sca",
+    "canonical_topology": "circular",
     "reps": 4,
     "C": 10.0,
-    "kta": null
+    "kta": 0.10724906
   }
 }

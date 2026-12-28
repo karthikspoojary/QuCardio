@@ -119,12 +119,16 @@ def main():
     y_tr, y_te = d9["y_train"], d9["y_test"]
     cache_dir = ROOT / "data/sv_cache"
 
-    # ── 1. KTA vs Accuracy Spearman correlation across 80 distinct kernels ───
-    print("=== 1. KTA vs Accuracy Spearman Correlation ===", flush=True)
+    # ── 1. KTA vs Accuracy Spearman correlation across 60 distinct kernels ───
+    print("=== 1. KTA vs Accuracy Spearman Correlation (60 distinct circuits) ===", flush=True)
+    import joblib
+    scaler = joblib.load(ROOT / "backend/models/minmax_scaler.pkl")
     kta_raw = json.loads((ROOT / "results/paper/ablation/kta_all_configs.json").read_text())
 
     def encode(X, name):
-        if name in ("raw", "minmax_01"):
+        if name == "raw":
+            return scaler.inverse_transform(X)
+        if name == "minmax_01":
             return X.copy()
         if name == "l2_norm":
             return X / (np.linalg.norm(X, axis=1, keepdims=True) + 1e-9)
@@ -134,23 +138,28 @@ def main():
             return X * 2 * np.pi
         raise ValueError(name)
 
-    # Note: raw == minmax_01 mathematically (features_9d.npz is already MinMax[0,1])
+    TOPOLOGY_CANON = {
+        "linear": "linear",
+        "pairwise": "linear",
+        "circular": "circular",
+        "sca": "circular",
+        "full": "full",
+    }
     unique_specs = {}
     for _, v in kta_raw.items():
         if v.get("kta") is None:
             continue
-        spec = (v["encoding"], v["entanglement"], v["reps"])
-        unique_specs[spec] = float(v["kta"])
+        canon_ent = TOPOLOGY_CANON.get(v["entanglement"], v["entanglement"])
+        spec = (v["encoding"], canon_ent, v["reps"])
+        unique_specs.setdefault(spec, float(v["kta"]))
 
     sv_memo = {}
     kernel_records = []
     for (enc, ent, reps), kta_val in sorted(unique_specs.items()):
-        # Reuse raw == minmax_01 statevectors
-        canon_enc = "minmax_01" if enc == "raw" else enc
-        mkey = (canon_enc, ent, reps)
+        mkey = (enc, ent, reps)
         if mkey not in sv_memo:
-            Xtr_e, Xte_e = encode(X_tr, canon_enc), encode(X_te, canon_enc)
-            sv_memo[mkey] = compute_svs_cached(Xtr_e, Xte_e, canon_enc, reps, ent, cache_dir)
+            Xtr_e, Xte_e = encode(X_tr, enc), encode(X_te, enc)
+            sv_memo[mkey] = compute_svs_cached(Xtr_e, Xte_e, enc, reps, ent, cache_dir)
         sv_tr, sv_te = sv_memo[mkey]
         K_tr = (np.abs(sv_tr @ sv_tr.conj().T) ** 2).real.astype(np.float32)
         K_te = (np.abs(sv_te @ sv_tr.conj().T) ** 2).real.astype(np.float32)
@@ -170,15 +179,15 @@ def main():
     acc_best = [r["acc_best"] for r in kernel_records]
     rho_c5, p_c5 = spearmanr(ktas, acc_c5)
     rho_best, p_best = spearmanr(ktas, acc_best)
-    # 320 non-SCA configs overall
-    all_k_320 = [r["kta"] for r in kernel_records for _ in range(4)]
-    all_a_320 = [a for r in kernel_records for a in r["accs_by_C"].values()]
-    rho_320, p_320 = spearmanr(all_k_320, all_a_320)
+    # 240 distinct configurations overall
+    all_k_240 = [r["kta"] for r in kernel_records for _ in range(4)]
+    all_a_240 = [a for r in kernel_records for a in r["accs_by_C"].values()]
+    rho_240, p_240 = spearmanr(all_k_240, all_a_240)
 
-    print(f"Evaluated {len(kernel_records)} distinct non-SCA kernels:", flush=True)
+    print(f"Evaluated {len(kernel_records)} distinct circuits:", flush=True)
     print(f"  Spearman(KTA, Acc @ C=5):     rho={rho_c5:.4f}, p={p_c5:.4g}", flush=True)
     print(f"  Spearman(KTA, Best Acc):      rho={rho_best:.4f}, p={p_best:.4g}", flush=True)
-    print(f"  Spearman across 320 configs:  rho={rho_320:.4f}, p={p_320:.4g}", flush=True)
+    print(f"  Spearman across 240 configs:  rho={rho_240:.4f}, p={p_240:.4g}", flush=True)
 
     # ── 2. Transpiled Heavy-Hex Overhead & Finite-Shot Kernel Simulation ─────
     print("\n=== 2. Heavy-Hex Transpilation & Finite-Shot Simulation ===", flush=True)
@@ -254,8 +263,8 @@ def main():
             "p_C5": float(p_c5),
             "rho_best": round(float(rho_best), 4),
             "p_best": float(p_best),
-            "rho_320": round(float(rho_320), 4),
-            "p_320": float(p_320),
+            "rho_240": round(float(rho_240), 4),
+            "p_240": float(p_240),
             "selected_minmax_0pi_circ_r2_kta": next(
                 r["kta"] for r in kernel_records
                 if r["encoding"] == "minmax_0pi" and r["entanglement"] == "circular" and r["reps"] == 2
